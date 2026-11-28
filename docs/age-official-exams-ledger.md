@@ -65,11 +65,11 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 10 | I.10 | vigente | c |  |  |
 | 11 | I.11 | vigente | c |  |  |
 | 12 | II.1 | vigente | c |  |  |
-| 13 | II.2 (o III.3) | vigente | d |  |  |
-| 14 | II.3 (o III.3) | vigente | d |  |  |
+| 13 | II.2 | vigente | d |  |  |
+| 14 | II.3 | vigente | d |  |  |
 | 15 | II.4 | vigente | d |  |  |
 | 16 | III.1 | vigente | b |  |  |
-| 17 | III.2 (o III.3) | vigente | c |  |  |
+| 17 | III.2 | vigente | c |  |  |
 | 18 | III.3 | vigente | d |  |  |
 | 19 | III.3 | vigente | d |  |  |
 | 20 | III.4 | vigente | d |  |  |
@@ -77,7 +77,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 22 | III.6 | vigente | b |  |  |
 | 23 | III.7 | vigente | a |  |  |
 | 24 | IV.1 | anulada | ANULADA |  |  |
-| 25 | IV.2 (o IV.3) | vigente | c |  |  |
+| 25 | IV.3 (o IV.2) | vigente | c |  |  |
 | 26 | IV.4 | vigente | d |  |  |
 | 27 | IV.3 | vigente | d |  |  |
 | 28 | IV.4 | vigente | b |  |  |
@@ -131,7 +131,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 1 | V.3 (o V.6) | vigente | a |  |  |
 | 2 | VI.6 | vigente | a |  |  |
 | 3 | I.11 | vigente | d |  |  |
-| 4 | III.2 (o III.3) | vigente | a |  |  |
+| 4 | III.2 | vigente | a |  |  |
 | 5 | I.1 (o I.5) | vigente | c |  |  |
 
 ### Supuesto I
@@ -225,14 +225,14 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 9 | I.10 | vigente | c |  | = modelo A P1 10 |
 | 10 | I.9 (o I.8) | vigente | c |  | = modelo A P1 9 |
 | 11 | I.11 | vigente | c |  | = modelo A P1 11 |
-| 12 | II.3 (o III.3) | vigente | d |  | = modelo A P1 14 |
+| 12 | II.3 | vigente | d |  | = modelo A P1 14 |
 | 13 | II.1 | vigente | c |  | = modelo A P1 12 |
 | 14 | II.4 | vigente | d |  | = modelo A P1 15 |
-| 15 | II.2 (o III.3) | vigente | d |  | = modelo A P1 13 |
+| 15 | II.2 | vigente | d |  | = modelo A P1 13 |
 | 16 | III.1 | vigente | b |  | = modelo A P1 16 |
 | 17 | III.3 | vigente | d |  | = modelo A P1 18 |
 | 18 | III.3 | vigente | d |  | = modelo A P1 19 |
-| 19 | III.2 (o III.3) | vigente | c |  | = modelo A P1 17 |
+| 19 | III.2 | vigente | c |  | = modelo A P1 17 |
 | 20 | III.7 | vigente | a |  | = modelo A P1 23 |
 | 21 | V.6 (o III.5) | vigente | c |  | = modelo A P1 21. Revisado R1 frente a la Ley 4/2026 (en vigor 23-10-2026): la clave se mantiene. La ley añade al art. 2.4 la letra j) (ayudas económicas de emergencia o urgencia social); ninguna opción la recoge y la letra g) sigue igual. |
 | 22 | III.4 | vigente | d |  | = modelo A P1 20 |
@@ -240,7 +240,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 24 | IV.4 | vigente | d |  | = modelo A P1 26 |
 | 25 | IV.3 | vigente | d |  | = modelo A P1 27 |
 | 26 | IV.1 | anulada | ANULADA |  | = modelo A P1 24 |
-| 27 | IV.2 (o IV.3) | vigente | c |  | = modelo A P1 25 |
+| 27 | IV.3 (o IV.2) | vigente | c |  | = modelo A P1 25 |
 | 28 | IV.6 | vigente | a |  | = modelo A P1 30 |
 | 29 | IV.5 | vigente | a |  | = modelo A P1 29 |
 | 30 | IV.4 | vigente | b |  | = modelo A P1 28 |
@@ -292,7 +292,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 1 | V.3 (o V.6) | vigente | a |  | = modelo A P1R 1 |
 | 2 | VI.6 | vigente | a |  | = modelo A P1R 2 |
 | 3 | I.11 | vigente | d |  | = modelo A P1R 3 |
-| 4 | III.2 (o III.3) | vigente | a |  | = modelo A P1R 4 |
+| 4 | III.2 | vigente | a |  | = modelo A P1R 4 |
 | 5 | I.1 (o I.5) | vigente | c |  | = modelo A P1R 5 |
 
 ### Supuesto I
@@ -393,7 +393,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 17 | II.4 | vigente | a |  |  |
 | 18 | II.4 | vigente | a |  |  |
 | 19 | I.1 (o I.5) | vigente | d |  |  |
-| 20 | III.2 (o III.3) | vigente | b |  |  |
+| 20 | III.2 | vigente | b |  |  |
 | 21 | III.4 | vigente | a |  |  |
 | 22 | III.4 | vigente | b |  |  |
 | 23 | III.3 | vigente | b |  |  |
@@ -485,7 +485,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
 | 1 | III.3 (o II.4) | vigente | a |  |  |
-| 2 | III.2 (o III.3) | vigente | d |  |  |
+| 2 | III.2 | vigente | d |  |  |
 | 3 | III.3 | vigente | d |  |  |
 | 4 | II.4 | vigente | b |  |  |
 | 5 | III.3 (o II.3) | vigente | c |  |  |
@@ -496,7 +496,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 |---|---|---|---|---|---|
 | 1 | IV.8 (o IV.2) | vigente | a |  |  |
 | 2 | IV.4 | vigente | b |  |  |
-| 3 | IV.8 (o V.4) | vigente | a |  |  |
+| 3 | V.4 (o IV.8) | vigente | a |  |  |
 | 4 | III.3 (o I.8) | vigente | b |  |  |
 | 5 | III.3 | vigente | a |  |  |
 | 6 | III.3 | vigente | c |  |  |
@@ -519,7 +519,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
-| 1 | III.6 (o III.3) | vigente | c |  |  |
+| 1 | III.6 | vigente | c |  |  |
 | 2 | III.6 (o III.3) | vigente | c |  |  |
 | 3 | III.6 | vigente | a |  |  |
 | 4 | III.3 | vigente | d |  |  |
@@ -550,8 +550,8 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 14 | II.4 | vigente | d |  |  |
 | 15 | II.1 | vigente | a |  |  |
 | 16 | II.2 | vigente | b |  |  |
-| 17 | III.2 (o III.3) | vigente | c |  |  |
-| 18 | I.3 (o III.1) | vigente | c |  |  |
+| 17 | III.2 | vigente | c |  |  |
+| 18 | I.3 | vigente | c |  |  |
 | 19 | III.3 | vigente | d |  |  |
 | 20 | III.3 | vigente | d |  |  |
 | 21 | III.4 | vigente | d |  |  |
@@ -562,7 +562,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 26 | IV.1 | vigente | a |  |  |
 | 27 | IV.3 | vigente | c |  |  |
 | 28 | IV.4 | vigente | b |  |  |
-| 29 | IV.2 (o IV.8) | vigente | d |  |  |
+| 29 | IV.8 (o IV.2) | vigente | d |  |  |
 | 30 | IV.5 | vigente | b |  |  |
 | 31 | IV.6 | vigente | a |  |  |
 | 32 | IV.7 | vigente | d |  |  |
@@ -610,8 +610,8 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
 | 1 | I.7 | vigente | d |  |  |
-| 2 | III.2 (o III.3) | vigente | b |  |  |
-| 3 | II.3 (o III.3) | vigente | c |  |  |
+| 2 | III.2 | vigente | b |  |  |
+| 3 | II.3 | vigente | c |  |  |
 | 4 | IV.1 | vigente | c |  |  |
 | 5 | III.3 | vigente | b |  |  |
 
@@ -710,9 +710,9 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 14 | II.1 | vigente | a |  | = modelo A P1 15 |
 | 15 | II.2 | vigente | b |  | = modelo A P1 16 |
 | 16 | II.4 | vigente | d |  | = modelo A P1 14 |
-| 17 | I.3 (o III.1) | vigente | c |  | = modelo A P1 18 |
+| 17 | I.3 | vigente | c |  | = modelo A P1 18 |
 | 18 | III.3 | vigente | d |  | = modelo A P1 20 |
-| 19 | III.2 (o III.3) | vigente | c |  | = modelo A P1 17 |
+| 19 | III.2 | vigente | c |  | = modelo A P1 17 |
 | 20 | III.3 | vigente | d |  | = modelo A P1 19 |
 | 21 | III.4 | vigente | b |  | = modelo A P1 22 |
 | 22 | III.3 (o III.5) | vigente | d |  | = modelo A P1 24 |
@@ -722,7 +722,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 26 | IV.1 | vigente | a |  | = modelo A P1 26 |
 | 27 | IV.4 | vigente | b |  | = modelo A P1 28 |
 | 28 | IV.3 | vigente | c |  | = modelo A P1 27 |
-| 29 | IV.2 (o IV.8) | vigente | d |  | = modelo A P1 29 |
+| 29 | IV.8 (o IV.2) | vigente | d |  | = modelo A P1 29 |
 | 30 | IV.5 | vigente | b |  | = modelo A P1 30 |
 | 31 | IV.7 | vigente | d |  | = modelo A P1 32 |
 | 32 | IV.6 | vigente | a |  | = modelo A P1 31 |
@@ -770,8 +770,8 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
 | 1 | I.7 | vigente | d |  | = modelo A P1R 1 |
-| 2 | III.2 (o III.3) | vigente | b |  | = modelo A P1R 2 |
-| 3 | II.3 (o III.3) | vigente | c |  | = modelo A P1R 3 |
+| 2 | III.2 | vigente | b |  | = modelo A P1R 2 |
+| 3 | II.3 | vigente | c |  | = modelo A P1R 3 |
 | 4 | IV.1 | vigente | c |  | = modelo A P1R 4 |
 | 5 | III.3 | vigente | b |  | = modelo A P1R 5 |
 
@@ -944,7 +944,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 3 | V.3 | vigente | a |  |  |
 | 4 | V.2 | vigente-con-nota | b | Clave oficial discutida: el concepto 202 son arrendamientos de edificios y otras construcciones, créditos que el art. 43.2.b) Ley 47/2003 (LGP) especifica; el art. 63.1.a) LGP no deja a los titulares de los ministerios autorizar transferencias que incrementen los créditos del art. 43.2, de modo que la autoriza el Ministerio de Hacienda (art. 62 LGP): opción c, no la clave b. |  |
 | 5 | II.1 (o III.7) | vigente | b |  |  |
-| 6 | II.3 (o III.3) | vigente | b |  |  |
+| 6 | II.3 (o II.2) | vigente | b |  |  |
 | 7 | III.3 (o III.6) | vigente | c |  |  |
 | 8 | III.4 (o III.6) | vigente | d |  |  |
 | 9 | III.6 | vigente | d |  |  |
@@ -1018,7 +1018,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 1 | I.10 | vigente | b |  |  |
 | 2 | I.11 | vigente | c |  |  |
 | 3 | II.1 (o III.7) | vigente | a |  |  |
-| 4 | III.2 (o III.3) | vigente | b |  |  |
+| 4 | III.2 | vigente | b |  |  |
 | 5 | III.7 | vigente | c |  |  |
 | 6 | IV.8 | vigente | c |  |  |
 | 7 | III.4 (o V.6) | vigente-con-nota | c (Modificada) | Clave impresa «c Modificada»: el texto calificado puede diferir del cuestionario impreso. |  |
@@ -1101,7 +1101,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
 | 1 | III.3 | vigente | c |  |  |
-| 2 | III.2 (o III.3) | vigente | b |  |  |
+| 2 | III.2 | vigente | b |  |  |
 | 3 | III.3 | vigente | b |  |  |
 | 4 | III.3 | vigente | b |  |  |
 | 5 | IV.5 | vigente | c |  |  |
@@ -1136,7 +1136,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
 | 1 | III.3 | anulada | ANULADA |  |  |
-| 2 | III.3 (o III.2) | vigente | a |  |  |
+| 2 | III.3 | vigente | a |  |  |
 | 3 | III.3 | vigente | d |  |  |
 | 4 | IV.4 | vigente | d |  |  |
 | 5 | IV.5 (o IV.1) | vigente | c |  | Errata: la opción a menciona a «Juan Antonio», personaje del supuesto I. |
@@ -1182,7 +1182,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 5 | III.2 | vigente | a |  |  |
 | 6 | IV.4 (o IV.3) | vigente | b |  |  |
 | 7 | I.11 | vigente | a |  |  |
-| 8 | I.3 (o III.1) | vigente | d |  |  |
+| 8 | III.1 (o I.3) | vigente | d |  |  |
 | 9 | IV.9 (o IV.7) | vigente | d |  |  |
 | 10 | I.2 | vigente | a |  |  |
 | 11 | III.3 | vigente | a |  |  |
@@ -1271,7 +1271,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 9 | IV.5 (o IV.1) | vigente | d |  |  |
 | 10 | IV.5 (o IV.1) | vigente | a |  |  |
 | 11 | III.6 | anulada | ANULADA |  |  |
-| 12 | III.6 (o III.3) | vigente | a |  |  |
+| 12 | III.6 | vigente | a |  |  |
 | 13 | III.6 (o III.3) | vigente | b |  |  |
 | 14 | IV.4 | vigente | c |  |  |
 | 15 | IV.6 | vigente | c |  |  |
@@ -1345,12 +1345,12 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 8 | II.1 | vigente-con-nota | a |  | Denominación actual: «(ahora de Hacienda y Función Pública)» → hoy, Ministerio para la Transformación Digital y de la Función Pública (RD 829/2023). El art. 6.2.e RD 208/1996 sigue diciendo «Ministerio para las Administraciones Públicas». |
 | 9 | II.1 | vigente | c |  |  |
 | 10 | II.1 (o III.7) | vigente | a |  |  |
-| 11 | II.2 (o III.3) | vigente | b |  |  |
+| 11 | II.2 | vigente | b |  |  |
 | 12 | II.2 | vigente | a |  |  |
 | 13 | II.3 (o II.2) | vigente | d |  |  |
 | 14 | II.4 | vigente | d |  |  |
 | 15 | I.3 | vigente | d |  |  |
-| 16 | III.2 (o III.3) | vigente | d |  |  |
+| 16 | III.2 | vigente | d |  |  |
 | 17 | III.3 | vigente | b |  |  |
 | 18 | III.4 | vigente | c |  |  |
 | 19 | III.4 | vigente | c |  |  |
@@ -1361,7 +1361,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 24 | IV.3 (o IV.2) | vigente | a |  |  |
 | 25 | IV.4 | vigente | a |  |  |
 | 26 | IV.4 | vigente | a |  |  |
-| 27 | V.4 (o IV.5) | vigente | c |  |  |
+| 27 | V.4 | vigente | c |  |  |
 | 28 | V.4 | vigente | c |  |  |
 | 29 | IV.6 | vigente | d |  |  |
 | 30 | IV.8 | vigente | c |  |  |
@@ -1374,7 +1374,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 37 | V.4 | vigente | c |  |  |
 | 38 | V.5 | vigente | a |  |  |
 | 39 | V.3 | vigente | b |  |  |
-| 40 | II.2 (o III.3) | vigente | a |  |  |
+| 40 | II.2 (o II.3) | vigente | a |  |  |
 | 41 | VI.1 | vigente | c |  |  |
 | 42 | VI.1 | vigente | d |  |  |
 | 43 | VI.1 | vigente | c |  |  |
@@ -1420,7 +1420,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
-| 1 | II.2 (o III.3) | vigente | a |  |  |
+| 1 | II.2 | vigente | a |  |  |
 | 2 | II.1 | vigente | b |  |  |
 | 3 | II.1 | vigente | c |  |  |
 | 4 | III.6 | vigente | d |  |  |
@@ -1436,7 +1436,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 14 | IV.7 | vigente | d |  |  |
 | 15 | IV.1 | vigente | c |  |  |
 | 16 | IV.5 | vigente | d |  |  |
-| 17 | IV.5 (o IV.4) | norma modificada: TREBEP art. 49.c | a |  | El RDL 9/2025, de 29 de julio, amplió el permiso del progenitor distinto de la madre biológica de 16 a 19 semanas; la opción a ya no es correcta. |
+| 17 | IV.5 | norma modificada: TREBEP art. 49.c | a |  | El RDL 9/2025, de 29 de julio, amplió el permiso del progenitor distinto de la madre biológica de 16 a 19 semanas; la opción a ya no es correcta. |
 | 18 | IV.4 | vigente | b |  |  |
 | 19 | IV.6 | vigente | c |  |  |
 | 20 | IV.4 (o III.7) | vigente | b |  |  |
@@ -1460,7 +1460,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 3 | III.3 | vigente | a |  |  |
 | 4 | III.3 (o III.5) | vigente-con-nota | a | Clave oficial discutida: la opción clave toma la salvedad del art. 95.4 Ley 39/2015, pensada para la caducidad por inactividad del interesado; la opción c también es defendible por el art. 25.1.b. |  |
 | 5 | III.3 (o III.5) | vigente | c |  |  |
-| 6 | III.3 | vigente | b |  |  |
+| 6 | III.2 (o III.3) | vigente | b |  |  |
 | 7 | II.2 | vigente | a |  |  |
 | 8 | II.2 | vigente | d |  |  |
 | 9 | III.4 | anulada | ANULADA |  |  |
@@ -1516,7 +1516,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 19 | II.1 | vigente | b |  |  |
 | 20 | II.1 | vigente | b |  |  |
 | 21 | II.2 | vigente | c |  |  |
-| 22 | II.3 (o III.3) | vigente | a |  |  |
+| 22 | II.3 | vigente | a |  |  |
 | 23 | II.4 | vigente | d |  |  |
 | 24 | II.4 | vigente | c |  |  |
 | 25 | III.6 | vigente | b |  |  |
@@ -1528,7 +1528,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 31 | IV.2 | norma modificada: RD 829/2023 art. 1 | a |  | Desde el RD 829/2023, de 20 de noviembre, la función pública pertenece al Ministerio para la Transformación Digital y de la Función Pública, y la OEP se aprueba a propuesta de su titular; ninguna opción es ya correcta. |
 | 32 | IV.4 | vigente | b |  |  |
 | 33 | V.4 (o IV.3) | vigente | a |  |  |
-| 34 | IV.8 (o IV.1) | vigente | a |  |  |
+| 34 | IV.1 (o IV.8) | vigente | a |  |  |
 | 35 | IV.8 | vigente | d |  |  |
 | 36 | V.2 | vigente | b |  |  |
 | 37 | V.1 (o V.2) | vigente | a |  |  |
@@ -1571,8 +1571,8 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
 | 1 | VI.7 | vigente | b |  |  |
-| 2 | I.8 (o III.1) | vigente | b |  |  |
-| 3 | IV.1 (o IV.5) | vigente | b |  |  |
+| 2 | III.3 (o I.8) | vigente | b |  |  |
+| 3 | IV.5 (o IV.1) | vigente | b |  |  |
 | 4 | V.3 | vigente | c |  |  |
 | 5 | III.4 | vigente | c |  |  |
 
@@ -1582,8 +1582,8 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 |---|---|---|---|---|---|
 | 1 | III.4 (o V.6) | vigente | a |  |  |
 | 2 | III.4 | vigente | b |  |  |
-| 3 | III.6 (o III.3) | vigente | b |  |  |
-| 4 | III.2 (o III.3) | vigente | b |  |  |
+| 3 | III.6 | vigente | b |  |  |
+| 4 | III.2 | vigente | b |  |  |
 | 5 | III.3 (o III.6) | vigente-con-nota | d |  | Denominación actual: «Ministra de Hacienda y Función Pública» → hoy, titular del Ministerio de Hacienda (RD 829/2023). |
 | 6 | III.3 | vigente | d |  |  |
 | 7 | II.1 | vigente | c |  |  |
@@ -1643,5 +1643,5 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 1 | IV.4 (o IV.7) | vigente | c |  |  |
 | 2 | III.3 | vigente | a |  |  |
 | 3 | IV.3 | vigente-con-nota | d | Clave oficial discutida: la opción clave nombra una «Secretaria de Estado de Hacienda y Función Pública»; el órgano era la Secretaría de Estado de Función Pública. | Denominación actual: Secretaría de Estado de Función Pública, del Ministerio para la Transformación Digital y de la Función Pública (RD 829/2023). |
-| 4 | III.2 (o III.3) | vigente | c |  |  |
+| 4 | III.2 | vigente | c |  |  |
 | 5 | III.4 | vigente | a |  |  |
