@@ -4256,3 +4256,188 @@ Juanjo, after C2's esquema check found the same wording in C2's `m01-l04`.
   print, provenance, question identity and reports, saved pages); frontend glossary 59 passed.
 - C2: no C2 sentence or row inherits either edited C1 text (C2 reads «salvo que la LOPJ…», verified in C2's own
   round). `provenance.py record m01-l04` rerun for C2: record identical; `test_provenance.py` 41 pass.
+
+## C1 audit A1 — RDL 31/2026 closed (2026-11-28)
+
+The «Open item — RDL 31/2026 convalidación pendiente» above is **closed**: boe.es (BOE-A-2026-21872, referencias posteriores)
+lists «SE PUBLICA Acuerdo de convalidación, por Resolución de 18 de noviembre de 2026». Its revert list is void; nothing reverts.
+Still open, dated: the «desde 01-12-2026» marks and the two «Cambio pendiente» Normativa notes (m04-l09, m04-l07) and the
+01-12-2026 items of `normativa.yaml` (RDL 4/2000 art. 19.1; LGSS arts. 144.4, 169.1.a), 171, 172, 173.1) flip on 2026-12-01
+(today was 2026-11-28); LGSS 309.1 stays pending until 2027-01-01. RDL 35/2026 and 36/2026 were convalidated the same day.
+
+
+## C1 audit A1 — revert lists for Reales decretos-leyes in force and not yet convalidated (2026-11-28)
+
+boe.es shows no «Acuerdo de convalidación» on 2026-11-28 for RDL 38/2026 (BOE 18-11), 39/2026 (BOE 18-11), 40/2026 (BOE 21-11)
+and 42/2026 (BOE 25-11). The course states them as law in force with no mark. If the Congreso does not convalidate one (BOE
+«derogación»), revert exactly the items below; pre-change text of every file: commit `9a188d24` (questions: the drafts are
+git-ignored; their A1 «before» text is in `docs/_work/c1-audit/a1/part7/Q1.md` and `Q2.md`, and the generated exercises at
+`9a188d24`). Convalidation deadline: art. 86.2 CE (30 días hábiles from publication, as the earlier RDL 31/2026 item counted); recheck boe.es for each from 2026-12-17.
+Coupled files: ET holds both RDL 39 and 42 (revert to the old ET file only if both fall); LCSP holds RDL 39 and 40.
+
+
+# Revert list — group A (m04-l05; TREBEP arts. 48–49)
+
+### RDL 42/2026 — TREBEP arts. 48 (fallecimiento, lactancia, guarda legal, n) and 49 (nacimiento, adopción, parental, cáncer, apartado 2) (content/age-administrativo-c1/es/lessons/m04-l05.md:178–327, before text restored from commit 9a188d24)
+
+Fastest exact rollback of the lesson: `git show 9a188d24:content/age-administrativo-c1/es/lessons/m04-l05.md` restores every
+line below (group A made no other edit to this file). Sentence by sentence (AFTER line → restore):
+
+Lesson / table rows (art. 48 table):
+- l. 178 → `| Fallecimiento del cónyuge, pareja de hecho o familiar de primer grado | Tres días hábiles en la misma localidad; cinco en distinta | art. 48.a) TREBEP |`
+- l. 179 → `| Fallecimiento de familiar de segundo grado | Dos días hábiles en la misma localidad; cuatro en distinta | art. 48.a) TREBEP |`
+- l. 184, sentence in the lactancia cell → «Puede sustituirse por un permiso retribuido que acumule el tiempo en jornadas completas, solo desde el final del permiso por nacimiento, adopción, guarda, acogimiento o del progenitor diferente de la madre biológica.»
+- l. 186, first cell second clause → «…; cuidado de familiar hasta el segundo grado que no pueda valerse por sí mismo y no desempeñe actividad retribuida»
+- l. 192 → delete the row `| Acompañamiento, por designación de la persona, el día en que se practique o autoadministre la prestación de ayuda para morir | Ese día | art. 48.n) TREBEP |`
+
+Lesson / table rows (art. 49 table; restore the HEAD order: a), b), c) progenitor, d), e), f), g) parental):
+- l. 206 → `| Nacimiento, madre biológica | Diecinueve semanas, treinta y dos en monoparentalidad: seis obligatorias a jornada completa tras el parto; once (veintidós) hasta los doce meses; dos (cuatro) hasta los ocho años | art. 49.a) TREBEP |`
+- l. 207 → first sentence «Diecinueve semanas por adoptante, guardador o acogedor, treinta y dos en monoparentalidad: seis ininterrumpidas, obligatorias y a jornada completa tras la resolución judicial o la decisión administrativa; once (veintidós) dentro de los doce meses desde el nacimiento o desde la resolución o decisión; dos (cuatro) hasta los ocho años.»; citation `art. 49.b) TREBEP`
+- re-insert after the adopción row → `| Progenitor diferente de la madre biológica | Diecinueve semanas; treinta y dos en monoparentalidad; seis obligatorias, ininterrumpidas y a jornada completa | art. 49.c) TREBEP |`
+- l. 209 violencia → citation `art. 49.d) TREBEP`
+- l. 210 cáncer → first sentence «Si ambos progenitores trabajan, reducción de al menos la mitad de la jornada para el cuidado, durante la hospitalización y tratamiento continuado, del hijo menor afectado por cáncer o por otra enfermedad grave que implique un ingreso hospitalario de larga duración y requiera su cuidado directo, continuo y permanente, acreditado por informe del servicio público de salud, del órgano administrativo sanitario de la comunidad autónoma o de la entidad sanitaria concertada.»; citation `art. 49.e) TREBEP`
+- l. 211 terrorismo → citation `art. 49.f) TREBEP`
+- l. 208 parental → move back to the last row of the table; citation `art. 49.g) TREBEP`
+
+Lesson / bullets:
+- l. 213–216 → «- El parto prematuro o la hospitalización del neonato amplía el permiso tantos días como dure, con un máximo de trece semanas adicionales; la discapacidad del hijo, dos semanas para ambos progenitores; el parto múltiple, una por hijo desde el segundo para cada uno (art. 49.a) TREBEP).»
+- l. 217–218 → «- Las once y las dos semanas pueden disfrutarse a tiempo parcial cuando las necesidades del servicio lo permitan. El disfrute interrumpido exige un preaviso de al menos quince días y se hace por semanas completas (art. 49.a)–c) TREBEP).»
+- l. 219–223 → «- La reducción del artículo 49.e) llega como máximo a los 23 años del hijo, o a los 26 si antes de los 23 acredita una discapacidad igual o superior al 65 por ciento (art. 49.e) TREBEP). Con gran discapacidad o gran dependencia puede prorrogarse excepcionalmente más allá de esas edades mientras persista la necesidad de cuidado y la convivencia (art. 49.e) TREBEP). En esos casos ambos progenitores pueden compartir hasta el 100 % de reducción, de forma simultánea y proporcional (art. 49.e) TREBEP).»
+- l. 327 «Lo que más cae» → «- La madre biológica tiene diecinueve semanas de permiso por nacimiento, dos de ellas hasta que el hijo cumpla ocho años (art. 49.a) TREBEP).»
+
+Esquema rows: none (the permisos tables are plain tables, no `:::esquema` block). Glossary: none.
+
+«Normativa» note: none changed in m04-l05 (l. 333 lists «48, 49», valid in both versions).
+
+Caveat on the Ley 4/2026 layer: the old 49.e) text restored above is the 2026-10-03 file's (it already integrates Ley
+4/2026 DF 11 «gran discapacidad o gran dependencia» and «entre los dos progenitores»), so a rollback of RDL 42/2026 does
+not undo Ley 4/2026.
+
+Questions to re-check or drop: all 42 ids in `docs/_work/c1-audit/a1/part3/A.questions.json`. If part 7 rewrites them to
+the RDL 42/2026 text, a rollback must restore their 9a188d24 versions (drafts in `docs/age-verification/bank/bloque-iv/m04-l05.draft.json`,
+`docs/age-verification/cases/sp-0{2,6,8}.draft.json`, `sp-15`, `sp-19`; rebuild with `build_exercises.py`). The official
+items ofi-conv2025-a q089 / ofi-conv2025-b q112 (art. 49.c) reference) are correct again under the old text.
+
+`normativa.yaml` (entry `TREBEP (RDL 5/2015)`, boe_id BOE-A-2015-11719): point `file:` back to
+`sources/normativa/BOE-A-2015-11719_trebep_2026-10-03.pdf` (kept on disk); `consolidated_as_of` and
+`version_vigente.consolidated_as_of` back to "2026-10-03"; remove the RDL 42/2026 item from `amended_2025_2026` and from
+`cambios_aplicados`, and the `note` about it. The RDL file `BOE-A-2026-24700_rdl-42-2026_2026-11-25.pdf` can stay (other
+groups cite it for ET/LGSS) or go with the last of them.
+
+Rebuild after the rollback: `source-index.json` for C1 (as in part 2a), `excerpts.json` / `citations.es.txt` if the
+course build regenerates them from the lesson, then from `backend/` run `uv run pytest tests/test_esquema.py -q` and
+`uv run pytest tests/test_citations.py -q -k "not frozen"`; goldens per the round's close step (part 9).
+
+Coupled rollbacks in other groups (same RDL): m04-l09 l. 124–125 (art. 177 LGSS citing «arts. 49.1.a), 49.1.b) y 49.2»
+TREBEP, edited by another group) must go back together with this one, or its TREBEP references will point at letters
+that no longer exist.
+
+
+# Revert list — group B
+
+### RDL 40/2026 — Ley 53/1984 art. 19.b) (content/age-administrativo-c1/es/lessons/m04-l06.md:104-109, before text restored from commit 9a188d24)
+
+- Lesson sentence to restore: delete the added second sentence of list item b), so lines 104–107 read again:
+  «- b) La dirección de seminarios o el dictado de cursos o conferencias en Centros oficiales destinados a la formación
+  de funcionarios o profesorado, cuando no tenga carácter permanente o habitual ni supongan más de setenta y cinco
+  horas al año, así como la preparación para el acceso a la función pública en los casos y forma que
+  reglamentariamente se determine.»
+  (`git show 9a188d24:content/age-administrativo-c1/es/lessons/m04-l06.md`, lines 104–107.)
+- Esquema / glossary: none changed.
+- «Normativa» note: none changed.
+- Questions to re-check: m04-l06-q052 (distractor «ciento cincuenta horas» loses its new meaning again — fine either way),
+  m04-l06-q053, m04-l06-q059; ofi-conv2020 q028, ofi-conv2025-a q029, ofi-conv2025-b q027 (art. 4.1 wording without
+  «profesor universitario sustituto»). None to drop.
+- `normativa.yaml`: entry «Ley 53/1984 (incompatibilidades)» → `file: "sources/normativa/BOE-A-1985-151_ley-incompatibilidades_2024-06-08.pdf"`,
+  `consolidated_as_of: "2024-06-08"`, remove the RDL 40/2026 line in `amended_2025_2026`, the `cambios_aplicados` RDL
+  40/2026 item and the note.
+- Rebuild: `source-index.json` for C1 (as in part 2a), excerpts/citation goldens touching `boe-a-1985-151-art-19`, then
+  `uv run pytest tests/test_esquema.py tests/test_citations.py -q`.
+
+### RDL 40/2026 — RDL 4/2000 art. 7.1 (content/age-administrativo-c1/es/lessons/m04-l07.md:58-62 and :78, before text restored from commit 9a188d24)
+
+- Lesson sentence to restore (lines 58–61):
+  «Conserva la condición de mutualista, con los mismos derechos y obligaciones que en servicio activo, al pasar a
+  servicios especiales (con las salvedades del art. 8.1.c) y 8.3), servicios en Comunidades Autónomas, expectativa de
+  destino, excedencia forzosa, excedencia por el cuidado de familiares y suspensión provisional o firme de funciones
+  (art. 7.1 RDL 4/2000).»
+- Esquema row «Conservación de la condición de mutualista, con los mismos derechos y obligaciones que en servicio
+  activo» (line 78 → 77), Regla cell to restore: «Servicios especiales, salvo lo dispuesto en el párrafo c) del apartado 1
+  y en el apartado 3 del artículo 8; servicios en Comunidades Autónomas; expectativa de destino; excedencia forzosa;
+  excedencia por el cuidado de familiares; suspensión provisional o firme de funciones».
+- Glossary: none changed (`g-mutualista` untouched).
+- «Normativa» note: none changed.
+- Questions to re-check: m04-l07-q013, m04-l07-q014 (lists of art. 7.1 situations; keys hold under both texts). None to
+  drop.
+- `normativa.yaml`: entry RDL 4/2000 (BOE-A-2000-12140) → `file: "sources/normativa/BOE-A-2000-12140_trlssfce_2026-10-21.pdf"`
+  and its `consolidated_as_of`; remove the RDL 40/2026 item from `amended_2025_2026` / `cambios_aplicados` and the
+  RDL 40/2026 part of the note. Keep the RDL 31/2026 (art. 19.1, «desde» 2026-12-01) data: the 2026-10-21 file already
+  carries it.
+- Rebuild: C1 `source-index.json`, excerpts/goldens touching `boe-a-2000-12140-art-7`, then the two test files above.
+
+
+# A1 revert list — group C (m04-l08, m04-l09)
+
+### RDL 42/2026 — art. 177 LGSS cross-reference to TREBEP art. 49 (content/age-administrativo-c1/es/lessons/m04-l09.md:123–125, before text restored from commit 9a188d24)
+- Lesson sentence to restore (m04-l09.md:123–125):
+  «El nacimiento, la adopción, la guarda con fines de adopción y el acogimiento familiar son situaciones protegidas
+  durante los períodos de descanso del art. 48.4–6 del Estatuto de los Trabajadores y del art. 49.a), b) y c) del
+  Estatuto Básico del Empleado Público (art. 177 LGSS).»
+- Esquema rows: none changed. Glossary: none changed.
+- «Normativa» note: none added (the m04-l09 Normativa line lists art. 177 already; the RDL 31/2026 «Cambio pendiente»
+  note is not this RDL's).
+- Questions to re-check: m04-l09-q031 (art. 177 LGSS), sp-16-q13 (art. 179.1 LGSS, nacimiento scenario). Also, for the ET
+  part of RDL 42 (34.8, 37.3, 37.6, 48.4–5): m04-l08-q028 (art. 34.1 ET) — key unaffected either way.
+- normativa.yaml: point LGSS back to `sources/normativa/BOE-A-2015-11724_lgss_2026-10-21.pdf`. Note this file also
+  carries RDL 35/2026 art. 71 (convalidated): the old file predates art. 71's change too, which no C1 lesson states, so
+  pointing back loses nothing the lessons use; mark it in the note. ET: point back to
+  `sources/normativa/BOE-A-2015-11430_et_2026-10-21.pdf` only if RDL 39/2026 also falls (both RDLs are in the 11-25 ET
+  text); otherwise keep the 11-25 file and note that 34.8/37.3/37.6/48.4–5 revert (no lesson sentence depends on them).
+- Rebuild: `source-index.json` for C1 (source-index rebuild as in part 2a), then from `backend/`
+  `uv run pytest tests/test_esquema.py -q` and `uv run pytest tests/test_citations.py -q -k "not frozen"`; excerpts/goldens
+  as the close scripts require.
+
+### RDL 39/2026 — ET arts. 4, 8, 12, 14–17, 21, 21 bis, 28, 59, DA 30.ª (no lesson change; nothing to restore from commit 9a188d24)
+- Lesson/esquema/glossary sentences to restore: none (m04-l08 states arts. 4.1, 15.1 only, unchanged by this RDL).
+- «Normativa» note: none.
+- Questions to re-check: m04-l08-q022 (art. 15.1 ET), m04-l08-q024 (art. 4.1 ET) — cited apartados unchanged; re-check
+  only that the anchor text still matches.
+- normativa.yaml: ET back to `sources/normativa/BOE-A-2015-11430_et_2026-10-21.pdf` only if RDL 42/2026 also falls (see
+  above); otherwise keep `_2026-11-25` with a note.
+- Rebuild: source-index for C1; esquema and citations tests as above.
+
+
+# A1 revert list — group D
+
+No lesson, esquema or glossary sentence was changed by group D, so no sentence needs restoring for any RDL below.
+Only the stored source files would point back.
+
+### RDL 39/2026 — LCSP arts. 201, 211.1.j), 212.1 (no file:line changed; before text restored from commit 9a188d24: nothing to restore)
+- Lesson/esquema/glossary sentences to restore: none (m03-l04:341–342 was judged right and left unchanged).
+- «Normativa» note: none changed.
+- Questions to re-check or drop: none whose key changes; m03-l04-q224, m03-l04-q225, m03-l04-q226 and sp-04-q29 cite
+  art. 211.1 LCSP and stay valid under either wording (see `part3/D.questions.json`).
+- `normativa.yaml`: entry `BOE-A-2017-12902` → `file: "sources/normativa/BOE-A-2017-12902_lcsp_2026-04-09.pdf"`,
+  `consolidated_as_of: "2026-04-09"`; drop the RDL 39/2026 lines from `amended_2025_2026`, `cambios_aplicados` and
+  `note`. The old file also lacks the RDL 40/2026 DA 59–60: if only RDL 39/2026 is repealed, keep the 11-21 file and
+  note that arts. 201, 211, 212 read as in the 04-09 file.
+- Rebuild: `source-index.json` for C1 (as in part 2a), then the citation/excerpt checks.
+
+### RDL 40/2026 — LCSP DA 59.ª and DA 60.ª (no file:line changed; nothing to restore)
+- Lesson/esquema/glossary sentences to restore: none (the course states neither DA).
+- «Normativa» note: none.
+- Questions: none.
+- `normativa.yaml`: same LCSP entry as above; if both RDL 39 and 40 fall, point back to
+  `BOE-A-2017-12902_lcsp_2026-04-09.pdf`; if only RDL 40 falls, keep the 11-21 file and drop the RDL 40/2026 lines.
+- Rebuild: `source-index.json` for C1.
+
+### RDL 38/2026 — LO 2/2012 DA 6.ª prórroga note; Ley 31/2022 title VIII notes (no file:line changed; nothing to restore)
+- Lesson/esquema/glossary sentences to restore: none (no lesson states the DA 6.ª prórroga or title VIII of Ley 31/2022).
+- «Normativa» note: none.
+- Questions: none.
+- `normativa.yaml`: entry `BOE-A-2012-5730` → `file: "sources/normativa/BOE-A-2012-5730_loepsf_2025-12-03.pdf"`,
+  `consolidated_as_of: "2025-12-03"`, drop the RDL 38/2026 line; entry `BOE-A-2022-22128` →
+  `file: "sources/normativa/BOE-A-2022-22128_pge-2023_2026-09-30.html"`, `consolidated_as_of: "2026-09-30"`.
+- Rebuild: `source-index.json` for C1.
+
+

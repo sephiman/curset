@@ -2889,3 +2889,12 @@ PASS, q041 and q023 (unchanged) PASS. Rebuilt bloque IV and `excerpts.json`: no 
 excerpts); goldens unchanged from Follow-up 2. Affected subsets: backend 172 passed (excerpts, citations, identity,
 cases, manifest, esquema, glossary), frontend glossary 55 passed. Closed from «Still open»: the m04-l09 old-wording
 quotes.
+
+## C1 audit A1 — RDL 31/2026 closed (2026-11-28)
+
+The «Open item — RDL 31/2026 convalidación pendiente» above is **closed**: boe.es (BOE-A-2026-21872, referencias posteriores)
+lists «SE PUBLICA Acuerdo de convalidación, por Resolución de 18 de noviembre de 2026». Its revert list is void; nothing reverts.
+Still open, dated: the «desde 01-12-2026» marks and the two «Cambio pendiente» Normativa notes (m04-l09, m04-l07) and the
+01-12-2026 items of `normativa.yaml` (RDL 4/2000 art. 19.1; LGSS arts. 144.4, 169.1.a), 171, 172, 173.1) flip on 2026-12-01
+(today was 2026-11-28); LGSS 309.1 stays pending until 2027-01-01. RDL 35/2026 and 36/2026 were convalidated the same day.
+

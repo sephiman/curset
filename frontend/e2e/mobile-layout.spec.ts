@@ -14,7 +14,7 @@ function phone(width: number) {
 
 const TYPICAL_FIRST_QUESTION_SEED = 7;
 // This draw includes m06-l05-q158, whose stem holds an Excel formula with no break opportunity.
-const LONG_FORMULA_SEED = 1;
+const LONG_FORMULA_SEED = 48;
 const LONG_FORMULA = "=SI(Y(NO(B14<B7);NO(C14<B5));B14*B8;0)";
 
 /** The question's stem on screen, found by its opening words. */
