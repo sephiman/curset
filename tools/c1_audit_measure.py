@@ -21,8 +21,9 @@ def count(text: str) -> int:
 
 
 def snapshot_text(lesson_id: str) -> str:
-    for path in (ROOT / "docs/_work/c1-audit/a2").glob(f"*/before/{lesson_id}.md"):
-        return path.read_text(encoding="utf-8")
+    for round_name in ("a3", "a2"):
+        for path in (ROOT / "docs/_work/c1-audit" / round_name).glob(f"*/before/{lesson_id}.md"):
+            return path.read_text(encoding="utf-8")
     return ""
 
 
@@ -38,7 +39,7 @@ def measure(lesson_id: str) -> dict[str, int]:
         if raw.startswith("## "):
             if first_para:
                 for para in "\n".join(preamble).split("\n\n"):
-                    target = "aids" if para.strip() and para.strip() not in before else "prose"
+                    target = "aids" if para.strip() and re.sub(r" ?\(Preguntado: [^)]*\)", "", para).strip() not in before else "prose"
                     amount = count(para)
                     aids, prose = (aids + amount, prose) if target == "aids" else (aids, prose + amount)
             section = raw[3:].strip()

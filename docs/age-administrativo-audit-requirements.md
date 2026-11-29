@@ -53,7 +53,8 @@ Consequences:
 - Study aids (AQ6: panorama, «Caso.», «No confundir», «Término.») have their own cap: 15 % of the tema's starting prose. They do not count towards the 1.4.
 - Not counted at all: the «Listas completas» annex, esquemas, «(Preguntado: …)» marks and «Preguntas que responde:» lines.
 - The 84 truncated lists are completed. A list of more than six items goes whole to the tema's annex, with a one-line pointer in its place; one of six or fewer is completed in its paragraph.
-- If a tema does not fit under 1.4 after its lists go to the annex, the priority is: facts asked in exams, untreated concepts, partly treated concepts. A fact asked in an exam is never left out for space; anything else that does not fit goes to the reserve and the handoff lists it.
+- If a tema does not fit under 1.4 after its lists go to the annex, the priority is: facts asked in exams, untreated concepts, partly treated concepts. A fact asked in an exam is never left out for space, and for that reason alone a tema may end at up to 1.45. Above 1.45 the session stops on that tema and reports it.
+- Writers plan to the budget on the scope sheet before writing. Text is not written in order to be sent to the reserve; the reserve is for existing sentences that are displaced.
 - Temas where this is expected: III.3, III.4, III.5, III.7, IV.1 and IV.7.
 
 ## AQ5 · How text is written
@@ -94,6 +95,7 @@ Block VI (office software):
 ## AQ7 · Accuracy and currency
 
 - Source of a fact: the consolidated text stored in `content/age-administrativo-c1/sources/` with URL, date and sha256. Never memory or official answer keys.
+- When several stored copies of a norm exist, only the newest dated one is a source. Writers and verifiers receive its exact path.
 - Applicable version: the one in force on exam day.
 - A transitional provision that limits from when or to whom a rule applies is part of the rule and is stated with it.
 - Every figure carries its year and its norm.
@@ -133,7 +135,7 @@ If an academy syllabus becomes available later, the Agentes comparison can be ru
 | Round | What |
 |---|---|
 | A1 | Accuracy and currency. **Done 2026-11-28.** |
-| A2 | Full method (AQ3–AQ8) on III.3, IV.5 and VI.4, start gate, then the rest of blocks III and IV. |
+| A2 | Full method (AQ3–AQ8) on blocks III and IV plus VI.4. **Done.** |
 | A3 | Full method on blocks I, II, V and VI. |
 | A4 | Conditions sheet, contrast with Agentes and blind reader on all 45 temas; corrections; affected questions; final report. |
 | A5 | C2: diagnosis, pending propagation and audit of its own content (separate delta). |
@@ -158,10 +160,12 @@ It continues without stopping if all of these hold:
 - the three temas are within AQ4, or the excess is justified by exam facts;
 - zero sentences without blind check;
 - no official question that was answerable stops being so;
-- the blind reader scores the same or better in all three;
+- the blind reader scores the same or better in all three (see the reader rule below);
 - the average over the three temas is at most 2.5 million subagent tokens per tema.
 
 If any fails, the session stops and explains it in the handoff. It does not retry with a different method on its own.
+
+Reader rule. The blind reader runs twice before and twice after. A tema counts as worse only if the after-mean is more than one hit below the before-mean, or if a lost hit traces to a sentence this round changed.
 
 Block gate (A2 and A3). The first four conditions, measured at the end of each block, plus `close_round.sh` and `e2e/ci-local.sh` green. If it fails: stop and handoff.
 

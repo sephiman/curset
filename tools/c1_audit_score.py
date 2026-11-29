@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "docs/_work/c1-audit/a2"
+WORK = ROOT / "docs/_work/c1-audit" / os.environ.get("C1_AUDIT_ROUND", "a3")
 
 
 def voided(tema: str) -> set[str]:

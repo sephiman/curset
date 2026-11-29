@@ -73,7 +73,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 18 | III.3 | vigente | d |  |  |
 | 19 | III.3 | vigente | d |  |  |
 | 20 | III.4 | vigente | d |  |  |
-| 21 | V.6 (o III.5) | vigente | c |  | Revisado R1 frente a la Ley 4/2026 (en vigor 23-10-2026): la clave se mantiene. La ley añade al art. 2.4 la letra j) (ayudas económicas de emergencia o urgencia social); ninguna opción la recoge y la letra g) sigue igual. |
+| 21 | III.5 (o V.6) | vigente | c |  | Revisado R1 frente a la Ley 4/2026 (en vigor 23-10-2026): la clave se mantiene. La ley añade al art. 2.4 la letra j) (ayudas económicas de emergencia o urgencia social); ninguna opción la recoge y la letra g) sigue igual. |
 | 22 | III.6 | vigente | b |  |  |
 | 23 | III.7 | vigente | a |  |  |
 | 24 | IV.1 | anulada | ANULADA |  |  |
@@ -86,7 +86,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 31 | IV.7 | vigente | c |  |  |
 | 32 | IV.8 | vigente | d |  |  |
 | 33 | IV.9 | vigente | c |  |  |
-| 34 | V.1 (o V.2) | vigente | c |  |  |
+| 34 | V.1 | vigente | c |  |  |
 | 35 | V.2 | vigente | a |  |  |
 | 36 | V.3 | vigente | b |  |  |
 | 37 | V.4 | vigente | a |  |  |
@@ -122,7 +122,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 67 | VI.8 (o VI.2) | vigente | d |  |  |
 | 68 | VI.8 | vigente | c |  |  |
 | 69 | VI.8 (o VI.1) | vigente | b |  |  |
-| 70 | VI.1 (o VI.8) | vigente | b |  |  |
+| 70 | VI.1 | vigente | b |  |  |
 
 ### Primera parte — preguntas de reserva
 
@@ -132,7 +132,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 2 | VI.6 | vigente | a |  |  |
 | 3 | I.11 | vigente | d |  |  |
 | 4 | III.2 | vigente | a |  |  |
-| 5 | I.1 (o I.5) | vigente | c |  |  |
+| 5 | I.5 | vigente | c |  |  |
 
 ### Supuesto I
 
@@ -234,7 +234,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 18 | III.3 | vigente | d |  | = modelo A P1 19 |
 | 19 | III.2 | vigente | c |  | = modelo A P1 17 |
 | 20 | III.7 | vigente | a |  | = modelo A P1 23 |
-| 21 | V.6 (o III.5) | vigente | c |  | = modelo A P1 21. Revisado R1 frente a la Ley 4/2026 (en vigor 23-10-2026): la clave se mantiene. La ley añade al art. 2.4 la letra j) (ayudas económicas de emergencia o urgencia social); ninguna opción la recoge y la letra g) sigue igual. |
+| 21 | III.5 (o V.6) | vigente | c |  | = modelo A P1 21. Revisado R1 frente a la Ley 4/2026 (en vigor 23-10-2026): la clave se mantiene. La ley añade al art. 2.4 la letra j) (ayudas económicas de emergencia o urgencia social); ninguna opción la recoge y la letra g) sigue igual. |
 | 22 | III.4 | vigente | d |  | = modelo A P1 20 |
 | 23 | III.6 | vigente | b |  | = modelo A P1 22 |
 | 24 | IV.4 | vigente | d |  | = modelo A P1 26 |
@@ -249,7 +249,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 33 | IV.7 | vigente | c |  | = modelo A P1 31 |
 | 34 | V.3 | vigente | b |  | = modelo A P1 36 |
 | 35 | V.2 | vigente | a |  | = modelo A P1 35 |
-| 36 | V.1 (o V.2) | vigente | c |  | = modelo A P1 34 |
+| 36 | V.1 | vigente | c |  | = modelo A P1 34 |
 | 37 | V.3 (o V.6) | vigente | c |  | = modelo A P1 39 |
 | 38 | V.4 | vigente | a |  | = modelo A P1 37 |
 | 39 | V.5 | vigente | a |  | = modelo A P1 38 |
@@ -282,7 +282,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 66 | VI.7 (o VI.8) | anulada | ANULADA |  | = modelo A P1 63 |
 | 67 | VI.8 (o VI.2) | vigente | d |  | = modelo A P1 67 |
 | 68 | VI.8 | vigente | c |  | = modelo A P1 68 |
-| 69 | VI.1 (o VI.8) | vigente | b |  | = modelo A P1 70 |
+| 69 | VI.1 | vigente | b |  | = modelo A P1 70 |
 | 70 | VI.8 (o VI.1) | vigente | b |  | = modelo A P1 69 |
 
 ### Primera parte — preguntas de reserva
@@ -293,7 +293,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 2 | VI.6 | vigente | a |  | = modelo A P1R 2 |
 | 3 | I.11 | vigente | d |  | = modelo A P1R 3 |
 | 4 | III.2 | vigente | a |  | = modelo A P1R 4 |
-| 5 | I.1 (o I.5) | vigente | c |  | = modelo A P1R 5 |
+| 5 | I.5 | vigente | c |  | = modelo A P1R 5 |
 
 ### Supuesto I
 
@@ -392,7 +392,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 16 | II.3 | vigente | b |  |  |
 | 17 | II.4 | vigente | a |  |  |
 | 18 | II.4 | vigente | a |  |  |
-| 19 | I.1 (o I.5) | vigente | d |  |  |
+| 19 | I.1 (o I.3) | vigente | d |  |  |
 | 20 | III.2 | vigente | b |  |  |
 | 21 | III.4 | vigente | a |  |  |
 | 22 | III.4 | vigente | b |  |  |
@@ -413,13 +413,13 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 37 | V.3 | vigente | b |  |  |
 | 38 | V.4 | vigente | d |  |  |
 | 39 | V.5 | vigente | d |  |  |
-| 40 | V.5 (o V.3) | vigente | d |  |  |
+| 40 | V.3 (o V.5) | vigente | d |  |  |
 | 41 | VI.1 | vigente | c |  |  |
 | 42 | VI.1 | vigente | b |  |  |
-| 43 | VI.1 (o VI.8) | vigente | a |  |  |
+| 43 | VI.1 | vigente | a |  |  |
 | 44 | VI.2 | vigente | a |  |  |
-| 45 | VI.2 (o VI.8) | vigente | a |  |  |
-| 46 | VI.3 (o VI.2) | vigente | c |  |  |
+| 45 | VI.2 | vigente | a |  |  |
+| 46 | VI.3 | vigente | c |  |  |
 | 47 | VI.2 (o VI.3) | vigente | b |  |  |
 | 48 | VI.3 | vigente | c |  |  |
 | 49 | VI.3 | vigente | c |  |  |
@@ -438,7 +438,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 62 | VI.6 | vigente | b |  |  |
 | 63 | VI.7 | vigente | b |  |  |
 | 64 | VI.7 | vigente | b |  |  |
-| 65 | VI.7 (o VI.8) | vigente | b |  |  |
+| 65 | VI.7 | vigente | b |  |  |
 | 66 | VI.7 | vigente-con-nota | a | Clave oficial discutida: la ayuda de Microsoft («Buscar en Outlook», `content/age-administrativo-c1/sources/otros/ms-outlook-buscar.html`, 17-10-2026) dice que las cadenas de números de menos de cinco dígitos se omiten y que una búsqueda así no obtiene resultados; «9876» no devuelve lo que dice la clave a. |  |
 | 67 | VI.8 | vigente | a |  |  |
 | 68 | VI.8 | vigente | b |  |  |
@@ -484,7 +484,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
-| 1 | III.3 (o II.4) | vigente | a |  |  |
+| 1 | III.3 | vigente | a |  |  |
 | 2 | III.2 | vigente | d |  |  |
 | 3 | III.3 | vigente | d |  |  |
 | 4 | II.4 | vigente | b |  |  |
@@ -538,8 +538,8 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 2 | I.1 | vigente | a |  |  |
 | 3 | I.2 | vigente | c |  |  |
 | 4 | I.3 (o I.4) | vigente | c |  |  |
-| 5 | I.5 (o I.8) | vigente | d |  |  |
-| 6 | I.4 (o I.5) | vigente | d |  |  |
+| 5 | I.5 | vigente | d |  |  |
+| 6 | I.4 | vigente | d |  |  |
 | 7 | I.5 | vigente | a |  |  |
 | 8 | I.6 | vigente | a |  |  |
 | 9 | I.8 | vigente | a |  |  |
@@ -568,7 +568,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 32 | IV.7 | vigente | d |  |  |
 | 33 | IV.8 | vigente | b |  |  |
 | 34 | IV.9 | vigente | a |  |  |
-| 35 | V.1 (o I.3) | vigente | d |  |  |
+| 35 | V.1 | vigente | d |  |  |
 | 36 | V.2 | vigente | b |  |  |
 | 37 | V.6 (o III.4) | vigente | a |  |  |
 | 38 | V.3 | vigente | b |  |  |
@@ -578,9 +578,9 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 42 | VI.1 | vigente | c |  |  |
 | 43 | VI.1 | vigente | b |  |  |
 | 44 | VI.1 (o II.3) | vigente | a |  |  |
-| 45 | VI.3 (o VI.2) | anulada | ANULADA |  |  |
-| 46 | VI.2 (o VI.3) | vigente | c |  |  |
-| 47 | VI.3 (o VI.2) | vigente | a |  |  |
+| 45 | VI.3 | anulada | ANULADA |  |  |
+| 46 | VI.2 | vigente | c |  |  |
+| 47 | VI.3 | vigente | a |  |  |
 | 48 | VI.3 | función retirada | b |  | WordPad se eliminó de Windows 11 a partir de la versión 24H2 (2024) y no se reinstala; su sustituto es el Bloc de notas o Word. |
 | 49 | VI.3 | vigente | c |  |  |
 | 50 | VI.2 | vigente | c |  |  |
@@ -698,9 +698,9 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 2 | I.3 (o I.4) | vigente | c |  | = modelo A P1 4 |
 | 3 | I.1 | vigente | a |  | = modelo A P1 1 |
 | 4 | I.2 | vigente | c |  | = modelo A P1 3 |
-| 5 | I.4 (o I.5) | vigente | d |  | = modelo A P1 6 |
+| 5 | I.4 | vigente | d |  | = modelo A P1 6 |
 | 6 | I.6 | vigente | a |  | = modelo A P1 8 |
-| 7 | I.5 (o I.8) | vigente | d |  | = modelo A P1 5 |
+| 7 | I.5 | vigente | d |  | = modelo A P1 5 |
 | 8 | I.5 | vigente | a |  | = modelo A P1 7 |
 | 9 | I.7 | vigente | d |  | = modelo A P1 10 |
 | 10 | I.10 | vigente | a |  | = modelo A P1 12 |
@@ -727,20 +727,20 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 31 | IV.7 | vigente | d |  | = modelo A P1 32 |
 | 32 | IV.6 | vigente | a |  | = modelo A P1 31 |
 | 33 | IV.8 | vigente | b |  | = modelo A P1 33 |
-| 34 | V.1 (o I.3) | vigente | d |  | = modelo A P1 35 |
+| 34 | V.1 | vigente | d |  | = modelo A P1 35 |
 | 35 | IV.9 | vigente | a |  | = modelo A P1 34 |
 | 36 | V.2 | vigente | b |  | = modelo A P1 36 |
 | 37 | V.6 (o III.4) | vigente | a |  | = modelo A P1 37 |
 | 38 | V.4 | vigente | d |  | = modelo A P1 39 |
 | 39 | V.3 | vigente | b |  | = modelo A P1 38 |
 | 40 | V.5 | vigente | d |  | = modelo A P1 40 |
-| 41 | VI.3 (o VI.2) | anulada | ANULADA |  | = modelo A P1 45 |
+| 41 | VI.3 | anulada | ANULADA |  | = modelo A P1 45 |
 | 42 | VI.1 (o II.3) | vigente | a |  | = modelo A P1 44 |
 | 43 | VI.1 | vigente | b |  | = modelo A P1 43 |
 | 44 | VI.1 | vigente | c |  | = modelo A P1 42 |
 | 45 | VI.1 | vigente | a |  | = modelo A P1 41 |
-| 46 | VI.2 (o VI.3) | vigente | c |  | = modelo A P1 46 |
-| 47 | VI.3 (o VI.2) | vigente | a |  | = modelo A P1 47 |
+| 46 | VI.2 | vigente | c |  | = modelo A P1 46 |
+| 47 | VI.3 | vigente | a |  | = modelo A P1 47 |
 | 48 | VI.3 | función retirada | b |  | WordPad se eliminó de Windows 11 a partir de la versión 24H2 (2024) y no se reinstala; su sustituto es el Bloc de notas o Word. = modelo A P1 48 |
 | 49 | VI.3 | vigente | c |  | = modelo A P1 49 |
 | 50 | VI.2 | vigente | c |  | = modelo A P1 50 |
@@ -859,7 +859,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 3 | I.3 | vigente | a |  |  |
 | 4 | I.3 | vigente | b |  |  |
 | 5 | I.4 | vigente | a |  |  |
-| 6 | I.5 (o I.8) | vigente | b |  |  |
+| 6 | I.5 | vigente | b |  |  |
 | 7 | I.6 | vigente | d |  |  |
 | 8 | I.7 | vigente | d |  |  |
 | 9 | I.8 | vigente | d |  |  |
@@ -873,11 +873,11 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 17 | III.1 (o I.3) | vigente | d |  |  |
 | 18 | III.3 | vigente | d |  |  |
 | 19 | III.4 | vigente | b |  |  |
-| 20 | I.1 (o I.8) | vigente | c |  |  |
+| 20 | I.5 (o I.8) | vigente | c |  |  |
 | 21 | III.6 | vigente | a |  |  |
 | 22 | III.7 | vigente | a |  |  |
 | 23 | IV.1 | vigente | a |  |  |
-| 24 | IV.2 (o I.1) | vigente | a |  |  |
+| 24 | IV.2 | vigente | a |  |  |
 | 25 | IV.2 | vigente | b |  |  |
 | 26 | IV.2 | vigente | a |  |  |
 | 27 | IV.3 | vigente | a |  |  |
@@ -897,14 +897,14 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 41 | VI.1 | vigente | b |  |  |
 | 42 | VI.1 | vigente | b |  |  |
 | 43 | VI.1 | vigente | c |  |  |
-| 44 | VI.1 (o VI.8) | vigente | a |  |  |
-| 45 | VI.6 (o VI.1) | vigente | b |  |  |
+| 44 | VI.1 | vigente | a |  |  |
+| 45 | VI.1 (o VI.6) | vigente | b |  |  |
 | 46 | VI.6 | vigente | d |  |  |
 | 47 | VI.8 | vigente | b |  |  |
 | 48 | VI.2 | vigente-con-nota | d | Clave oficial discutida: la ayuda de Microsoft («Administrar la configuración de idioma y distribución del teclado/entrada en Windows», `content/age-administrativo-c1/sources/otros/ms-win-idioma.html`, 17-10-2026) dice, para instalar la voz de un idioma: «Asegúrese de que el idioma en el que se va a usar la voz está establecido como idioma para mostrar». La voz sigue al idioma para mostrar; la clave d dice que pueden ser diferentes. |  |
 | 49 | VI.2 | función retirada | d |  | Las apps Correo y Contactos que cita la respuesta se retiraron el 31-12-2024 y las sustituye el nuevo Outlook para Windows. |
-| 50 | VI.1 (o VI.2) | vigente | c |  |  |
-| 51 | VI.2 (o VI.1) | vigente | a |  |  |
+| 50 | VI.1 | vigente | c |  |  |
+| 51 | VI.2 | vigente | a |  |  |
 | 52 | VI.3 | vigente-con-nota | c |  | Etiqueta actual: «Herramientas de Windows» (antes «Herramientas administrativas»). Sin confirmar en la interfaz española. |
 | 53 | VI.3 | función retirada | c |  | El Explorador de Windows 11 sustituyó la cinta de opciones (pestaña Inicio > Modificar) por la barra de comandos. |
 | 54 | VI.3 | vigente | d |  |  |
@@ -1029,7 +1029,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 12 | IV.1 | vigente | a |  |  |
 | 13 | IV.2 (o IV.3) | vigente | d |  |  |
 | 14 | IV.5 (o IV.2) | vigente | c |  |  |
-| 15 | I.3 (o V.2) | vigente | c |  |  |
+| 15 | I.3 (o V.1) | vigente | c |  |  |
 | 16 | V.2 | vigente | d |  |  |
 | 17 | III.4 (o V.6) | vigente | a |  |  |
 | 18 | II.4 | vigente | d |  |  |
@@ -1040,7 +1040,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 23 | IV.9 | vigente | d |  |  |
 | 24 | V.3 | vigente | c |  |  |
 | 25 | V.4 | vigente | b |  |  |
-| 26 | I.1 | norma modificada: CE art. 49 | c |  | La reforma del art. 49 CE (BOE 17-2-2024), por el art. 167, eleva a tres las reformas; ninguna opción es hoy correcta. |
+| 26 | I.1 | norma modificada: CE art. 49 | c |  | La reforma del art. 49 CE (BOE 17-2-2024), por el art. 167, eleva a tres las reformas; la del art. 69.3 (19-5-2026) hace cuatro y ninguna opción es hoy correcta. |
 | 27 | I.4 | vigente | a |  |  |
 | 28 | I.5 | vigente | c |  |  |
 | 29 | I.6 | norma modificada: IV Plan de Gobierno Abierto | d |  | El IV Plan (2020-2024) terminó; el V Plan de Gobierno Abierto 2025-2029 se aprobó el 6-10-2025. |
@@ -1062,8 +1062,8 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 45 | VI.2 | vigente | a |  |  |
 | 46 | VI.2 (o VI.3) | vigente | b |  |  |
 | 47 | VI.2 | vigente | b |  |  |
-| 48 | VI.3 (o VI.2) | función retirada | c |  | La carpeta «Herramientas administrativas de Windows» de Windows 10 pasó a llamarse «Herramientas de Windows» en Windows 11. |
-| 49 | VI.3 (o VI.1) | vigente | a |  |  |
+| 48 | VI.3 | función retirada | c |  | La carpeta «Herramientas administrativas de Windows» de Windows 10 pasó a llamarse «Herramientas de Windows» en Windows 11. |
+| 49 | VI.3 | vigente | a |  |  |
 | 50 | VI.2 (o VI.3) | vigente | a |  |  |
 | 51 | VI.4 | vigente | d |  |  |
 | 52 | VI.4 | vigente | c |  |  |
@@ -1083,7 +1083,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 66 | VI.8 | vigente | b |  |  |
 | 67 | VI.6 | vigente | a |  |  |
 | 68 | VI.7 | vigente | a |  |  |
-| 69 | VI.8 (o VI.1) | vigente | b |  |  |
+| 69 | VI.8 | vigente | b |  |  |
 | 70 | VI.1 | vigente | c |  |  |
 
 ### Primera parte — preguntas de reserva
@@ -1129,7 +1129,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 2 | V.4 (o V.2) | vigente | b |  |  |
 | 3 | V.4 | vigente | b |  |  |
 | 4 | III.4 | vigente | c |  |  |
-| 5 | V.1 (o V.2) | vigente-con-nota | c |  | Denominación actual: «Ministra de Hacienda y Función Pública» → hoy, titular del Ministerio de Hacienda (RD 829/2023). |
+| 5 | V.1 | vigente-con-nota | c |  | Denominación actual: «Ministra de Hacienda y Función Pública» → hoy, titular del Ministerio de Hacienda (RD 829/2023). |
 
 ### Supuesto II
 
@@ -1186,7 +1186,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 9 | IV.9 (o IV.7) | vigente | d |  |  |
 | 10 | I.2 | vigente | a |  |  |
 | 11 | III.3 | vigente | a |  |  |
-| 12 | V.1 (o V.2) | vigente | c |  |  |
+| 12 | V.1 | vigente | c |  |  |
 | 13 | I.2 | vigente | c |  |  |
 | 14 | III.2 | vigente | a |  |  |
 | 15 | IV.8 (o V.4) | vigente | c |  |  |
@@ -1220,12 +1220,12 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 43 | VI.1 | vigente | d |  |  |
 | 44 | II.3 (o VI.1) | vigente | c |  |  |
 | 45 | VI.2 | vigente-con-nota | b |  | Etiqueta actual: Configuración > Sistema > Multitarea > «Escritorios». Sin confirmar en la interfaz española. |
-| 46 | VI.1 (o VI.3) | vigente | d |  |  |
+| 46 | VI.1 | vigente | d |  |  |
 | 47 | VI.2 | vigente | d |  |  |
-| 48 | VI.2 (o VI.3) | vigente | c |  |  |
+| 48 | VI.2 | vigente | c |  |  |
 | 49 | VI.3 | vigente | d |  |  |
 | 50 | VI.2 (o VI.3) | vigente | c |  |  |
-| 51 | VI.1 (o VI.3) | vigente | c |  |  |
+| 51 | VI.1 | vigente | c |  |  |
 | 52 | VI.4 | anulada | ANULADA |  |  |
 | 53 | VI.4 | vigente | d |  |  |
 | 54 | VI.4 | vigente | b |  |  |
@@ -1335,7 +1335,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 
 | Nº | Tema | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
-| 1 | I.1 | norma modificada: CE art. 49 | b |  | La reforma del art. 49 CE de 15 de febrero de 2024, también ordinaria, es la tercera; «en dos ocasiones» ya no es correcto. |
+| 1 | I.1 | norma modificada: CE art. 49 | b |  | La reforma del art. 49 CE de 15 de febrero de 2024, también ordinaria, fue la tercera; con la del art. 69.3 (19-5-2026) son cuatro y «en dos ocasiones» ya no es correcto. |
 | 2 | I.1 | vigente | a |  |  |
 | 3 | I.4 | vigente | c |  |  |
 | 4 | I.5 (o I.2) | vigente | d |  |  |
@@ -1413,7 +1413,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 1 | I.6 | anulada | ANULADA |  |  |
 | 2 | V.4 (o IV.5) | vigente | d |  |  |
 | 3 | VI.6 | vigente | c |  |  |
-| 4 | III.3 (o I.8) | vigente | b |  |  |
+| 4 | III.3 | vigente | b |  |  |
 | 5 | VI.1 | vigente | b |  |  |
 
 ### Supuesto I
@@ -1436,7 +1436,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 14 | IV.7 | vigente | d |  |  |
 | 15 | IV.1 | vigente | c |  |  |
 | 16 | IV.5 | vigente | d |  |  |
-| 17 | IV.5 | norma modificada: TREBEP art. 49.c | a |  | El RDL 9/2025, de 29 de julio, amplió el permiso del progenitor distinto de la madre biológica de 16 a 19 semanas; la opción a ya no es correcta. |
+| 17 | IV.5 | norma modificada: TREBEP art. 49.c | a |  | La clave oficial (a, 16 semanas) respondía a la norma vigente cuando se celebró el examen (2022). El RDL 9/2025, de 29 de julio, amplió a 19 semanas el permiso del progenitor diferente de la madre biológica, y el RDL 42/2026, de 24 de noviembre, lo fija en 20 para los hechos causantes producidos desde el 26-11-2026, aunque la semana adicional solo puede solicitarse desde el 1-3-2027 (art. 49.1.a) TREBEP y disposición transitoria única RDL 42/2026, m04-l05); la opción a ya no es correcta. |
 | 18 | IV.4 | vigente | b |  |  |
 | 19 | IV.6 | vigente | c |  |  |
 | 20 | IV.4 (o III.7) | vigente | b |  |  |
@@ -1497,7 +1497,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 |---|---|---|---|---|---|
 | 1 | I.1 | vigente | a |  |  |
 | 2 | I.2 | vigente | c |  |  |
-| 3 | I.4 (o I.1) | vigente | d |  |  |
+| 3 | I.4 | vigente | d |  |  |
 | 4 | I.4 | vigente | d |  |  |
 | 5 | I.7 | vigente | a |  |  |
 | 6 | I.7 | vigente | c |  |  |
@@ -1505,7 +1505,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 8 | I.7 | vigente | b |  |  |
 | 9 | I.8 | vigente | b |  |  |
 | 10 | I.5 | vigente | a |  |  |
-| 11 | I.9 (o I.10) | vigente | c |  |  |
+| 11 | I.9 | vigente | c |  |  |
 | 12 | I.11 | vigente | b |  |  |
 | 13 | I.11 | vigente | b |  |  |
 | 14 | I.11 | vigente-con-nota | c | Clave oficial discutida: la opción clave es imprecisa: cada Gobierno propone a sus comisarios, pero los nombra el Consejo Europeo. |  |
@@ -1531,7 +1531,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 34 | IV.1 (o IV.8) | vigente | a |  |  |
 | 35 | IV.8 | vigente | d |  |  |
 | 36 | V.2 | vigente | b |  |  |
-| 37 | V.1 (o V.2) | vigente | a |  |  |
+| 37 | V.1 | vigente | a |  |  |
 | 38 | V.4 | vigente | a |  |  |
 | 39 | V.6 | vigente | c |  |  |
 | 40 | I.11 | vigente | b |  |  |
