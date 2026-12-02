@@ -49,11 +49,11 @@ Consequences:
 
 ## AQ4 · Size budget
 
-- Explanatory prose of each tema ends between 1.0 and 1.4 times its starting prose in the baseline file.
+- Explanatory prose of each tema ends between 1.0 and 1.4 times its starting prose in the baseline file. A tema may end at up to 1.55 when the excess comes from exam facts, error fixes or completing a concept the programme names. Above 1.55 the session stops on that tema. The whole course stays at or below 1.35 times its starting prose.
 - Study aids (AQ6: panorama, «Caso.», «No confundir», «Término.») have their own cap: 15 % of the tema's starting prose. They do not count towards the 1.4.
 - Not counted at all: the «Listas completas» annex, esquemas, «(Preguntado: …)» marks and «Preguntas que responde:» lines.
 - The 84 truncated lists are completed. A list of more than six items goes whole to the tema's annex, with a one-line pointer in its place; one of six or fewer is completed in its paragraph.
-- If a tema does not fit under 1.4 after its lists go to the annex, the priority is: facts asked in exams, untreated concepts, partly treated concepts. A fact asked in an exam is never left out for space, and for that reason alone a tema may end at up to 1.45. Above 1.45 the session stops on that tema and reports it.
+- If a tema does not fit under 1.4 after its lists go to the annex, the priority is: facts asked in exams, untreated concepts, partly treated concepts. A fact asked in an exam is never left out for space; the 1.55 ceiling above applies.
 - Writers plan to the budget on the scope sheet before writing. Text is not written in order to be sent to the reserve; the reserve is for existing sentences that are displaced.
 - Temas where this is expected: III.3, III.4, III.5, III.7, IV.1 and IV.7.
 
@@ -95,6 +95,7 @@ Block VI (office software):
 ## AQ7 · Accuracy and currency
 
 - Source of a fact: the consolidated text stored in `content/age-administrativo-c1/sources/` with URL, date and sha256. Never memory or official answer keys.
+- A new official source (a BOE norm, an official vendor or public-body page) may be downloaded and stored, with URL, date and sha256, when an official exam asked the fact or the programme names the concept. With no official source, nothing is written and the item is a documented exception.
 - When several stored copies of a norm exist, only the newest dated one is a source. Writers and verifiers receive its exact path.
 - Applicable version: the one in force on exam day.
 - A transitional provision that limits from when or to whom a rule applies is part of the rule and is stated with it.
@@ -126,7 +127,7 @@ There is no other syllabus to compare with. Three controls replace it, applied t
 
 1. **Conditions sheet.** For each section, an Opus verifier that has not read the lesson receives only the stored articles and writes the list of rules with their conditions, exceptions, deadlines and organs. Another Opus compares that sheet with the lesson. Any rule in the lesson missing a condition or exception on the sheet, or differing in a figure, is a candidate error and is resolved against the norm.
 2. **Contrast with Agentes.** In the temas Agentes inherited, each difference between the C1 sentence and the Agentes sentence is a candidate, resolved by Opus.
-3. **Blind reader.** A Sonnet reader, with no norm and no answer keys, answers the official questions of each tema using only the tema's text. The hit rate is measured before and after the audit. Questions it fails although the fact is in the text point to sentences that are not understood.
+3. **Blind reader.** A Sonnet reader, with no norm and no answer keys, answers the official questions of each tema using only the tema's text; a supuesto question is given to the reader together with its case statement. The hit rate is measured before and after the audit. Questions it fails although the fact is in the text point to sentences that are not understood.
 
 If an academy syllabus becomes available later, the Agentes comparison can be run as an added round without changing any of the above.
 

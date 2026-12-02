@@ -145,7 +145,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 5 | III.3 | vigente | a |  |  |
 | 6 | II.1 | vigente | d |  |  |
 | 7 | III.4 | vigente | a |  |  |
-| 8 | V.2 (o V.5) | vigente | d |  |  |
+| 8 | V.2 (o V.5) | vigente | d |  | Revisado A4b frente al art. 63 de la Resolución de 20 de enero de 2014 (inversión que pone el bien en un estado de uso que aumente su eficacia; concepto 630): la clave se mantiene. Es la única opción del capítulo 6; la Resolución no nombra las obras de accesibilidad. |
 | 9 | III.4 | vigente | d |  |  |
 | 10 | III.4 (o V.6) | vigente | c |  |  |
 | 11 | V.2 | vigente | b |  |  |
@@ -341,7 +341,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 5 | III.3 | vigente | a |  | = modelo A S1 5 |
 | 6 | II.1 | vigente | d |  | = modelo A S1 6 |
 | 7 | III.4 | vigente | a |  | = modelo A S1 7 |
-| 8 | V.2 (o V.5) | vigente | d |  | = modelo A S1 8 |
+| 8 | V.2 (o V.5) | vigente | d |  | = modelo A S1 8. Revisado A4b frente al art. 63 de la Resolución de 20 de enero de 2014 (inversión que pone el bien en un estado de uso que aumente su eficacia; concepto 630): la clave se mantiene. Es la única opción del capítulo 6; la Resolución no nombra las obras de accesibilidad. |
 | 9 | III.4 | vigente | d |  | = modelo A S1 9 |
 | 10 | III.4 (o V.6) | vigente | c |  | = modelo A S1 10 |
 | 11 | V.2 | vigente | b |  | = modelo A S1 11 |
@@ -478,7 +478,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 17 | III.3 (o IV.5) | vigente | c |  |  |
 | 18 | IV.5 | vigente | c |  |  |
 | 19 | IV.8 | vigente | d |  |  |
-| 20 | IV.8 | vigente | d |  |  |
+| 20 | IV.8 | vigente | d | Clave oficial discutida: las opciones b y d tienen el mismo texto en el cuestionario impreso y ambas recogen el art. 72.2 del IV Convenio colectivo único (compensación preferente con descanso, dos horas por cada una, en los cuatro meses siguientes); la clave d no es única. |  |
 
 ### Supuesto I — preguntas de reserva
 
@@ -1021,7 +1021,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 4 | III.2 | vigente | b |  |  |
 | 5 | III.7 | vigente | c |  |  |
 | 6 | IV.8 | vigente | c |  |  |
-| 7 | III.4 (o V.6) | vigente-con-nota | c (Modificada) | Clave impresa «c Modificada»: el texto calificado puede diferir del cuestionario impreso. |  |
+| 7 | III.4 (o V.6) | vigente-con-nota | c (Modificada) | Clave impresa «c Modificada»: el texto calificado puede diferir del cuestionario impreso. | Revisado A4b frente al art. 108.1 LCSP (efectivo o valores de Deuda Pública, aval, seguro de caución; no bienes inmuebles): la clave c se mantiene. |
 | 8 | I.3 | vigente | c |  |  |
 | 9 | III.3 | vigente | b |  |  |
 | 10 | I.5 (o I.8) | vigente | a |  |  |
@@ -1142,8 +1142,8 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 5 | IV.5 (o IV.1) | vigente | c |  | Errata: la opción a menciona a «Juan Antonio», personaje del supuesto I. |
 | 6 | IV.4 | vigente | d |  |  |
 | 7 | V.6 (o V.3) | vigente | a |  |  |
-| 8 | V.4 | vigente-con-nota | c (Modificada) | Clave impresa «c Modificada»: el texto calificado puede diferir del cuestionario impreso. |  |
-| 9 | V.5 | vigente-con-nota | c (Modificada) | Clave impresa «c Modificada»: el texto calificado puede diferir del cuestionario impreso. |  |
+| 8 | V.4 | vigente-con-nota | c (Modificada) | Clave impresa «c Modificada»: el texto calificado puede diferir del cuestionario impreso. | Revisado A4b frente al art. 34 de la Ley 33/1987 (mensualidad completa según la situación del primer día hábil del mes; el cambio de puesto dentro de la Administración General del Estado no se liquida por días): la clave c, puesto de nivel 24 en el Organismo Autónomo, se mantiene. |
+| 9 | V.5 | vigente-con-nota | c (Modificada) | Clave impresa «c Modificada»: el texto calificado puede diferir del cuestionario impreso. Clave oficial discutida: el art. 2.1 RD 725/1989 da la competencia al titular del Organismo autónomo (b o c), pero el art. 2.2 limita la cuantía global al 7 % de los créditos del capítulo de gastos corrientes en bienes y servicios del Organismo y el supuesto no da esa cifra, de modo que el «sí es posible» de la clave c no puede comprobarse. |  |
 | 10 | IV.5 | vigente | c |  |  |
 | 11 | V.2 (o V.3) | vigente | a |  |  |
 | 12 | III.6 | vigente | c |  |  |
@@ -1505,7 +1505,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 8 | I.7 | vigente | b |  |  |
 | 9 | I.8 | vigente | b |  |  |
 | 10 | I.5 | vigente | a |  |  |
-| 11 | I.9 | vigente | c |  |  |
+| 11 | I.9 | vigente | c | Clave oficial discutida: el art. 152.1 CE exige Asamblea Legislativa solo en los Estatutos aprobados por el procedimiento del art. 151, lo que hace incorrecta la c; pero el referéndum del art. 152.2 CE se refiere a esos mismos Estatutos, y la reforma de los demás sigue el art. 147.3 CE (procedimiento del Estatuto y ley orgánica), sin referéndum, de modo que b también es incorrecta leída para todos. |  |
 | 12 | I.11 | vigente | b |  |  |
 | 13 | I.11 | vigente | b |  |  |
 | 14 | I.11 | vigente-con-nota | c | Clave oficial discutida: la opción clave es imprecisa: cada Gobierno propone a sus comisarios, pero los nombra el Consejo Europeo. |  |
@@ -1529,7 +1529,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 32 | IV.4 | vigente | b |  |  |
 | 33 | V.4 (o IV.3) | vigente | a |  |  |
 | 34 | IV.1 (o IV.8) | vigente | a |  |  |
-| 35 | IV.8 | vigente | d |  |  |
+| 35 | IV.8 | vigente | d | Clave oficial discutida: a, b y c figuran en el anexo II del IV Convenio colectivo único (letras j, a y h: funciones que corresponden al personal funcionario o cuyo desempeño no es requerido en el ámbito del Convenio) y d no; el enunciado copia el título del anexo, de modo que la clave d solo vale si se lee como la función que no figura en él. |  |
 | 36 | V.2 | vigente | b |  |  |
 | 37 | V.1 | vigente | a |  |  |
 | 38 | V.4 | vigente | a |  |  |
