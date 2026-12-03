@@ -216,7 +216,7 @@ variants:
       es: "Mostrar automáticamente el Portapapeles"
   explanation:
     es: "La página dice que la función se deshabilita si esa opción está desactivada. «Revisar ortografía mientras escribe» es la opción de revisión automática de errores, no la que habilita el texto de ejemplo. «Marcar errores gramaticales mientras escribe» es la opción de revisión gramatical, no la que habilita el texto de ejemplo. «Mostrar automáticamente el Portapapeles» pertenece al Portapapeles de Office, no a la Autocorrección."
-  citation: "fuente: `ms-word-texto-ejemplo.html`; «Sin embargo, la característica insertar texto de ejemplo está deshabilitada cuando la opción Reemplazar texto mientras escribe está desactivada.»"
+  citation: "fuente: `ms-word-texto-ejemplo.html`; «Sin embargo, la característica insertar texto de ejemplo se deshabilita cuando la opción Reemplazar texto mientras escribe está desactivada.»"
   difficulty: 1
   tags:
   - "configuración"
@@ -343,7 +343,7 @@ variants:
 # anchor: fuente-ms-word-texto-ejemplo-html
 - id: m02-l08-q270
   prompt:
-    es: "En Word 365 configurado en español, ¿qué inserta =aleatorio(1) al escribirlo en una línea y pulsar Entrar, según el ejemplo de la página de Microsoft?"
+    es: "En Word 365 configurado en español, ¿qué inserta =RAND(1) al escribirlo en una línea y pulsar Entrar, según el ejemplo de la página de Microsoft?"
   options:
   - id: a
     text:
@@ -359,32 +359,32 @@ variants:
     text:
       es: "Diez párrafos con diez líneas de texto cada uno"
   explanation:
-    es: "En la función, p es el número de párrafos y l el de líneas por párrafo, y si se omite l el valor predeterminado es tres. Por eso =aleatorio(1) inserta un párrafo con tres líneas. Tres párrafos de una línea invierte los dos parámetros. Un párrafo de una línea contradice el valor predeterminado de tres líneas. Diez párrafos de diez líneas es el resultado del otro ejemplo de la página, =aleatorio(10;10)."
-  citation: "fuente: `ms-word-texto-ejemplo.html`; «=aleatorio(1) inserta un párrafo con tres líneas de texto en el párrafo.»"
+    es: "En la función, p es el número de párrafos y l el de líneas por párrafo, y si se omite l el valor predeterminado es tres, así que =RAND(1) inserta un párrafo con tres líneas. Tres párrafos de una línea invierte los dos parámetros. Un párrafo de una línea contradice el valor predeterminado de tres líneas. Diez párrafos de diez líneas es el resultado del otro ejemplo de la página, =rand(10,10)."
+  citation: "fuente: `ms-word-texto-ejemplo.html`; «=RAND(1) inserta un párrafo con tres líneas de texto en el párrafo.»"
   difficulty: 2
   tags:
   - "comportamiento"
 # anchor: fuente-ms-word-texto-ejemplo-html
 - id: m02-l08-q272
   prompt:
-    es: "¿Cuál de las siguientes instrucciones inserta en Word 365 texto de muestra no localizado y seudolatino, como «Lorem ipsum dolor sit amet»?"
+    es: "¿Cuál de las siguientes instrucciones inserta en Word 365 texto de ejemplo pseudolatino no localizado, como «Lorem ipsum dolor sit amet»?"
   options:
   - id: a
     text:
       es: "=rand()"
   - id: b
     text:
-      es: "=aleatorio(10;10)"
+      es: "=rand(10,10)"
   - id: c
     text:
-      es: "=aleatorio(1)"
+      es: "=RAND(1)"
   - id: d
     correct: true
     text:
       es: "=lorem()"
   explanation:
-    es: "La página explica que =lorem() inserta texto de muestra no localizado y seudolatino, y pone como ejemplo el texto «Lorem ipsum dolor sit amet». =rand() inserta texto de muestra localizado. =aleatorio(10;10) es un ejemplo de la función rand con parámetros, que inserta 10 párrafos de 10 líneas del mismo texto localizado. =aleatorio(1) también es la función rand, con un párrafo de tres líneas de texto localizado."
-  citation: "fuente: `ms-word-texto-ejemplo.html`; «Para insertar texto de muestra no localizado y seudo latino en Word, escriba =lorem() en el documento donde quiera que aparezca el texto y, después, presione ENTRAR.»"
+    es: "La página explica que =lorem() inserta texto de ejemplo pseudolatino no localizado, y pone como ejemplo el texto «Lorem ipsum dolor sit amet». =rand() inserta texto de ejemplo localizado. =rand(10,10) es un ejemplo de la función rand con parámetros, que inserta 10 párrafos de 10 líneas del mismo texto localizado. =RAND(1) también es la función rand, con un párrafo de tres líneas de texto localizado."
+  citation: "fuente: `ms-word-texto-ejemplo.html`; «Para insertar texto de ejemplo pseudolatino no localizado en Word, escriba =lorem() en el documento donde desea que aparezca el texto y luego presione ENTRAR.»"
   difficulty: 2
   tags:
   - "función"
