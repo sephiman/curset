@@ -49,11 +49,11 @@ Consequences:
 
 ## AQ4 · Size budget
 
-- Explanatory prose of each tema ends between 1.0 and 1.4 times its starting prose in the baseline file. A tema may end at up to 1.55 when the excess comes from exam facts, error fixes or completing a concept the programme names. Above 1.55 the session stops on that tema. The whole course stays at or below 1.35 times its starting prose.
+- Explanatory prose of each tema ends between 1.0 and 1.4 times its starting prose in the baseline file. A tema may end at up to 1.65 when the excess comes from exam facts, error fixes or completing a concept the programme names (changed in round M1, 2026-12-04; it was 1.55). Above 1.65 the session stops on that tema. The whole course stays at or below 1.40 times its starting prose (it was 1.35).
 - Study aids (AQ6: panorama, «Caso.», «No confundir», «Término.») have their own cap: 15 % of the tema's starting prose. They do not count towards the 1.4.
 - Not counted at all: the «Listas completas» annex, esquemas, «(Preguntado: …)» marks and «Preguntas que responde:» lines.
 - The 84 truncated lists are completed. A list of more than six items goes whole to the tema's annex, with a one-line pointer in its place; one of six or fewer is completed in its paragraph.
-- If a tema does not fit under 1.4 after its lists go to the annex, the priority is: facts asked in exams, untreated concepts, partly treated concepts. A fact asked in an exam is never left out for space; the 1.55 ceiling above applies.
+- If a tema does not fit under 1.4 after its lists go to the annex, the priority is: facts asked in exams, untreated concepts, partly treated concepts. A fact asked in an exam is never left out for space; the 1.65 ceiling above applies.
 - Writers plan to the budget on the scope sheet before writing. Text is not written in order to be sent to the reserve; the reserve is for existing sentences that are displaced.
 - Temas where this is expected: III.3, III.4, III.5, III.7, IV.1 and IV.7.
 

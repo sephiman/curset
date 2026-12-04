@@ -100,6 +100,7 @@ def prepare_vi(tema: str, lesson: str) -> None:
         if not src.exists():
             continue
         target = pages_dir / (name + ".txt")
+        target.parent.mkdir(parents=True, exist_ok=True)
         if name.endswith(".pdf"):
             subprocess.run(["pdftotext", "-layout", str(src), str(target)], check=True)
         else:

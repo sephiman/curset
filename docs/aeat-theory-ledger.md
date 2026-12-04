@@ -815,3 +815,59 @@ Requirements v1.2 (R4.7–R4.9); review `docs/aeat-external-review-2026-11.md` p
   I.2: art. 582.1 Mandato duplicate removed → Opus re-check (166 rows) running. I.3: 4 extra replacements applied by
   hand, art. 10 LRJSP paragraph moved after 9.7, Normativa entries added → re-check running together with III.19,
   g-silencio-administrativo and the 8 summaries.
+
+## Reales decretos-leyes 38 y 43/2026: lista de reversión (2026-12-04)
+
+Round M1 P4. Map: `docs/_work/m1/p4-agentes-rdl-map.md` (verbatim earlier sentences and bank items D1–D11). RDL 38/2026 (BOE-A-2026-24120,
+18-11-2026) and RDL 43/2026 (BOE-A-2026-24701, 25-11-2026) are in force (19-11 and 26-11-2026) and not convalidated in the stored
+files. Sources: `content/aeat-agentes-hacienda/sources/normativa/`. Style as `docs/age-verification/aeat/r1/rdl-29-2026-revert-list.md`.
+Files below are under `content/aeat-agentes-hacienda/es/lessons/`. «Earlier wording» = what to restore; the verbatim text is in the map §A.
+
+**Convention in the lessons.** From 01-01-2027: earlier text kept with «redacción vigente hasta el 31-12-2026» and new text added with
+«desde 01-01-2027». Effects from 01-01-2026 (already applying): the new figure with «redacción del Real Decreto-ley 43/2026» and no «hasta».
+
+**Pending convalidation deadlines (to check on boe.es from 2026-12-17):** RDL 38/2026 about 2026-12-18; RDL 43/2026 about
+2026-12-24 (publication + 30 working days, art. 86.2 CE; the Mesa fixes the exact count). With the Cortes dissolved the vote falls to
+the Diputación Permanente. Not rechecked on the BOE in this round.
+
+**If both are convalidated:** nothing reverts; change «pendiente de convalidación» to «convalidado (Resolución de …)» in `normativa.yaml`.
+
+**If only RDL 43 falls:** revert every item whose RDL column says 43 (all except A9–A11 and B4.1–B4.3). **If only RDL 38 falls:** revert
+A9, A10, A11, B4.1–B4.3 only. **If both fall:** all items.
+
+| Id | File:line | Sentence now | Earlier wording to restore | RDL | Effect |
+|---|---|---|---|---|---|
+| A1 | m03-l06:60 | «…Orden del Ministro de Hacienda y Administraciones Públicas (art. 71.1 RIVA, redacción vigente hasta el 31-12-2026) y, desde el 01-01-2027, mediante Orden de la persona titular…» | cut after «Administraciones Públicas»; cite «(art. 71.1 RIVA).» | 43 | 01-01-2027 |
+| A2 | m03-l06:62 | «…(art. 71.3 RIVA); desde el 01-01-2027 coincide con el trimestre natural salvo lo dispuesto en la LIVA para el régimen especial de declaración anual… (art. 71.3 RIVA, desde 01-01-2027). Coincide…» | delete «; desde el 01-01-2027 … (art. 71.3 RIVA, desde 01-01-2027)» so the text reads «(art. 71.3 RIVA). Coincide…» | 43 | 01-01-2027 |
+| A3 | m03-l06:74 | «…determine el Ministro de Hacienda y Función Pública (art. 71.4 RIVA, redacción vigente hasta el 31-12-2026) o, desde el 01-01-2027, la persona titular del Ministerio de Hacienda (…), y presentarse…» | «…el Ministro de Hacienda y Función Pública y presentarse… (art. 71.4 RIVA).» | 43 | 01-01-2027 |
+| A4 | m03-l06:76 | «…mes de enero (art. 71.4 RIVA); desde el 01-01-2027 ese plazo rige para la del último o único período del año (…).» | delete the clause after «(art. 71.4 RIVA)» | 43 | 01-01-2027 |
+| B1.1–B1.3 | m03-l06:195–197 | three nested bullets under 101.11.a) (19 por ciento, INCN under 250.000 euros) | delete the three lines | 43 | 01-01-2027 |
+| B2.1–B2.2 | m03-l06:299 | new first bullet of «No están obligados a efectuar pago fraccionado» (art. 109.2 RIRPF, desde 01-01-2027; 85.000 euros) | delete the bullet | 43 | 01-01-2027 |
+| A5 | m03-l19:450 | «…asigna el mes natural (art. 71.3 RIVA) y, desde el 01-01-2027, salvo lo dispuesto en la LIVA para el régimen especial de declaración anual… Si el período…» | cut the «y, desde el 01-01-2027, …» clause | 43 | 01-01-2027 |
+| A6 | m03-l19:450 | «…art. 71.4 RIVA); desde el 01-01-2027 el artículo 71.4 RIVA aplica ese plazo a la del último o único período del año (…).» | delete the clause after «art. 71.4 RIVA)» | 43 | 01-01-2027 |
+| A7 | m03-l19:709 | «(9 elementos)» | «(8 elementos)» | 43 | 01-01-2027 |
+| B5 | m03-l19:944 | annex row f) «Que no opten por la aplicación del régimen especial de declaración anual…» (art. 30.3 RIVA, desde 01-01-2027) | delete the row | 43 | 01-01-2027 |
+| A8 | m03-l09:317 | row f, cite «art. 65.2 LGT, redacción vigente hasta el 31-12-2026» | cite «art. 65.2 LGT» | 43 | 01-01-2027 |
+| B3 | m03-l09:318 | row «Desde el 01-01-2027: … y de los pagos a cuenta… declaración anual del Impuesto sobre el Valor Añadido» | delete the row | 43 | 01-01-2027 |
+| A9 | m03-l16:356 | «…inferiores a 20.048,45 euros anuales… (disposición adicional sexagésima primera.1 LIRPF, redacción vigente hasta el 31-12-2026):» | cite «(disposición adicional sexagésima primera.1 LIRPF):» | 38 | 01-01-2027 |
+| A10 | m03-l16:361 | row a), cite «… LIRPF, redacción vigente hasta el 31-12-2026» | cite «disposición adicional sexagésima primera.1 LIRPF» | 38 | 01-01-2027 |
+| B4.2 | m03-l16:362 | row «a) desde 01-01-2027» (18.004 / 1.033,58 euros) | delete the row | 38 | 01-01-2027 |
+| A11 | m03-l16:363 | row b), cite «… LIRPF, redacción vigente hasta el 31-12-2026» | cite «disposición adicional sexagésima primera.1 LIRPF» | 38 | 01-01-2027 |
+| B4.3 | m03-l16:364 | row «b) desde 01-01-2027» (18.004 / 23.171,89 / 1.033,58) | delete the row | 38 | 01-01-2027 |
+| B4.1 | m03-l16:367 | «Desde el 01-01-2027 el límite de rendimientos íntegros del trabajo es de 23.171,89 euros anuales…» | delete the paragraph | 38 | 01-01-2027 |
+| A12 | m03-l15:454 | row c): «…para el cálculo de este límite; para los ejercicios 2016 a 2027 esa magnitud queda fijada en 250.000 euros (DT 32.ª, redacción del RDL 43/2026). \| art. 31.1.3.ª y DT 32.ª LIRPF» | «…de este límite. \| art. 31.1.3.ª LIRPF» (150.000 euros) | 43 | 01-01-2026 |
+| A13 | m03-l15:462 | «250.000 euros anuales: la DT 32.ª … fija en esa cifra…» | «150.000 euros anuales, límite del artículo 31.1.3.ª b) a´) LIRPF, vigente desde el 01-01-2025; la Orden HAC/1425/2025 remite…» ; cite «art. 31.1.3.ª.b) LIRPF; art. 3.1.a) Orden HAC/1425/2025» | 43 | 01-01-2026 |
+| A14 | m03-l15:463 | «125.000 euros anuales (DT 32.ª, redacción del RDL 43/2026)» | «75.000 euros anuales»; cite «art. 31.1.3.ª.b) LIRPF» | 43 | 01-01-2026 |
+| A15 | m03-l15:465 | «250.000 euros anuales (DT 32.ª, …)» | «150.000 euros anuales»; cite «art. 31.1.3.ª.c) LIRPF» | 43 | 01-01-2026 |
+| B6 | m03-l15:473 | «Para 2026 los porcentajes de reducción… y del apartado 2 de la DA 64.ª LIRPF se incrementan en 5 puntos porcentuales (DA 67.ª.2 LIRPF, redacción del RDL 43/2026).» | delete the paragraph (totals not written: no percentage stated) | 43 | 01-01-2026 |
+| A16 | m03-l15:477 | «Para los ejercicios 2026 y 2027 los límites son 250.000 euros para el conjunto de actividades…, 125.000 euros por operaciones facturadas…, 250.000 euros para las agrícolas… y 250.000 euros de compras (…)» | «A 14 de noviembre de 2026 los límites en vigor son los del artículo 31.1.3.ª LIRPF: 150.000 euros y 75.000 euros… y 150.000 euros de compras (art. 31.1.3.ª LIRPF).» | 43 | 01-01-2026 |
+| A17 | m03-l15:495 | «- En los ejercicios 2016 a 2027 el método… 250.000… 125.000… (arts. 31.1.3.ª y 31.1.5.ª y DT 32.ª, redacción del RDL 43/2026).» | «- El método … supere 150.000 euros… 75.000 euros… (arts. 31.1.3.ª y 31.1.5.ª LIRPF).» | 43 | 01-01-2026 |
+| A18 | m03-l15:498 | «Como no supera los 250.000 euros del año inmediato anterior, este límite no le impide aplicar la estimación objetiva en 2026 (…).» | «Al superar los 150.000 euros del año inmediato anterior, no puede aplicar la estimación objetiva en 2026 (art. 31.1.3.ª LIRPF).» | 43 | 01-01-2026 |
+| A19 | m03-l15:886 | row 4.ª: «…2.000 euros anuales; para 2026 los porcentajes… y del apartado 1 de la DA 64.ª LIRPF… 5 puntos… 3.000 euros anuales (DA 67.ª.1 LIRPF, redacción del RDL 43/2026) \| art. 30.2 y DA 67.ª LIRPF» | «…2.000 euros anuales \| art. 30.2 LIRPF» | 43 | 01-01-2026 |
+| A20 | m03-l15:718 | «arts. 1–14, 16–23, 25–39, 42, 43 y 85, disposiciones adicionales 55.ª, 64.ª y 67.ª y disposición transitoria 32.ª.» | «arts. 1–14, 16–23, 25–39, 42, 43 y 85 y disposición adicional 55.ª.» | 43 | 01-01-2026 |
+| A21 | m03-l15:719 | «arts. 2, 9, 12, 14, 15, 21–23, 25, 29, 30, 33 y 40–42.» | «arts. 2, 9, 12, 14, 15, 21–23, 25, 29, 33 y 40–42.» | 43 | 01-01-2026 |
+
+Also on revert of RDL 43: `normativa.yaml` LIRPF and LIVA `cifras_anuales` `valor_2026` go back to 150.000 / 75.000 / 150.000 (LIRPF) and
+150.000 (no agrarias) / 250.000 (agrarias) / 150.000 (adquisiciones) (LIVA); the bank items D6–D10 (and D1–D3 for 01-01-2027) change with the
+bank agent's work. Not applied: map §C (optional C1–C5) and the five «Cambio pendiente» notes (Agentes Normativa blocks carry none).
+Every new sentence still owes a blind check by a verifier that did not write it.
