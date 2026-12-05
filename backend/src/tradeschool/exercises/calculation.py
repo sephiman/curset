@@ -285,6 +285,9 @@ MISTAKE_TRANSLATIONS_ES: dict[str, str] = {
     "slip a decimal on the price (~0.9x)": "deslizar un decimal en el precio (~0.9x)",
     "double the risk percentage": "duplicar el porcentaje de riesgo",
     "halve the risk percentage": "reducir a la mitad el porcentaje de riesgo",
+    "invert it: divide the risk by the reward": "invertirlo: dividir el riesgo entre el beneficio",
+    "measure the reward from the stop instead of the entry": "medir el beneficio desde el stop en vez de desde la entrada",
+    "measure the risk from the stop to the target": "medir el riesgo desde el stop hasta el objetivo",
     "slip a decimal and size ten times too small": (
         "correr un decimal y calcular un tamaño diez veces menor"
     ),

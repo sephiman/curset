@@ -11,7 +11,7 @@ pattern chart, `{"p", "t", "s1", "s2"}` for a divergence, the `panels` list for 
 with the same `json.dumps(sort_keys=True, separators=(",", ":"))` bytes. The only difference is that
 the digest is not truncated, so **the first 16 hex digits of every line ARE the committed
 fingerprint** where a committed fingerprint exists. `tests/test_generation_goldens.py` asserts that
-for all 84 goldens and the 4 checkable pins, which is what keeps this file and the suite from drifting
+for all 96 goldens and the 4 checkable pins, which is what keeps this file and the suite from drifting
 into two opinions about what a document is. The whole-document recipe
 `verify_golden_stability.py` uses for its cross-machine digest is deliberately NOT used here.
 
@@ -130,7 +130,7 @@ def canonical_json(document: object) -> bytes:
     """The bytes the committed fingerprints hash: sorted keys, no spaces, ASCII-escaped.
 
     Deliberately NOT the bundle's serialization (`export_bundle.canonical_bytes`, which turns
-    `ensure_ascii` off so the TypeScript half can write the same files). This one is frozen by 90
+    `ensure_ascii` off so the TypeScript half can write the same files). This one is frozen by 102
     committed fingerprints and cannot be modernized.
     """
     return json.dumps(document, sort_keys=True, separators=(",", ":")).encode()
@@ -320,7 +320,7 @@ def config_documents(identifiers: Iterable[str]) -> dict[str, Any]:
 def write_configs(out: Path, documents: Mapping[str, Any]) -> list[tuple[str, str, str]]:
     """Write one file per config plus the index. Returns the index's `(key, path, sha256)` rows.
 
-    The bundle's serialization, not this file's: `canonical_json` is frozen by 90 committed
+    The bundle's serialization, not this file's: `canonical_json` is frozen by 102 committed
     fingerprints and escapes non-ASCII, while a config is content and travels the way the bundle's
     content does. The two differ, so the choice is imported rather than retyped.
     """
@@ -1040,7 +1040,7 @@ def main(argv: list[str] | None = None) -> int:
         "showed that a full-ulp perturbation of every `exp`/`log` result moves none of these digests.",
         "",
         "**The first 16 hex digits of a line are the fingerprint the web repo commits**, where it",
-        "commits one (84 in `tests/test_golden_exercise_mode.py`, 6 pins in",
+        "commits one (96 in `tests/test_golden_exercise_mode.py`, 6 pins in",
         "`tests/test_generation_numerics.py`). That overlap is asserted by",
         "`backend/tests/test_generation_goldens.py`, so these files cannot drift from the suite.",
         "",

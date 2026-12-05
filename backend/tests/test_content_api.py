@@ -39,11 +39,11 @@ async def test_course_export_theory_only(content_client: AsyncClient) -> None:
     assert data["locale"] == "en"
     assert len(data["blocks"]) == 7  # block-g is the epilogue, appended 2026-08-23
     modules = [m for b in data["blocks"] for m in b["modules"]]
-    assert len(modules) == 35
+    assert len(modules) == 36
     lessons = [lesson for m in modules for lesson in m["lessons"]]
-    # 35 modules, nine of which carry a second lesson -> 44 in total.
-    assert len(lessons) == 44
-    # In display order — ascending since the 2026-08-10 renumbering made id order == reading order.
+    # 36 modules: nine carry a second lesson and m36 a third -> 47 in total.
+    assert len(lessons) == 47
+    # In display order — id order except m36, shown after m27 (see course.yaml).
     assert [m["id"] for m in modules if len(m["lessons"]) == 2] == [
         "m03",
         "m08",
@@ -55,6 +55,7 @@ async def test_course_export_theory_only(content_client: AsyncClient) -> None:
         "m23",
         "m27",
     ]
+    assert [m["id"] for m in modules if len(m["lessons"]) == 3] == ["m36"]
 
     for m in modules:
         assert m["summary"]  # module theory blurb present
@@ -88,7 +89,7 @@ async def test_course_export_carries_both_languages_by_default(content_client: A
     lessons = [lesson for m in modules for lesson in m["lessons"]]
     # The same walk of the manifest as the single-locale export, so the two cannot carry different
     # modules — for a document whose job is to be a faithful copy, that is the defect that matters.
-    assert len(default["blocks"]) == 7 and len(modules) == 35 and len(lessons) == 44
+    assert len(default["blocks"]) == 7 and len(modules) == 36 and len(lessons) == 47
 
     # Every localized field is paired, and each side matches the single-locale document exactly.
     for locale in ("en", "es"):

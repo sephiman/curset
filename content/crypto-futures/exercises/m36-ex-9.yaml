@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: quiz
+variants:
+  - id: trail-new-higher-low
+    prompt:
+      en: "A long entered at 62,100 with the stop at 61,600. Price makes a new high and then a higher low at 62,500, confirmed once price exceeds the earlier high. The margin is 200. Where does the stop go?"
+      es: "Un largo entró en 62.100 con el stop en 61.600. El precio marca un nuevo máximo y luego un mínimo más alto en 62.500, confirmado cuando el precio supera el máximo anterior. El margen es 200. ¿Dónde va el stop?"
+    options:
+      - id: a
+        text:
+          en: "62,100, break-even, since the trade is in profit."
+          es: "62.100, break-even, porque la operación va en positivo."
+      - id: b
+        text:
+          en: "62,490, just under the higher low."
+          es: "62.490, justo bajo el mínimo más alto."
+      - id: c
+        correct: true
+        text:
+          en: "62,300, which is the higher low minus 200."
+          es: "62.300, que es el mínimo más alto menos 200."
+      - id: d
+        text:
+          en: "62,800, so that a profit is locked in."
+          es: "62.800, para asegurar un beneficio."
+    explanation:
+      en: "Trailing by structure puts the stop under the new higher low with the same margin: 62,500 − 200 = 62,300, which is +0.4R. Break-even ignores the new structure, a stop just under the low has no margin, and 62,800 sits above the low where the normal pullback takes it out."
+      es: "Seguir por estructura pone el stop bajo el nuevo mínimo más alto con el mismo margen: 62.500 − 200 = 62.300, que son +0,4R. El break-even ignora la estructura nueva, un stop justo bajo el mínimo no tiene margen, y 62.800 queda por encima del mínimo, donde el retroceso normal lo salta."
+  - id: stop-never-against
+    kind: true_false
+    prompt:
+      en: "Price pulls back toward a long's stop at 61,600 without breaking the structure. Moving the stop down to 61,200 to give the trade room is allowed."
+      es: "El precio retrocede hacia el stop de un largo en 61.600 sin romper la estructura. Bajar el stop a 61.200 para dar espacio a la operación está permitido."
+    answer: false
+    explanation:
+      en: "The stop only moves in favor of the trade: up on a long, down on a short. Widening it removes the cap on the loss and abandons the plan, even when the structure has not broken yet."
+      es: "El stop solo se mueve a favor de la operación: arriba en un largo, abajo en un corto. Ensancharlo quita el tope a la pérdida y abandona el plan, aunque la estructura aún no se haya roto."
+  - id: time-stop
+    prompt:
+      en: "Your plan says: if price has not moved 1R in 8 one-hour bars, close. The long entered at 62,100 with the stop at 61,600. After 8 bars price is at 62,250 and has not touched 62,600. What do you do?"
+      es: "Tu plan dice: si el precio no se ha movido 1R en 8 barras de 1 hora, se cierra. El largo entró en 62.100 con el stop en 61.600. Tras 8 barras el precio está en 62.250 y no ha tocado 62.600. ¿Qué haces?"
+    options:
+      - id: a
+        text:
+          en: "Wait for more bars, because the stop has not been hit."
+          es: "Esperas más barras, porque el stop no ha saltado."
+      - id: b
+        text:
+          en: "Move the stop down to 61,200 to give the trade more time."
+          es: "Bajas el stop a 61.200 para dar más tiempo a la operación."
+      - id: c
+        text:
+          en: "Move the stop to break-even and keep waiting."
+          es: "Subes el stop a break-even y sigues esperando."
+      - id: d
+        correct: true
+        text:
+          en: "Close at the market, about +0.3R, as the plan says."
+          es: "Cierras a mercado, unos +0,3R, como dice el plan."
+    explanation:
+      en: "The time stop was written in the plan before the trade: 1R is 62,600 and it was not reached in 8 bars, so you close. Waiting changes the rule after the fact, and lowering the stop moves it against the trade. Break-even has no structural reason here either."
+      es: "El stop de tiempo se escribió en el plan antes de la operación: 1R es 62.600 y no se alcanzó en 8 barras, así que se cierra. Esperar cambia la regla a posteriori, y bajar el stop lo mueve en contra de la operación. El break-even tampoco tiene aquí un motivo de estructura."
+  - id: stop-vs-liquidation
+    prompt:
+      en: "A long enters at 62,100 with the stop at 61,600. At 100× the liquidation price is 61,789.5. What does that mean?"
+      es: "Un largo entra en 62.100 con el stop en 61.600. A 100× el precio de liquidación es 61.789,5. ¿Qué significa?"
+    options:
+      - id: a
+        correct: true
+        text:
+          en: "Liquidation comes before the stop: lower the leverage."
+          es: "Te liquidan antes de que salte el stop: baja el apalancamiento."
+      - id: b
+        text:
+          en: "The stop fires first, so the liquidation price does not matter."
+          es: "El stop salta primero, así que la liquidación no importa."
+      - id: c
+        text:
+          en: "Raise the stop to 61,800 so it sits above the liquidation price."
+          es: "Sube el stop a 61.800 para que quede por encima de la liquidación."
+      - id: d
+        text:
+          en: "Place the stop at the liquidation price, so both coincide."
+          es: "Pon el stop en el precio de liquidación, para que coincidan."
+    explanation:
+      en: "For a long, a liquidation price above the stop means price reaches it first, so the position is too big for its margin. Moving the stop to fit it takes the stop off the chart's structure. The fix is more margin for the same position, which is less leverage."
+      es: "En un largo, un precio de liquidación por encima del stop significa que el precio llega antes a él, así que la posición es demasiado grande para su margen. Mover el stop para encajarlo lo saca de la estructura del gráfico. La solución es más margen para la misma posición, es decir, menos apalancamiento."

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: calculation
+formula: reward_to_risk
+prompt:
+  en: "Before entering a long, you measure the trade. Your entry is **{entry}**, your stop sits where the setup is invalidated at **{stop}**, and the next opposing level, where price already turned before, is at **{target}**. How many R are there from the entry to the target?"
+  es: "Antes de entrar en un largo, mides la operación. Tu entrada está en **{entry}**, tu stop está donde el setup queda invalidado, en **{stop}**, y el siguiente nivel contrario, donde el precio ya se dio la vuelta antes, está en **{target}**. ¿Cuántos R hay desde la entrada hasta el objetivo?"
+# Entry pinned (as m32-ex-1 pins its price): stop and target sample independently, so the risk is 500
+# or 800 and every reward divides it to at most one decimal, never to exactly 1R (where the inverted
+# ratio would collide with the answer).
+params:
+  entry: { kind: choice, values: ["60000"] }
+  stop: { kind: choice, values: ["59500", "59200"] }
+  target: { kind: choice, values: ["61600", "62000", "62400", "63200", "64000"] }
+round: 2
+unit: R
+explanation:
+  en: "R to the target is the reward divided by the risk, both measured from the entry: (target − entry) ÷ (entry − stop). The usual slips are dividing the other way round, which gives a number under 1 for any trade worth taking, and measuring the reward from the stop, which adds one whole R that the trade never pays. Below 2R, the break-even win rate climbs above a third, and many traders skip the trade."
+  es: "El R hasta el objetivo es el beneficio dividido entre el riesgo, los dos medidos desde la entrada: (objetivo − entrada) ÷ (entrada − stop). Los errores habituales son dividir al revés, que da un número menor que 1 en cualquier operación que merezca la pena, y medir el beneficio desde el stop, que suma un R entero que la operación nunca paga. Por debajo de 2R, el win rate de equilibrio pasa de un tercio, y muchos traders se saltan la operación."

@@ -24,7 +24,7 @@ from tradeschool.exercises.types import ExerciseType
 _FIGURE_REF = re.compile(r"::figure\{id=([^}\s]+)\}")
 # Injectors that exist only to draw lesson figures. A figure SHOWS the resolution; an exercise must cut
 # before it, so an exercise built on one of these would hand over its own answer.
-_FIGURE_ONLY_INJECTORS = {"market_structure", "liquidity_sweep", "stop_limit_gap", "trade_anatomy"}
+_FIGURE_ONLY_INJECTORS = {"market_structure", "liquidity_sweep", "stop_limit_gap", "trade_anatomy", "setup_scene"}
 
 
 def _t(s: str) -> LocalizedText:
@@ -53,12 +53,19 @@ def test_real_manifest_loads_and_lessons_have_both_languages() -> None:
     # module, not a block of its own; the numbering-continuity invariant below replaces it. The
     # letter came back 2026-08-23 for the epilogue, whose single-module shape is pinned below.)
     assert len(registry.manifest.blocks) == 7
-    assert len(registry.manifest.iter_modules()) == 35
+    assert len(registry.manifest.iter_modules()) == 36
     # Numbering continuity — a PERMANENT invariant for any future restructure, not just today's:
-    # (a) module display numbers run m01..m34 strictly consecutive, ascending across every block
-    #     boundary, with no gaps; permanent identity (seeds, progress) lives on `key`, never here.
+    # (a) module numbers run m01..mNN with no gaps, and display order is numeric order EXCEPT for the
+    #     modules pinned in `_OUT_OF_ORDER`, each with its reason in the manifest. m36 (setups, 2026-12)
+    #     reads between m27 and m28 because appending would put it after the epilogue and ids are
+    #     permanent; permanent identity (seeds, progress) lives on `key`, never here.
     module_ids = [m.id for _, m in registry.manifest.iter_modules()]
-    assert module_ids == [f"m{i:02d}" for i in range(1, len(module_ids) + 1)]
+    assert sorted(module_ids) == [f"m{i:02d}" for i in range(1, len(module_ids) + 1)]
+    _out_of_order = {"m36": "m27"}  # module -> the module it is displayed right after
+    in_order = [m for m in module_ids if m not in _out_of_order]
+    assert in_order == sorted(in_order)
+    for moved, after in _out_of_order.items():
+        assert module_ids[module_ids.index(moved) - 1] == after
     # (b) block identifiers are consecutive letters with no hole where a removed block used to be.
     assert [b.id for b in registry.manifest.blocks] == [
         f"block-{chr(ord('a') + i)}" for i in range(len(registry.manifest.blocks))
@@ -71,7 +78,8 @@ def test_real_manifest_loads_and_lessons_have_both_languages() -> None:
     block_d = next(b for b in registry.manifest.blocks if b.id == "block-d")
     block_e = next(b for b in registry.manifest.blocks if b.id == "block-e")
     assert [m.id for m in block_d.modules] == ["m17", "m18", "m19", "m20", "m21"]
-    assert [m.id for m in block_e.modules] == ["m22", "m23", "m24", "m25", "m26", "m27", "m28"]
+    assert [m.id for m in block_e.modules] == ["m22", "m23", "m24", "m25", "m26", "m27", "m36", "m28"]
+    assert next(m for m in block_e.modules if m.id == "m36").key == "setups"
     assert next(m for m in block_d.modules if m.id == "m21").key == "m34"
     assert next(m for m in block_e.modules if m.id == "m28").key == "m33"
     # The epilogue: one module on purpose (an epilogue is an island — see the manifest comment), a

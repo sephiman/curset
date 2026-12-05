@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+id: fig-m36-setups
+key: fig-setups
+kind: chart
+caption:
+  en: 'Three generated setups, each drawn up to its trigger and then continued. Left: a break and
+    retest, long, with the stop under the retest''s wick. Centre: a short at the top of a range, with the
+    stop above the edge and the target at the other edge. Right: a sweep of the range''s low that closes
+    back inside, long, with the stop under the sweep.'
+  es: 'Tres setups generados, cada uno dibujado hasta su trigger y con lo que vino después. Izquierda:
+    una ruptura y retest, en largo, con el stop bajo la mecha del retest. Centro: un corto en el techo de
+    un rango, con el stop por encima del borde y el objetivo en el borde contrario. Derecha: un barrido
+    del mínimo del rango que cierra de vuelta dentro, en largo, con el stop bajo el barrido.'
+panels:
+- generator: pattern_chart
+  injector: setup_scene
+  target: retest_long
+  seed: 3
+  n: 130
+  indicator: none
+  resolution:
+    direction: up
+    strength: 0.13
+- generator: pattern_chart
+  injector: setup_scene
+  target: range_short
+  seed: 3
+  n: 130
+  indicator: none
+  resolution:
+    direction: down
+    strength: 0.08
+- generator: pattern_chart
+  injector: setup_scene
+  target: sweep_long
+  seed: 3
+  n: 130
+  indicator: none
+  resolution:
+    direction: up
+    strength: 0.08

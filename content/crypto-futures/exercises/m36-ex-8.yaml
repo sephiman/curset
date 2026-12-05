@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: quiz
+variants:
+  - id: margin-from-atr
+    prompt:
+      en: "A long enters at 62,100 after a retest whose wick touched 61,800. The 1-hour ATR is 400 and you use a margin of 0.5 ATR. Where does the stop go?"
+      es: "Entras en largo en 62.100 tras un retest cuya mecha tocó 61.800. El ATR de 1 hora es 400 y usas un margen de 0,5 ATR. ¿Dónde va el stop?"
+    options:
+      - id: a
+        text:
+          en: "61,790, just under the wick, so the setup is invalidated at once."
+          es: "61.790, justo bajo la mecha, para invalidar el setup enseguida."
+      - id: b
+        correct: true
+        text:
+          en: "61,600, which is the wick minus 200."
+          es: "61.600, que es la mecha menos 200."
+      - id: c
+        text:
+          en: "61,400, which is the wick minus a full ATR of 400."
+          es: "61.400, que es la mecha menos un ATR entero de 400."
+      - id: d
+        text:
+          en: "61,479, which is 1% under the entry."
+          es: "61.479, que es un 1% por debajo de la entrada."
+    explanation:
+      en: "The margin is a fraction of the entry timeframe's ATR added beyond the wick: 0.5 × 400 = 200, so 61,800 − 200 = 61,600. Just under the wick leaves no margin for noise, a full ATR is wider than the 0.25 to 0.5 ATR the lesson uses, and a fixed percentage ignores the structure and the ATR."
+      es: "El margen es una fracción del ATR de la temporalidad de entrada que se suma más allá de la mecha: 0,5 × 400 = 200, así que 61.800 − 200 = 61.600. Justo bajo la mecha no deja margen para el ruido, un ATR entero es más ancho que el 0,25 a 0,5 ATR de la lección, y un porcentaje fijo ignora la estructura y el ATR."
+  - id: stop-beyond-sweep
+    prompt:
+      en: "There are equal lows at 60,000 and the long trigger closes at 60,400. A sweep of these lows typically reaches about 59,700. The ATR is 400 and the margin is 0.5 ATR. Which stop follows the lesson?"
+      es: "Hay mínimos iguales en 60.000 y el trigger largo cierra en 60.400. Un barrido de esos mínimos suele llegar a unos 59.700. El ATR es 400 y el margen es 0,5 ATR. ¿Qué stop sigue la lección?"
+    options:
+      - id: a
+        text:
+          en: "59,990, just under the equal lows."
+          es: "59.990, justo bajo los mínimos iguales."
+      - id: b
+        text:
+          en: "59,690, just under the sweep's extreme, with no margin."
+          es: "59.690, justo bajo el extremo del barrido, sin margen."
+      - id: c
+        text:
+          en: "58,500, nearly 3% under the entry, clear of everything."
+          es: "58.500, cerca de un 3% bajo la entrada, lejos de todo."
+      - id: d
+        correct: true
+        text:
+          en: "59,500, the sweep's extreme minus 200."
+          es: "59.500, el extremo del barrido menos 200."
+    explanation:
+      en: "The stop goes beyond where a sweep would have to become a real break: 59,700 − 200 = 59,500. A stop just under the lows is the cluster a sweep fills. With no margin under the extreme, normal noise takes it out. A level 3% down is far from any structure and only inflates the risk."
+      es: "El stop va más allá del punto donde un barrido tendría que convertirse en una ruptura real: 59.700 − 200 = 59.500. Un stop justo bajo los mínimos es el cúmulo que ejecuta un barrido. Sin margen bajo el extremo, el ruido normal lo salta. Un nivel un 3% más abajo queda lejos de toda estructura y solo agranda el riesgo."
+  - id: tick-under-the-low
+    kind: true_false
+    prompt:
+      en: "A stop just under an obvious low is a good stop, because a break of that low is what invalidates the long."
+      es: "Un stop justo por debajo de un mínimo obvio es un buen stop, porque la ruptura de ese mínimo es lo que invalida el largo."
+    answer: false
+    explanation:
+      en: "Everyone puts the stop there, so the cluster is liquidity a sweep goes to take. The sweep fills the stop just under the low and price comes back. The stop belongs beyond where a sweep would have to become a real break, with a margin."
+      es: "Todo el mundo pone el stop ahí, así que el cúmulo es liquidez que un barrido va a buscar. El barrido ejecuta el stop justo bajo el mínimo y el precio vuelve. El stop va más allá del punto donde un barrido tendría que convertirse en una ruptura real, con margen."
+  - id: margin-not-fixed
+    prompt:
+      en: "Why is the margin beyond the structure sized from the ATR and not as a fixed number of dollars?"
+      es: "¿Por qué el margen más allá de la estructura se calcula con el ATR y no como un número fijo de dólares?"
+    options:
+      - id: a
+        correct: true
+        text:
+          en: "Noise changes: 100 is 0.25 ATR at 400, 0.125 at 800."
+          es: "El ruido cambia: 100 son 0,25 ATR con 400 y 0,125 con 800."
+      - id: b
+        text:
+          en: "An ATR margin makes the stop impossible for a sweep to reach."
+          es: "Un margen con ATR hace que un barrido no pueda alcanzar el stop."
+      - id: c
+        text:
+          en: "A wider margin means a bigger loss in money."
+          es: "Un margen más ancho supone una pérdida mayor en dinero."
+      - id: d
+        text:
+          en: "A wider margin always gives a better R to the target."
+          es: "Un margen más ancho siempre da mejor R hasta el objetivo."
+    explanation:
+      en: "The same number of dollars is a large margin on a quiet day and a small one on a busy day, so the margin has to follow the ATR. No margin makes a stop immune to a sweep. A wider one does not raise the money at risk: the size shrinks to keep it fixed. It does lower the R to the target, because the stop sits further away."
+      es: "El mismo número de dólares es un margen grande en un día tranquilo y pequeño en uno agitado, así que el margen tiene que seguir al ATR. Ningún margen vuelve un stop inmune a un barrido. Uno más ancho no sube el dinero en riesgo: el tamaño baja para mantenerlo fijo. Sí baja el R hasta el objetivo, porque el stop queda más lejos."

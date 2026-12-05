@@ -306,6 +306,26 @@ def _position_size_explain(p: FormulaParams, result: Decimal, locale: str) -> li
     ]
 
 
+# --- Reward to risk (m36): how many R fit between the entry and the next opposing level ----------
+# A long: the reward runs from the entry up to the target, the risk from the entry down to the stop.
+
+
+def _reward_to_risk_compute(p: FormulaParams) -> Decimal:
+    entry, stop, target = _dec(p["entry"]), _dec(p["stop"]), _dec(p["target"])
+    return (target - entry) / (entry - stop)
+
+
+def _reward_to_risk_explain(p: FormulaParams, result: Decimal, locale: str) -> list[str]:
+    fmt = _num(locale)
+    entry, stop, target = _dec(p["entry"]), _dec(p["stop"]), _dec(p["target"])
+    return [
+        "R to target = (target − entry) / (entry − stop)",
+        f"            = ({fmt(target)} − {fmt(entry)}) / ({fmt(entry)} − {fmt(stop)})",
+        f"            = {fmt(target - entry)} / {fmt(entry - stop)}",
+        f"            = {fmt(result)}R",
+    ]
+
+
 # --- Expectancy (m25): expected value per trade ---------------------------------------------------
 
 
@@ -456,6 +476,16 @@ def _position_size_distractors(p: FormulaParams, result: Decimal) -> list[Distra
         ("double the risk percentage", 2 * risk_amount / stop),
         ("halve the risk percentage", risk_amount / 2 / stop),
         ("slip a decimal and size ten times too small", risk_amount / stop / 10),
+    ]
+
+
+def _reward_to_risk_distractors(p: FormulaParams, result: Decimal) -> list[Distractor]:
+    entry, stop, target = _dec(p["entry"]), _dec(p["stop"]), _dec(p["target"])
+    reward, risk = target - entry, entry - stop
+    return [
+        ("invert it: divide the risk by the reward", risk / reward),
+        ("measure the reward from the stop instead of the entry", (target - stop) / risk),
+        ("measure the risk from the stop to the target", reward / (target - stop)),
     ]
 
 
@@ -676,6 +706,14 @@ FORMULAS: dict[str, Formula] = {
         compute=_position_size_compute,
         explain=_position_size_explain,
         distractors=_position_size_distractors,
+    ),
+    "reward_to_risk": Formula(
+        id="reward_to_risk",
+        arg_names=("entry", "stop", "target"),
+        percent_args=(),
+        compute=_reward_to_risk_compute,
+        explain=_reward_to_risk_explain,
+        distractors=_reward_to_risk_distractors,
     ),
     "expectancy": Formula(
         id="expectancy",

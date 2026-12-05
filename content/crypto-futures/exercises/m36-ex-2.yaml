@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: quiz
+variants:
+  - id: edge-vs-sweep
+    prompt:
+      en: "Range 58,000 to 62,000, equal lows at 58,000 where the stops sit. A 1-hour candle trades down to 57,600 and closes at 58,400, back inside the range. Which setup is this?"
+      es: "Rango de 58.000 a 62.000, mínimos iguales en 58.000 donde están los stops. Una vela de 1 hora baja hasta 57.600 y cierra en 58.400, de vuelta dentro del rango. ¿Qué setup es?"
+    options:
+      - id: a
+        text:
+          en: "Break and retest."
+          es: "Ruptura y retest."
+      - id: b
+        text:
+          en: "A rejection at the bottom edge of the range."
+          es: "Un rechazo en el borde inferior del rango."
+      - id: c
+        correct: true
+        text:
+          en: "Sweep and return."
+          es: "Barrido y vuelta."
+      - id: d
+        text:
+          en: "Continuation after a compression."
+          es: "Continuación tras una compresión."
+    explanation:
+      en: "A rejection at the edge is a wick that reaches the edge, at most a hair beyond it, and closes back inside. This wick clearly crosses the equal lows, 400 below, where the stops sit, and closes back inside: that is a sweep. A break and retest holds the broken level instead of returning to the range."
+      es: "Un rechazo en el borde es una mecha que llega al borde, como mucho un pelo más allá, y cierra de vuelta dentro. Esta mecha cruza con claridad los mínimos iguales, 400 por debajo, donde están los stops, y cierra de vuelta dentro: es un barrido. Una ruptura con retest defiende el nivel roto en lugar de volver al rango."
+  - id: sweep-stop-place
+    prompt:
+      en: "Range 58,000 to 62,000. A sweep trades down to 57,600 and closes back at 58,400. Where does the stop go?"
+      es: "Rango de 58.000 a 62.000. Un barrido baja hasta 57.600 y cierra de vuelta en 58.400. ¿Dónde va el stop?"
+    options:
+      - id: a
+        text:
+          en: "At 58,000, the edge of the range."
+          es: "En 58.000, el borde del rango."
+      - id: b
+        text:
+          en: "At 57,600, on the sweep's low."
+          es: "En 57.600, en el mínimo del barrido."
+      - id: c
+        text:
+          en: "At 58,200, between edge and entry."
+          es: "En 58.200, entre el borde y la entrada."
+      - id: d
+        correct: true
+        text:
+          en: "At 57,400, under the sweep's low."
+          es: "En 57.400, bajo el mínimo del barrido."
+    explanation:
+      en: "The stop sits beyond the sweep's extreme, which is 57,600: at 57,400 the risk is 1,000 and the target at 62,000 pays 3.6R. At 58,000 or 58,200 a second wick like the sweep's takes it out. On the low itself, 57,600, there is no margin beyond the extreme."
+      es: "El stop queda más allá del extremo del barrido, que es 57.600: en 57.400 el riesgo es de 1.000 y el objetivo en 62.000 paga 3,6R. En 58.000 o en 58.200 lo salta una segunda mecha como la del barrido. En el propio mínimo, 57.600, no hay margen más allá del extremo."
+  - id: sweep-failed-attempts
+    kind: true_false
+    prompt:
+      en: "In the sweep-and-return setup the stop sits just beyond the sweep's extreme, close to the entry, and the setup still collects many failed attempts."
+      es: "En el barrido y vuelta el stop queda justo más allá del extremo del barrido, cerca de la entrada, y aun así el setup acumula muchos intentos fallidos."
+    answer: true
+    explanation:
+      en: "With the stop close, the distance to the stop is short compared with the distance to the target. Many returns do not hold: price falls back below the sweep's extreme, hits the stop and keeps falling, and the trade loses 1R."
+      es: "Con el stop cerca, la distancia al stop es corta comparada con la distancia al objetivo. Muchas vueltas no aguantan: el precio cae de nuevo bajo el extremo del barrido, salta el stop y sigue cayendo, y la operación pierde 1R."

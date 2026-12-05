@@ -29,6 +29,10 @@ export const GENERIC_FORMULAS: Record<string, { en: string; es: string }> = {
     en: "quantity = (equity × risk %) / stop distance",
     es: "cantidad = (capital × riesgo %) / distancia al stop",
   },
+  reward_to_risk: {
+    en: "R to target = (target − entry) / (entry − stop)",
+    es: "R hasta el objetivo = (objetivo − entrada) / (entrada − stop)",
+  },
   expectancy: {
     en: "expectancy = win% × avg win − loss% × avg loss",
     es: "esperanza = %ganado × ganancia prom. − %perdido × pérdida prom.",

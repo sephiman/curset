@@ -344,7 +344,7 @@ def test_a_calculation_s_params_reach_the_bundle_in_the_order_the_yaml_declares(
             ), f"{exercise_id}/{name}"
         checked += 1
         reordered += declared != sorted(declared)
-    assert checked == 19, f"expected 19 calculation exercises, found {checked}"
+    assert checked == 20, f"expected 20 calculation exercises, found {checked}"
     assert reordered == 10, (
         f"{reordered} of them declare a non-alphabetical order; if this moved, the test below it "
         "is no longer exercising the hazard it was written for"

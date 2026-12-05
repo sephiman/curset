@@ -1490,6 +1490,129 @@ blocks:
       - id: m27-ex-5
         key: m24-ex-5
         type: quiz
+  # m36 sits here, out of numeric order, on purpose. It turns m27's single trade into the setups a
+  # trader repeats (retest, range edge, sweep, compression), the entry and no-trade filter, and the stop
+  # craft; it needs m08, m16, m19, m22-m25 and m27 behind it, and m28 validates exactly these setups.
+  # Appended after the epilogue it would read after "the course is over"; renumbering m28-m35 is ruled
+  # out (content/README.md: ids are permanent since 2026-08-10). The badge cost is M27 -> M36 -> M28.
+  - id: m36
+    key: setups
+    title:
+      en: 'Setups: where to enter and where the stop goes'
+      es: 'Setups: dónde entrar y dónde poner el stop'
+    summary:
+      en: 'Four setups with their entry, stop and target; three ways to enter and the R filter that says when there is no trade; the stop beyond the invalidation with an ATR margin, trailed by structure.'
+      es: 'Cuatro setups con su entrada, su stop y su objetivo; tres formas de entrar y el filtro de R que dice cuándo no hay operación; el stop más allá de la invalidación con un margen de ATR, movido por estructura.'
+    assumes:
+    - m08
+    - m16
+    - m19
+    - m22
+    - m23
+    - m24
+    - m25
+    - m27
+    lessons:
+    - id: m36-l1
+      key: setups-l1
+      title:
+        en: Four setups, each with its entry, stop and target
+        es: Cuatro setups con su entrada, su stop y su objetivo
+      summary:
+        en: >-
+          Every setup has the same anatomy: context from the higher timeframe, a zone, a trigger at the zone, a
+          stop where the idea is invalidated and a target at the next opposing level. Break and retest buys
+          the reaction at the broken level, with the stop beyond the retest's wick and not under the whole
+          old range; a range trade is taken at an edge, never in the middle, and dies on a real break of
+          that edge. The sweep enters when price closes back inside after crossing the obvious low, with the
+          stop close to the entry and many failed attempts, and the compression breaks in the trend's
+          direction with the stop on its other side.
+        es: >-
+          Todo setup tiene la misma anatomía: contexto de la temporalidad superior, una zona, un trigger en la
+          zona, un stop donde la idea queda invalidada y un objetivo en el siguiente nivel contrario. La
+          ruptura y retest compra la reacción en el nivel roto, con el stop más allá de la mecha del retest y
+          no bajo todo el viejo rango; en un rango se opera en un borde, nunca en medio, y la operación
+          muere con una ruptura real de ese borde. El barrido entra cuando el precio cierra de vuelta dentro
+          tras cruzar el mínimo obvio, con el stop cerca de la entrada y muchos intentos fallidos, y la
+          compresión se rompe a favor de la tendencia con el stop al otro lado.
+      exercises:
+      - id: m36-ex-1
+        key: setups-ex-1
+        type: quiz
+      - id: m36-ex-2
+        key: setups-ex-2
+        type: quiz
+      - id: m36-ex-3
+        key: setups-ex-3
+        type: quiz
+    - id: m36-l2
+      key: setups-l2
+      title:
+        en: How to enter, and when there is no trade
+        es: Cómo entrar y cuándo no hay operación
+      summary:
+        en: >-
+          The same long, with stop and target fixed, pays 3R entered at the trigger's close, 5R with a limit
+          order in the zone and 2R with a stop order above the break; the limit also fills the trades that run
+          through the zone, and the stop order fills every fakeout. R to the next opposing level is
+          measured before entering: the break-even win rate is one half at 1R, a third at 2R and a quarter at
+          3R, and a 2R minimum is a convention the journal confirms or changes. There is no trade in the
+          middle of a range, against the higher timeframe, after the candle has left the level or without a
+          trigger, and a stop that is too far means less size, a later entry or no trade, never a stop moved
+          closer.
+        es: >-
+          El mismo largo, con el stop y el objetivo fijos, paga 3R al cierre del trigger, 5R con una orden de
+          límite en la zona y 2R con una orden stop por encima de la ruptura; la orden de límite se ejecuta
+          también en las operaciones que atraviesan la zona, y la orden stop en cada falsa ruptura. El R hasta
+          el siguiente nivel contrario se mide antes de entrar: el win rate de equilibrio es la mitad con 1R,
+          un tercio con 2R y un cuarto con 3R, y el mínimo de 2R es una convención que el diario confirma o
+          cambia. No hay operación en medio del rango, contra la temporalidad superior, cuando la vela ya se
+          fue del nivel ni sin trigger, y un stop demasiado lejos pide menos tamaño, una entrada posterior o
+          ninguna operación, nunca acercar el stop.
+      exercises:
+      - id: m36-ex-4
+        key: setups-ex-4
+        type: calculation
+      - id: m36-ex-5
+        key: setups-ex-5
+        type: quiz
+      - id: m36-ex-6
+        key: setups-ex-6
+        type: quiz
+      - id: m36-ex-7
+        key: setups-ex-7
+        type: pattern_chart
+    - id: m36-l3
+      key: setups-l3
+      title:
+        en: Where the stop goes, and how it moves
+        es: Dónde va el stop y cómo se mueve
+      summary:
+        en: >-
+          The stop goes just beyond the price that invalidates the setup, the retest's wick, the sweep's
+          extreme or the range edge, plus a margin of 0.25 to 0.5 of the entry timeframe's ATR. Obvious lows
+          gather stops and a sweep fills them, so a stop just under the low is the one that gets hit; money, a
+          fixed percentage, leverage and the liquidation price do not place it, and liquidation has to sit
+          well beyond it. The stop moves only in the trade's favour, under each new higher low with the same
+          margin, and a time stop set in the plan closes a trade that does nothing.
+        es: >-
+          El stop va justo más allá del precio que invalida el setup, la mecha del retest, el extremo del
+          barrido o el borde del rango, más un margen de 0,25 a 0,5 ATR de la temporalidad de entrada. Los
+          mínimos obvios acumulan stops y un barrido los ejecuta, así que el stop justo bajo el mínimo es el
+          que salta; el dinero, un porcentaje fijo, el apalancamiento y la liquidación no lo colocan, y la
+          liquidación tiene que quedar mucho más allá. El stop solo se mueve a favor, bajo cada nuevo mínimo
+          más alto con el mismo margen, y un stop de tiempo fijado en el plan cierra la operación que no hace
+          nada.
+      exercises:
+      - id: m36-ex-8
+        key: setups-ex-8
+        type: quiz
+      - id: m36-ex-9
+        key: setups-ex-9
+        type: quiz
+      - id: m36-ex-10
+        key: setups-ex-10
+        type: pattern_chart
   # m28 is block E's capstone: m25 states expectancy as a claim, m28 is how the claim gets tested, and
   # it leans on m26's streak psychology (the abandonment criterion) and m27's journal (the sample). As
   # m33 it sat between m25 and m26 — BEFORE the two modules it treats as known — because the old

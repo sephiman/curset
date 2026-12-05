@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: quiz
+variants:
+  - id: range-short-stop
+    prompt:
+      en: "Range 61,000 to 65,000. A 1-hour candle leaves a wick up to 65,000 and closes at 64,600, and you short. Where does the stop go?"
+      es: "Rango de 61.000 a 65.000. Una vela de 1 hora deja una mecha hasta 65.000 y cierra en 64.600, y entras en corto. ¿Dónde va el stop?"
+    options:
+      - id: a
+        text:
+          en: "At 65,000, on the edge line."
+          es: "En 65.000, sobre la línea del borde."
+      - id: b
+        text:
+          en: "At 65,050, a hair above the top."
+          es: "En 65.050, un pelo sobre el techo."
+      - id: c
+        correct: true
+        text:
+          en: "At 65,400, 400 above the top."
+          es: "En 65.400, 400 sobre el techo."
+      - id: d
+        text:
+          en: "At 64,800, inside the range."
+          es: "En 64.800, dentro del rango."
+    explanation:
+      en: "The stop goes outside the edge, with margin: 65,400, a risk of 800 and 4.5R to the opposite edge at 61,000. On the line or a hair above it, a wick like the trigger's takes it out. At 64,800, inside the range, the edge has not even been broken."
+      es: "El stop va fuera del borde, con margen: 65.400, un riesgo de 800 y 4,5R hasta el borde contrario en 61.000. En la línea o un pelo por encima, una mecha como la del trigger lo salta. En 64.800, dentro del rango, el borde ni siquiera se ha roto."
+  - id: range-short-target
+    prompt:
+      en: "In that short from 64,600 with the stop at 65,400, what is the middle of the range at 63,000 worth, and what is the opposite edge worth?"
+      es: "En ese corto desde 64.600 con el stop en 65.400, ¿cuánto vale el medio del rango en 63.000 y cuánto el borde contrario?"
+    options:
+      - id: a
+        text:
+          en: "1.6R at the middle, 3.6R at the edge."
+          es: "1,6R en el medio, 3,6R en el borde."
+      - id: b
+        text:
+          en: "2R at the middle, 3.6R at the edge."
+          es: "2R en el medio, 3,6R en el borde."
+      - id: c
+        text:
+          en: "1.6R at the middle, 4.5R at the edge."
+          es: "1,6R en el medio, 4,5R en el borde."
+      - id: d
+        correct: true
+        text:
+          en: "2R at the middle, 4.5R at the edge."
+          es: "2R en el medio, 4,5R en el borde."
+    explanation:
+      en: "The risk is 65,400 − 64,600 = 800. The middle is 1,600 away, which is 2R. The edge at 61,000 is 3,600 away, which is 4.5R. The 1.6 and 3.6 figures are distances in thousands of dollars, not R."
+      es: "El riesgo es 65.400 − 64.600 = 800. El medio está a 1.600, que son 2R. El borde en 61.000 está a 3.600, que son 4,5R. Los 1,6 y 3,6 son distancias en miles de dólares, no R."
+  - id: invalidation-by-setup
+    prompt:
+      en: "Which event invalidates a range trade at the top edge?"
+      es: "¿Qué evento invalida una operación de rango en el borde superior?"
+    options:
+      - id: a
+        text:
+          en: "A wick to the edge that closes back inside."
+          es: "Una mecha al borde que cierra de vuelta dentro."
+      - id: b
+        correct: true
+        text:
+          en: "A close above the edge that holds."
+          es: "Un cierre sobre el borde que aguanta."
+      - id: c
+        text:
+          en: "Price reaching the middle and stalling."
+          es: "El precio llegando al medio y frenándose."
+      - id: d
+        text:
+          en: "The partial target at the middle being hit."
+          es: "El parcial del medio alcanzado."
+    explanation:
+      en: "A range trade dies when the edge really breaks: a close above it that holds. A wick that closes back inside is the trigger itself, and the middle of the range is only a partial target."
+      es: "Una operación de rango muere cuando el borde se rompe de verdad: un cierre por encima que aguanta. Una mecha que cierra de vuelta dentro es el propio trigger, y el medio del rango es solo un objetivo parcial."

@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: quiz
+variants:
+  - id: limit-in-zone-cost
+    prompt:
+      en: "You rest a limit buy at 70,000, in the middle of a support zone, instead of waiting for the trigger candle. What is the cost of that entry?"
+      es: "Dejas una compra de límite en 70.000, en medio de una zona de soporte, en lugar de esperar a la vela del trigger. ¿Cuál es el coste de esa entrada?"
+    options:
+      - id: a
+        text:
+          en: "It always fills at a worse price than a market order at the candle close."
+          es: "Siempre se ejecuta a peor precio que una orden de mercado al cierre de la vela."
+      - id: b
+        correct: true
+        text:
+          en: "It fills on a straight run through the zone and misses earlier turns."
+          es: "Se ejecuta si el precio cruza la zona sin parar y pierde giros previos."
+      - id: c
+        text:
+          en: "It fills at every fakeout and pays slippage like a stop order does."
+          es: "Se ejecuta en cada falsa ruptura y paga slippage como una orden stop."
+      - id: d
+        text:
+          en: "It forces a wider stop than waiting for the trigger would have needed."
+          es: "Obliga a un stop más lejano del que habría hecho falta esperando al trigger."
+    explanation:
+      en: "The limit gives the best price and the smallest risk per unit, but it buys before any reaction. A move that runs through the zone fills you on the way down, and one that turns at 70,150 never reaches your 70,000. The slippage and the fakeout fills belong to the stop order above the break."
+      es: "El límite da el mejor precio y el menor riesgo por unidad, pero compra antes de cualquier reacción. Un movimiento que atraviesa la zona te ejecuta por el camino, y uno que gira en 70.150 nunca llega a tu 70.000. El slippage y las ejecuciones en falsas rupturas son de la orden stop sobre la ruptura."
+  - id: three-entries-r
+    prompt:
+      en: "Same stop (69,200) and same target (74,000) for all three. Which entry gives the highest R to the target?"
+      es: "Mismo stop (69.200) y mismo objetivo (74.000) en los tres casos. ¿Qué entrada da más R hasta el objetivo?"
+    options:
+      - id: a
+        text:
+          en: "A buy stop at 70,750 that fills at 70,800 after slippage."
+          es: "Una compra stop en 70.750 que se ejecuta en 70.800 tras el slippage."
+      - id: b
+        text:
+          en: "A market order at the close of the trigger candle, at 70,400."
+          es: "Una orden de mercado al cierre de la vela del trigger, en 70.400."
+      - id: c
+        text:
+          en: "They give the same R, since the stop and the target are the same."
+          es: "Dan el mismo R, porque el stop y el objetivo son los mismos."
+      - id: d
+        correct: true
+        text:
+          en: "A limit order resting at 70,000, filled in the zone."
+          es: "Una orden de límite puesta en 70.000, ejecutada en la zona."
+    explanation:
+      en: "R depends on the entry price: the limit gives 4,000 ÷ 800 = 5.0R, the market order 3,600 ÷ 1,200 = 3.0R and the buy stop 3,200 ÷ 1,600 = 2.0R. Same stop and target do not mean same R. The best R comes with the entry that misses the most turns."
+      es: "El R depende del precio de entrada: el límite da 4.000 ÷ 800 = 5,0R, la orden de mercado 3.600 ÷ 1.200 = 3,0R y la compra stop 3.200 ÷ 1.600 = 2,0R. Mismo stop y mismo objetivo no significan mismo R. El mejor R llega con la entrada que más giros se pierde."
+  - id: buy-stop-fakeout
+    kind: true_false
+    prompt:
+      en: "A buy stop placed just above the trigger candle's high avoids fakeouts, because it only activates once price has broken that high."
+      es: "Una compra stop puesta justo sobre el máximo de la vela del trigger evita las falsas rupturas, porque solo se activa cuando el precio ha roto ese máximo."
+    answer: false
+    explanation:
+      en: "A fakeout is exactly a break that turns around. The buy stop fills on the break and the reversal comes after, and it also pays slippage because it becomes a market order. What it gives is the move caught once under way, not protection against false breaks."
+      es: "Una falsa ruptura es justo una ruptura que da la vuelta. La compra stop se ejecuta en la ruptura y el giro llega después, y además paga slippage porque se convierte en orden de mercado. Lo que da es atrapar el movimiento ya en marcha, no protección contra falsas rupturas."

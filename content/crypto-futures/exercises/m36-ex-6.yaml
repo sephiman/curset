@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: quiz
+variants:
+  - id: middle-of-range
+    prompt:
+      en: "A range runs 66,000 to 70,000 and price sits at 68,000. A long has its stop at 65,600 and its target at 70,000. What does the R filter say?"
+      es: "Un rango va de 66.000 a 70.000 y el precio está en 68.000. Un largo tiene el stop en 65.600 y el objetivo en 70.000. ¿Qué dice el filtro de R?"
+    options:
+      - id: a
+        text:
+          en: "2.0R, so it passes, since the target is the top of the range."
+          es: "2,0R, así que pasa, porque el objetivo es el techo del rango."
+      - id: b
+        text:
+          en: "3.0R, so it passes, since the stop is under the lower edge."
+          es: "3,0R, así que pasa, porque el stop está bajo el borde inferior."
+      - id: c
+        correct: true
+        text:
+          en: "0.83R, so it fails: you risk 2,400 to make 2,000."
+          es: "0,83R, así que no pasa: arriesgas 2.400 para ganar 2.000."
+      - id: d
+        text:
+          en: "1.2R, so it passes at the usual minimum of 1R."
+          es: "1,2R, así que pasa con el mínimo habitual de 1R."
+    explanation:
+      en: "The R is 2,000 ÷ 2,400 = 0.83R, and the break-even win rate is 2,400 ÷ 4,400 = 54.5%. In the middle of the range there is no level near the entry, and the R does not reach 1. The 2R convention is the usual minimum, and this is not even 1R."
+      es: "El R es 2.000 ÷ 2.400 = 0,83R, y el win rate de equilibrio es 2.400 ÷ 4.400 = 54,5%. En medio del rango no hay nivel cerca de la entrada, y el R no llega a 1. La convención de 2R es el mínimo habitual, y esto no llega ni a 1R."
+  - id: chase-the-candle
+    prompt:
+      en: "The trigger came at 70,400 with the stop at 69,200 and the target at 74,000. You see it late, with price at 72,000. What do you do with the stop?"
+      es: "El trigger se dio en 70.400 con el stop en 69.200 y el objetivo en 74.000. Lo ves tarde, con el precio en 72.000. ¿Qué haces con el stop?"
+    options:
+      - id: a
+        text:
+          en: "Move it to 70,800 so the risk per unit stays at 1,200."
+          es: "Lo subes a 70.800 para que el riesgo por unidad siga en 1.200."
+      - id: b
+        correct: true
+        text:
+          en: "Leave it at 69,200; the R drops to 0.71R."
+          es: "Lo dejas en 69.200, y el R baja a 0,71R."
+      - id: c
+        text:
+          en: "Put it at 71,330, just under the current candle, to keep the 3.0R."
+          es: "Lo pones en 71.330, justo bajo la vela actual, para mantener los 3,0R."
+      - id: d
+        text:
+          en: "Move it to 70,400, the trigger price, to trade a bigger size."
+          es: "Lo subes a 70.400, el precio del trigger, para operar más tamaño."
+    explanation:
+      en: "The stop sits where the idea is invalidated, and that did not move. From 72,000 the risk is 2,800 and the reward 2,000, so 0.71R, and the break-even win rate rises to 58.3%. Moving it closer, whether to keep the risk per unit, keep the 3.0R or trade a bigger size, is fitting the number to the trade, not the trade to the chart."
+      es: "El stop va donde la idea queda invalidada, y eso no se ha movido. Desde 72.000 el riesgo es 2.800 y el beneficio 2.000, es decir 0,71R, y el win rate de equilibrio sube a 58,3%. Acercarlo, sea para mantener el riesgo por unidad, los 3,0R o un tamaño mayor, es ajustar el número a la operación, no la operación al gráfico."
+  - id: never-tighten
+    prompt:
+      en: "The logical stop gives a size of 0.05 BTC and 1.8R to the target. Which response is the one the lesson rules out?"
+      es: "El stop lógico da un tamaño de 0,05 BTC y 1,8R hasta el objetivo. ¿Qué respuesta descarta la lección?"
+    options:
+      - id: a
+        text:
+          en: "Trade 0.05 BTC and accept that the R is under 2R."
+          es: "Operar 0,05 BTC y aceptar que el R queda bajo 2R."
+      - id: b
+        text:
+          en: "Wait for a later trigger closer to the invalidation."
+          es: "Esperar un trigger posterior más cerca de la invalidación."
+      - id: c
+        text:
+          en: "Skip the trade if no better entry shows up."
+          es: "Saltarse la operación si no aparece una entrada mejor."
+      - id: d
+        correct: true
+        text:
+          en: "Raise the stop into the noise for better size and R."
+          es: "Subir el stop al ruido para mejorar el tamaño y el R."
+    explanation:
+      en: "The stop belongs to the chart. Tightening it inside the noise lets the market touch it without the idea failing, and the improved R measures nothing. The other three leave the stop where the idea dies: smaller size, a later entry nearer the invalidation, or no trade."
+      es: "El stop pertenece al gráfico. Acercarlo hacia el ruido deja que el mercado lo toque sin que la idea falle, y el R mejorado no mide nada. Las otras tres dejan el stop donde muere la idea: menos tamaño, una entrada posterior más cerca de la invalidación o ninguna operación."

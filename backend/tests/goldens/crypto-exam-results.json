@@ -448,7 +448,12 @@
     "block-e"
    ],
    [
-    "m28-ex-3",
+    "m36-ex-2",
+    "m36",
+    "block-e"
+   ],
+   [
+    "m28-ex-2",
     "m28",
     "block-e"
    ],
@@ -468,7 +473,7 @@
     "block-f"
    ],
    [
-    "m32-ex-2",
+    "m32-ex-1",
     "m32",
     "block-f"
    ],
@@ -478,7 +483,7 @@
     "block-f"
    ],
    [
-    "m34-ex-2",
+    "m34-ex-3",
     "m34",
     "block-f"
    ]
@@ -516,19 +521,19 @@
     {
      "blockId": "block-e",
      "correct": 1,
-     "score": 0.1429,
+     "score": 0.125,
      "title": "El oficio",
-     "total": 7
+     "total": 8
     },
     {
      "blockId": "block-f",
-     "correct": 0,
-     "score": 0.0,
+     "correct": 1,
+     "score": 0.1667,
      "title": "Flujo de órdenes y microestructura",
      "total": 6
     }
    ],
-   "correct": 3,
+   "correct": 4,
    "modules": [
     {
      "blockId": "block-a",
@@ -722,6 +727,13 @@
     {
      "blockId": "block-e",
      "correct": false,
+     "moduleId": "m36",
+     "title": "Setups: dónde entrar y dónde poner el stop",
+     "unanswered": false
+    },
+    {
+     "blockId": "block-e",
+     "correct": false,
      "moduleId": "m28",
      "title": "Validar un sistema",
      "unanswered": false
@@ -731,14 +743,14 @@
      "correct": false,
      "moduleId": "m29",
      "title": "Qué añade el flujo de órdenes",
-     "unanswered": false
+     "unanswered": true
     },
     {
      "blockId": "block-f",
      "correct": false,
      "moduleId": "m30",
      "title": "CVD: construcción y divergencia",
-     "unanswered": true
+     "unanswered": false
     },
     {
      "blockId": "block-f",
@@ -752,14 +764,14 @@
      "correct": false,
      "moduleId": "m32",
      "title": "La prima entre exchanges",
-     "unanswered": false
+     "unanswered": true
     },
     {
      "blockId": "block-f",
-     "correct": false,
+     "correct": true,
      "moduleId": "m33",
      "title": "Gráficos de footprint y perfil de volumen",
-     "unanswered": true
+     "unanswered": false
     },
     {
      "blockId": "block-f",
@@ -769,8 +781,8 @@
      "unanswered": false
     }
    ],
-   "score": 0.0882,
-   "total": 34
+   "score": 0.1143,
+   "total": 35
   },
   "review": [
    [
@@ -1057,23 +1069,30 @@
     false,
     false,
     {
-     "order": [
-      "followed",
-      "sample",
-      "criterion",
-      "stop"
-     ],
-     "texts": [
-      "Lee el diario: ¿esas operaciones eran de verdad las reglas del sistema?",
-      "Cuenta las operaciones: ¿la muestra ya es lo bastante grande para significar algo?",
-      "Compara con el criterio que escribiste antes de empezar.",
-      "Deja de operarlo y llévalo de vuelta a un backtest con datos que no haya visto."
-     ]
+     "value": true
     }
    ],
    [
     false,
     false,
+    {
+     "optionIds": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "texts": [
+      "Leer el cierre de una vela antes de que esa vela hubiera cerrado.",
+      "Probar solo con monedas que hoy siguen existiendo y cotizando.",
+      "Suponer que cada stop y cada entrada se ejecutaron a su precio exacto.",
+      "Quedarse con la variante de cincuenta que también pasó la mitad de prueba."
+     ]
+    }
+   ],
+   [
+    false,
+    true,
     {
      "optionId": "d",
      "text": "El taker: eligió operar ahora mismo en vez de esperar un precio mejor."
@@ -1081,7 +1100,7 @@
    ],
    [
     false,
-    true,
+    false,
     {
      "annotations": [
       {
@@ -1095,7 +1114,7 @@
        "label": "2"
       }
      ],
-     "label": "cvd_bearish_divergence"
+     "label": "cvd_confirms"
     }
    ],
    [
@@ -1125,40 +1144,25 @@
    ],
    [
     false,
-    false,
-    {
-     "optionId": "a",
-     "text": "La conversión que usaste: el tipo local y la paridad pueden bailar."
-    }
-   ],
-   [
-    false,
     true,
     {
-     "optionId": "b",
-     "text": "Cuánto se negoció en cada nivel dentro de esa única vela, por lado."
+     "optionId": "o0",
+     "value": "1,000"
+    }
+   ],
+   [
+    true,
+    false,
+    {
+     "value": false
     }
    ],
    [
     false,
     false,
     {
-     "annotations": [
-      {
-       "index": 57,
-       "kind": "marker",
-       "label": "imbalance"
-      }
-     ],
-     "bands": [
-      {
-       "high": 9180.09,
-       "kind": "imbalance",
-       "label": "imbalance",
-       "low": 8882.1
-      }
-     ],
-     "label": "imbalance_unfilled"
+     "optionId": "d",
+     "text": "El rebote debe haber roto estructura: cerrar sobre el máximo de swing."
     }
    ]
   ]

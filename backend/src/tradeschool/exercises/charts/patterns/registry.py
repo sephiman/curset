@@ -18,6 +18,11 @@ from tradeschool.exercises.charts.patterns.market_structure import MarketStructu
 from tradeschool.exercises.charts.patterns.multi_timeframe import MultiTimeframeInjector
 from tradeschool.exercises.charts.patterns.origin_zone import OriginZoneInjector
 from tradeschool.exercises.charts.patterns.oscillator_reading import OscillatorReadingInjector
+from tradeschool.exercises.charts.patterns.setup_scene import (
+    SetupSceneInjector,
+    StopChoiceInjector,
+    TargetChoiceInjector,
+)
 from tradeschool.exercises.charts.patterns.stop_limit_gap import StopLimitGapInjector
 from tradeschool.exercises.charts.patterns.trade_anatomy import TradeAnatomyInjector
 from tradeschool.exercises.charts.patterns.trend_channel import TrendChannelInjector
@@ -52,11 +57,16 @@ _INJECTORS: dict[str, PatternInjector] = {
         # m23-l2: the first injector to return a SECOND candle panel — the same stretch aggregated to a
         # coarser frame, which is the only way to ask a question about the relationship between two.
         MultiTimeframeInjector(),
+        # m36: the first injectors whose answer is a LINE — lettered candidate stops and targets on one
+        # setup scene, the chart ending on the trigger bar.
+        StopChoiceInjector(),
+        TargetChoiceInjector(),
         # Figure-only injectors: shapes whose whole point is the resolution, so no exercise uses them.
         MarketStructureInjector(),
         LiquiditySweepInjector(),
         StopLimitGapInjector(),
         TradeAnatomyInjector(),
+        SetupSceneInjector(),
     )
 }
 

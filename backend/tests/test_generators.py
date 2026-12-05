@@ -75,6 +75,9 @@ def test_phase2_formulas_are_exact_decimal() -> None:
     size = get_formula("position_size_from_risk")
     assert size.compute({"equity": "10000", "risk_pct": "0.01", "stop_distance": "100"}) == Decimal("1")
 
+    rr = get_formula("reward_to_risk")
+    assert rr.compute({"entry": "60000", "stop": "59500", "target": "62000"}) == Decimal("4")
+
     exp = get_formula("expectancy")
     assert exp.compute({"win_rate": "0.4", "avg_win": "300", "avg_loss": "100"}) == Decimal("60.0")
 
@@ -103,6 +106,7 @@ def test_phase2_formula_explanations_include_the_result() -> None:
         "fdv": {"price": "2", "max_supply": "500"},
         "position_size_from_risk": {"equity": "10000", "risk_pct": "0.01", "stop_distance": "100"},
         "expectancy": {"win_rate": "0.4", "avg_win": "300", "avg_loss": "100"},
+        "reward_to_risk": {"entry": "60000", "stop": "59500", "target": "62000"},
         "style_net_result": {
             "notional": "20000",
             "gross_pct": "0.03",

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: pattern_chart
+injector: stop_choice
+n: 130
+indicator: none
+# The scene (retest, range edge or sweep; long or short) is drawn before the letter, so every letter is
+# equally likely to be the right stop and the candles say nothing about which one it is.
+targets: [line_a, line_b, line_c]
+choices: [line_a, line_b, line_c]
+prompt:
+  en: "The last candle is the trigger, and you enter on its close (the **Entry** line). Which of the three lines is the stop: just beyond the price that invalidates the setup, with a margin?"
+  es: "La última vela es el trigger y entras en su cierre (la línea **Entrada**). ¿Cuál de las tres líneas es el stop: justo más allá del precio que invalida el setup, con margen?"
+explanation:
+  en: "The setup is invalidated at the trigger's extreme: the wick that went through the level, or reached the edge, and came back. The stop sits just beyond that wick, with a margin of a fraction of the ATR. A line between the entry and that wick sits where the trigger bar has already printed, so ordinary noise reaches it. A line further out, at an older extreme or half way to one, does not mark where this setup fails: it only moves the stop away, so the size shrinks and the R gets worse."
+  es: "El setup queda invalidado en el extremo del trigger: la mecha que atravesó el nivel, o tocó el borde, y volvió. El stop va justo más allá de esa mecha, con un margen de una fracción del ATR. Una línea entre la entrada y esa mecha está donde la vela del trigger ya ha cotizado, así que el ruido normal la alcanza. Una línea más lejos, en un extremo antiguo o a medio camino de él, no marca dónde falla este setup: solo aleja el stop, así que el tamaño baja y el R empeora."

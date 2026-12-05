@@ -188,6 +188,19 @@ GOLDEN = {
     # up to 3e-11 relative, far below the 2-decimal quantum these prices are rounded to. Three
     # FIGURE-mode payloads did move and are pinned in `test_generation_numerics.py`. Recorded because a
     # reader who knows the fit was replaced would otherwise assume these were quietly adapted.
+    # m36 (2026-12): the lettered-line exercises and the setups figure, captured when they were added.
+    "setup_scene:0": "0cf0360a17c13b53",
+    "setup_scene:1": "7e74977752faac47",
+    "setup_scene:2": "81a7fa60608a0477",
+    "setup_scene:3": "60ecba5885df9f97",
+    "stop_choice:0": "018ab75580d53067",
+    "stop_choice:1": "8c7a47ca288a19c8",
+    "stop_choice:2": "a1363cc176334861",
+    "stop_choice:3": "25ae8c00f1b1a148",
+    "target_choice:0": "22229348a2a0bd4b",
+    "target_choice:1": "0adf6c1dce3a839b",
+    "target_choice:2": "e04ecb042972dce7",
+    "target_choice:3": "c63c28a64e5f22b6",
 }
 
 _SEEDS = range(4)

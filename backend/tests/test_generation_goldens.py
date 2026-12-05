@@ -8,7 +8,7 @@ and both are asserted here rather than described.
 **One recipe.** The exporter hashes the same canonical bytes the committed goldens hash — the
 `{"p": …, "label": …, "ann": …}` envelope for a pattern chart, `{"p", "t", "s1", "s2"}` for a
 divergence, the `panels` list for a figure — so the exported digest's first 16 hex digits ARE the
-committed fingerprint. That is checked for all 84 goldens and for the pins that name a document this
+committed fingerprint. That is checked for all 96 goldens and for the pins that name a document this
 exporter produces. It is a stronger guard than sharing a function would be: if either side's
 canonicalization drifts, the equality breaks, and it breaks naming the document.
 
@@ -56,7 +56,7 @@ from test_golden_exercise_mode import GOLDEN, _fp  # type: ignore[import-not-fou
 
 
 def test_the_exported_digest_is_the_committed_fingerprint_extended() -> None:
-    """84 goldens, hashed by this exporter, must agree with the dict in the golden suite.
+    """96 goldens, hashed by this exporter, must agree with the dict in the golden suite.
 
     The keys differ by design — the goldens say `fakeout:0`, the sweep says `fakeout:multi:0`,
     because the sweep also carries a single-target config for every label — so the mapping is spelled
@@ -71,7 +71,7 @@ def test_the_exported_digest_is_the_committed_fingerprint_extended() -> None:
         digest = document_sha256(documents[exported])
         assert digest[:16] == fingerprint, f"{key}: exported {digest[:16]} != committed {fingerprint}"
         checked += 1
-    assert checked == len(GOLDEN) == 84
+    assert checked == len(GOLDEN) == 96
 
 
 def test_the_exporter_and_the_golden_suite_canonicalize_identically() -> None:

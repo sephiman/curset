@@ -11,6 +11,7 @@ describe("GENERIC_FORMULAS mapping", () => {
       "market_cap",
       "fdv",
       "position_size_from_risk",
+      "reward_to_risk",
       "expectancy",
       "net_delta",
       "venue_premium_pct",

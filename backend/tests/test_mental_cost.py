@@ -146,6 +146,10 @@ def _chain(formula_id: str, p: dict[str, object]) -> list[tuple[str, Fraction]]:
     if formula_id == "position_size_from_risk":
         risk = _f(p["equity"]) * _f(p["risk_pct"])
         return [("mult", risk), ("mult", risk / _f(p["stop_distance"]))]
+    if formula_id == "reward_to_risk":
+        reward = _f(p["target"]) - _f(p["entry"])
+        risk = _f(p["entry"]) - _f(p["stop"])
+        return [("add", reward), ("add", risk), ("mult", reward / risk)]
     if formula_id == "expectancy":
         win = _f(p["win_rate"]) * _f(p["avg_win"])
         loss = (1 - _f(p["win_rate"])) * _f(p["avg_loss"])

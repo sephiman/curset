@@ -7,12 +7,12 @@ So the only honest test is to run the same sweep on two microarchitectures and c
 
 Prints one digest over every fingerprint of the whole workload (both modes, every injector and label,
 50 probe seeds, plus the frozen content figures) with the environment that produced it, and re-checks
-all 90 COMMITTED fingerprints — the 84 in `test_golden_exercise_mode.py` and the 6 pins in
+all 102 COMMITTED fingerprints — the 96 in `test_golden_exercise_mode.py` and the 6 pins in
 `test_generation_numerics.py` — separately, since "the digest differs but the pins hold" and "both
-differ" are different diagnoses. Exit code is 0 only if all 90 hold.
+differ" are different diagnoses. Exit code is 0 only if all 102 hold.
 
 The digest hashes whole documents while a pin hashes a sub-structure, so it cannot contain their
-values; what it contains is the same DOCUMENTS, all 84 golden ones verified byte-identical inside the
+values; what it contains is the same DOCUMENTS, all 96 golden ones verified byte-identical inside the
 sweep — which is why the workload sweeps the goldens' own divergence target list as its own config.
 
 Usage:

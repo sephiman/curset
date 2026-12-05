@@ -52,7 +52,7 @@ result is in the repo root's `phase-w1-numeric-sanitization.md`.
 
 ```bash
 uv run python scripts/generation_workload.py       # print the workload's shape (documents per mode)
-uv run python scripts/verify_golden_stability.py    # cross-machine digest + all 90 committed pins
+uv run python scripts/verify_golden_stability.py    # cross-machine digest + all 102 committed pins
 uv run python scripts/measure_libm_parity.py        # what reaches np.exp/np.log, + the libm values
 uv run python scripts/probe_ulp_sensitivity.py      # does a 1-ulp exp/log difference reach the output?
 cd scripts/kotlin_side && java LibmParityCheck.java ../artifacts/libm-parity-sample.tsv
