@@ -37,3 +37,11 @@ byte-identical restores need no check.
 
 - Round working material (verifier inputs, drafts, reports, records, pools) lives under `docs/_work/` and `docs/age-verification/`; both are git-ignored and not part of the repo.
 - Nothing in tests or build steps may read them, except the AEAT official-exam inputs `docs/age-verification/aeat/r0a` and `aeat/official`, which stay tracked.
+
+## Push readiness (always)
+
+- Work is not finished until the tree passes the push hook. Run `sh .husky/pre-push` from the repo root before reporting
+  a task done or proposing a commit. It needs host `npm` (with `frontend/node_modules`) and `uv`.
+- Fix every failure it reports, including ones in lines this session did not write if they block the push, and say
+  so in the handoff. If it cannot run, say why; never report the work as push-ready without a passing run.
+- Run heavy suites one at a time (pytest without xdist, vitest with `--maxWorkers=2`): the host has about 15 GB RAM.

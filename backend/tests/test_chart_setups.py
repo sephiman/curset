@@ -200,7 +200,7 @@ def test_the_plan_label_names_one_stop_one_target_and_the_decision() -> None:
 
 
 def test_the_decision_is_never_borderline() -> None:
-    """Measured on the right lines: a trade pays 2.4R or more, a skip 1.4R or less — never near the 2R rule."""
+    """Measured on the right lines: a trade pays 2.4R or more, a skip 1.4R or less, never near 2R."""
     for seed in range(_SEEDS):
         label, lines = _plan(seed)
         _, s, t, decision = label.split("_")

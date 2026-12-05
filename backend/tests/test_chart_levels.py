@@ -44,8 +44,8 @@ _BARRIER = {"support", "resistance"}
 # `tests/test_chart_annotations.py` is where that is enforced.
 _CORROBORATED = _BARRIER | {"fib"}
 # Injectors whose chart draws NO corroborated level, only order lines: m24's order pair, and the lettered-line
-# exercises of m09, m13, m16 and m36 (the answer IS a plan line, and a drawn market level would point at it). Named
-# here rather than discovered so that an injector which silently stops publishing its
+# exercises of m09, m13, m16 and m36 (the answer IS a plan line, and a drawn market level would point at it).
+# Named here rather than discovered so that an injector which silently stops publishing its
 # support/resistance cannot slip through the tests below by looking like this case.
 _ORDER_LINE_ONLY = {
     "stop_limit_gap",

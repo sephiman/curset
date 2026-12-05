@@ -311,7 +311,8 @@ def test_no_worked_solution_prose_reaches_an_es_reader_in_english() -> None:
 
 #: Units that are the same text in both books by their nature, not by neglect: a ticker and a
 #: symbol. Anything else is a word, and a word has to be declared in two languages.
-LOCALE_NEUTRAL_UNITS = frozenset({"USDT", "%", "R", "BTC"})  # R (m36-ex-4) and BTC (m36-ex-15) read the same in both books
+# R (m36-ex-4) and BTC (m36-ex-15) read the same in both books.
+LOCALE_NEUTRAL_UNITS = frozenset({"USDT", "%", "R", "BTC"})
 
 
 @pytest.mark.parametrize(("exercise_id", "config"), CALCULATIONS, ids=IDS)
