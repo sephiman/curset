@@ -12,7 +12,13 @@ from collections import Counter
 import numpy as np
 import pytest
 
-from tradeschool.exercises.charts.patterns.setup_scene import CANDIDATES, build_scene
+from tradeschool.exercises.charts.patterns.setup_scene import (
+    _PLAN_ROOMS,
+    CANDIDATES,
+    PLAN_LABELS,
+    TARGET_LETTERS,
+    build_scene,
+)
 from tradeschool.exercises.pattern_chart import PatternChartConfig, PatternChartGenerator, _instantiate
 
 _SEEDS = 300
@@ -22,7 +28,13 @@ _N = 130
 _MIN_GAP = 0.010
 
 
+_STOPS = ["stop_choice", "spring_stop", "fib_stop", "squeeze_stop"]
+_TARGETS = ["target_choice", "spring_target"]
+_LETTERED = _STOPS + _TARGETS
+
+
 def _config(injector: str, targets: list[str]) -> PatternChartConfig:
+    choices = list(PLAN_LABELS) if injector == "trade_plan" else list(CANDIDATES)
     return PatternChartGenerator().parse_config(
         {
             "type": "pattern_chart",
@@ -30,7 +42,7 @@ def _config(injector: str, targets: list[str]) -> PatternChartConfig:
             "injector": injector,
             "n": _N,
             "targets": targets,
-            "choices": list(CANDIDATES),
+            "choices": choices,
         }
     )
 
@@ -47,7 +59,7 @@ def _series(payload: dict[str, object]) -> tuple[np.ndarray, np.ndarray, np.ndar
     return np.asarray(s["high"], float), np.asarray(s["low"], float), np.asarray(s["close"], float)
 
 
-@pytest.mark.parametrize("injector", ["stop_choice", "target_choice"])
+@pytest.mark.parametrize("injector", _LETTERED)
 def test_every_line_is_on_the_chart_and_apart(injector: str) -> None:
     """Every line sits inside the candles' range (renderers clip the rest) and no two lines merge."""
     config = _config(injector, list(CANDIDATES))
@@ -60,7 +72,7 @@ def test_every_line_is_on_the_chart_and_apart(injector: str) -> None:
         assert gaps.min() >= _MIN_GAP, f"seed {seed}: two lines {gaps.min():.4f} apart"
 
 
-@pytest.mark.parametrize("injector", ["stop_choice", "target_choice"])
+@pytest.mark.parametrize("injector", _LETTERED)
 def test_the_letter_changes_nothing_but_the_letters(injector: str) -> None:
     """Same seed, different right letter: identical candles and the same set of prices."""
     for seed in range(60):
@@ -71,7 +83,7 @@ def test_the_letter_changes_nothing_but_the_letters(injector: str) -> None:
             assert sorted(_lines(other).values()) == sorted(_lines(first).values())
 
 
-@pytest.mark.parametrize("injector", ["stop_choice", "target_choice"])
+@pytest.mark.parametrize("injector", _LETTERED)
 def test_letters_and_positions_are_balanced(injector: str) -> None:
     """Each letter is the answer about a third of the time, and so is each position of the right line.
 
@@ -93,10 +105,11 @@ def test_letters_and_positions_are_balanced(injector: str) -> None:
     assert all(0.18 <= positions[i] / _SEEDS <= 0.45 for i in range(3)), positions
 
 
-def test_the_right_stop_is_beyond_the_trigger_and_untouched() -> None:
+@pytest.mark.parametrize("injector", ["stop_choice", "spring_stop", "fib_stop"])
+def test_the_right_stop_is_beyond_the_trigger_and_untouched(injector: str) -> None:
     """Beyond the trigger's wick and never reached since the setup began; nearer lines sit in the trigger."""
     for seed in range(_SEEDS):
-        label, _ann, payload = _instantiate(_config("stop_choice", list(CANDIDATES)), seed)
+        label, _ann, payload = _instantiate(_config(injector, list(CANDIDATES)), seed)
         high, low, close = _series(payload)
         lines = _lines(payload)
         stop, entry = lines[label], lines["entry"]
@@ -116,10 +129,11 @@ def test_the_right_stop_is_beyond_the_trigger_and_untouched() -> None:
                 assert (v - stop) * (stop - entry) > 0, f"seed {seed}: a further stop at {v} is misplaced"
 
 
-def test_the_right_target_is_the_level_price_already_turned_at() -> None:
+@pytest.mark.parametrize("injector", _TARGETS)
+def test_the_right_target_is_the_level_price_already_turned_at(injector: str) -> None:
     """The right target was reached before; distractors lie short of it or past it, never across the entry."""
     for seed in range(_SEEDS):
-        label, _ann, payload = _instantiate(_config("target_choice", list(CANDIDATES)), seed)
+        label, _ann, payload = _instantiate(_config(injector, list(CANDIDATES)), seed)
         high, low, _close = _series(payload)
         lines = _lines(payload)
         target, entry = lines[label], lines["entry"]
@@ -131,7 +145,7 @@ def test_the_right_target_is_the_level_price_already_turned_at() -> None:
                 assert (v - entry) * (target - entry) > 0, f"seed {seed}: a target on the stop side"
 
 
-@pytest.mark.parametrize("kind", ["retest", "edge", "sweep"])
+@pytest.mark.parametrize("kind", ["retest", "edge", "sweep", "fib", "squeeze"])
 @pytest.mark.parametrize("sign", [1.0, -1.0])
 def test_every_scene_is_a_setup_in_the_trade_direction(kind: str, sign: float) -> None:
     """Entry between the stop side and the target, with at least 1.5R to the next opposing level."""
@@ -141,3 +155,89 @@ def test_every_scene_is_a_setup_in_the_trade_direction(kind: str, sign: float) -
         reward = (scene.target - scene.entry) * sign
         assert risk > 0 and reward > 0, f"seed {seed}"
         assert reward / risk >= 1.5, f"seed {seed}: {reward / risk:.2f}R is not a setup worth drawing"
+
+
+def test_the_squeeze_stop_is_beyond_the_band_and_its_distractors_inside_or_far() -> None:
+    """m16: beyond the band's far edge; nearer lines are inside the band or on its broken edge."""
+    for seed in range(_SEEDS):
+        label, _ann, payload = _instantiate(_config("squeeze_stop", list(CANDIDATES)), seed)
+        high, low, _close = _series(payload)
+        lines = _lines(payload)
+        stop, entry = lines[label], lines["entry"]
+        long = stop < entry
+        band = slice(-int(0.5 * _N), -1)  # the band, the breakout bar excluded
+        band_far = low[band].min() if long else high[band].max()
+        assert (stop < band_far) if long else (stop > band_far), f"seed {seed}: the stop is inside the band"
+        band_near = high[band].max() if long else low[band].min()
+        for k, v in lines.items():
+            if k not in CANDIDATES or k == label:
+                continue
+            if abs(v - entry) < abs(stop - entry):
+                lo, hi = sorted((band_far, band_near))
+                assert lo <= v <= hi * 1.001, f"seed {seed}: a nearer stop at {v} is outside the band"
+
+
+def _plan(seed: int) -> tuple[str, dict[str, float]]:
+    label, _ann, payload = _instantiate(_config("trade_plan", list(PLAN_LABELS)), seed)
+    return label, _lines(payload)
+
+
+def test_the_plan_label_names_one_stop_one_target_and_the_decision() -> None:
+    """Six lettered lines and the entry; the label's letters exist, stop below and target above (long)."""
+    for seed in range(_SEEDS):
+        label, lines = _plan(seed)
+        _, s, t, decision = label.split("_")
+        assert set(lines) == {"entry", *CANDIDATES, *TARGET_LETTERS}, f"seed {seed}: {sorted(lines)}"
+        entry, stop, target = lines["entry"], lines[f"line_{s}"], lines[f"line_{t}"]
+        assert (stop - entry) * (target - entry) < 0, f"seed {seed}: stop and target on the same side"
+        for group in (CANDIDATES, TARGET_LETTERS):
+            same_side = {(lines[k] - entry) > 0 for k in group}
+            assert len(same_side) == 1, f"seed {seed}: a group straddles the entry"
+            prices = sorted([entry, *(lines[k] for k in group)])
+            gaps = np.diff(prices) / np.asarray(prices[1:])
+            assert gaps.min() >= _MIN_GAP, f"seed {seed}: two lines {gaps.min():.4f} apart"
+        assert decision in ("go", "skip")
+
+
+def test_the_decision_is_never_borderline() -> None:
+    """Measured on the right lines: a trade pays 2.4R or more, a skip 1.4R or less — never near the 2R rule."""
+    for seed in range(_SEEDS):
+        label, lines = _plan(seed)
+        _, s, t, decision = label.split("_")
+        entry = lines["entry"]
+        r = (lines[f"line_{t}"] - entry) / (entry - lines[f"line_{s}"])
+        if decision == "go":
+            assert r >= 2.4, f"seed {seed}: {r:.2f}R is too close to 2R for a trade"
+        else:
+            assert 0 < r <= 1.4, f"seed {seed}: {r:.2f}R is too close to 2R for a skip"
+
+
+def test_the_plan_is_balanced() -> None:
+    """Each decision about half the time; each right stop and target letter and position about a third."""
+    decisions: Counter[str] = Counter()
+    stop_pos: Counter[int] = Counter()
+    target_pos: Counter[int] = Counter()
+    for seed in range(_SEEDS):
+        label, lines = _plan(seed)
+        _, s, t, decision = label.split("_")
+        decisions[decision] += 1
+        entry = lines["entry"]
+        for group, letter, counter in ((CANDIDATES, s, stop_pos), (TARGET_LETTERS, t, target_pos)):
+            ranked = sorted(group, key=lambda k: abs(lines[k] - entry))
+            counter[ranked.index(f"line_{letter}")] += 1
+    assert all(0.4 <= decisions[d] / _SEEDS <= 0.6 for d in ("go", "skip")), decisions
+    for counter in (stop_pos, target_pos):
+        assert all(0.18 <= counter[i] / _SEEDS <= 0.45 for i in range(3)), counter
+
+
+def test_the_rooms_separate_trades_from_skips() -> None:
+    """Every kind and direction, both rooms: the scene-level R, not only the sampled exercises."""
+    from tradeschool.exercises.charts.patterns.setup_scene import stop_price
+
+    for decision, rooms in _PLAN_ROOMS.items():
+        for kind in rooms:
+            for sign in (1.0, -1.0):
+                for seed in range(100):
+                    scene = build_scene(np.random.default_rng(seed), _N, kind=kind, sign=sign, rooms=rooms)
+                    r = (scene.target - scene.entry) / (scene.entry - stop_price(scene))
+                    assert (r >= 2.4) if decision == "go" else (r <= 1.4), f"{decision} {kind} {sign} {seed}"

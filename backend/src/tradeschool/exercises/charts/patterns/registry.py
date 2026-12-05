@@ -19,9 +19,14 @@ from tradeschool.exercises.charts.patterns.multi_timeframe import MultiTimeframe
 from tradeschool.exercises.charts.patterns.origin_zone import OriginZoneInjector
 from tradeschool.exercises.charts.patterns.oscillator_reading import OscillatorReadingInjector
 from tradeschool.exercises.charts.patterns.setup_scene import (
+    FibStopInjector,
     SetupSceneInjector,
+    SpringStopInjector,
+    SpringTargetInjector,
+    SqueezeStopInjector,
     StopChoiceInjector,
     TargetChoiceInjector,
+    TradePlanInjector,
 )
 from tradeschool.exercises.charts.patterns.stop_limit_gap import StopLimitGapInjector
 from tradeschool.exercises.charts.patterns.trade_anatomy import TradeAnatomyInjector
@@ -61,6 +66,13 @@ _INJECTORS: dict[str, PatternInjector] = {
         # setup scene, the chart ending on the trigger bar.
         StopChoiceInjector(),
         TargetChoiceInjector(),
+        # The same lines on the patterns that teach them (m09 spring, m13 pullback, m16 band), and the
+        # whole trade as one three-step answer (m36-l5).
+        SpringStopInjector(),
+        SpringTargetInjector(),
+        FibStopInjector(),
+        SqueezeStopInjector(),
+        TradePlanInjector(),
         # Figure-only injectors: shapes whose whole point is the resolution, so no exercise uses them.
         MarketStructureInjector(),
         LiquiditySweepInjector(),

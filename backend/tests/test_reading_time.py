@@ -165,7 +165,7 @@ async def test_the_export_carries_no_reading_estimate(content_client: AsyncClien
         data = (await content_client.get(f"{API}/export{query}")).json()
         modules = [m for block in data["blocks"] for m in block["modules"]]
         lessons = [lesson for m in modules for lesson in m["lessons"]]
-        assert len(lessons) == 47
+        assert len(lessons) == 49
         offenders = sorted(
             {key for node in (*data["blocks"], *modules, *lessons) for key in node if "eading" in key}
         )

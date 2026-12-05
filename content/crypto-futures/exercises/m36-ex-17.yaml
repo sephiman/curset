@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: pattern_chart
+injector: trade_plan
+n: 130
+indicator: none
+# The whole trade as one answer: plan_<stop>_<target>_<go|skip>. The scene (retest, range edge or
+# sweep; long or short) and whether it has room for 2R are drawn from the label; a trade pays 2.5R or
+# more and a skip 1.4R or less, so the decision is never on the 2R line.
+targets: [plan_a_d_go, plan_a_d_skip, plan_a_e_go, plan_a_e_skip, plan_a_f_go, plan_a_f_skip, plan_b_d_go, plan_b_d_skip, plan_b_e_go, plan_b_e_skip, plan_b_f_go, plan_b_f_skip, plan_c_d_go, plan_c_d_skip, plan_c_e_go, plan_c_e_skip, plan_c_f_go, plan_c_f_skip]
+choices: [plan_a_d_go, plan_a_d_skip, plan_a_e_go, plan_a_e_skip, plan_a_f_go, plan_a_f_skip, plan_b_d_go, plan_b_d_skip, plan_b_e_go, plan_b_e_skip, plan_b_f_go, plan_b_f_skip, plan_c_d_go, plan_c_d_skip, plan_c_e_go, plan_c_e_skip, plan_c_f_go, plan_c_f_skip]
+prompt:
+  en: "The last candle is the trigger, and the entry is its close. Pick the stop among A, B and C, then the target among D, E and F. Then decide: with a 2R minimum, do you take the trade?"
+  es: "La última vela es el trigger y la entrada es su cierre. Elige el stop entre A, B y C, y luego el objetivo entre D, E y F. Después decide: con un mínimo de 2R, ¿operas?"
+explanation:
+  en: "The stop goes just beyond the trigger's extreme, with a margin. The target is the next opposing level, where price already turned before. The R is measured from the entry to those two lines: when the next opposing level is too close, the trade does not reach 2R and there is no trade, however clean the trigger looks. A line between the entry and the trigger's extreme, the level line included, sits where price already traded, and noise takes it out. A line at an older extreme beyond the whole setup, or half way to it, only adds loss and sinks the R. A target short of the next opposing level sits where price never turned, and one past it assumes price crosses that level without stopping."
+  es: "El stop va justo más allá del extremo del trigger, con un margen. El objetivo es el siguiente nivel contrario, donde el precio ya giró antes. El R se mide desde la entrada hasta esas dos líneas: cuando el siguiente nivel contrario queda demasiado cerca, la operación no llega a 2R y no hay operación, por limpio que parezca el trigger. Una línea entre la entrada y el extremo del trigger, incluida la del propio nivel, queda donde el precio ya cotizó, y el ruido la salta. Una línea en un extremo antiguo, más allá de todo el setup, o a medio camino de él, solo añade pérdida y hunde el R. Un objetivo antes del siguiente nivel contrario está donde el precio nunca giró, y uno más allá supone que el precio cruza ese nivel sin pararse."

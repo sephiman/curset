@@ -43,11 +43,20 @@ _BARRIER = {"support", "resistance"}
 # sits under a rejection wick nothing else trades below, the limit is a line no later bar reaches), and
 # `tests/test_chart_annotations.py` is where that is enforced.
 _CORROBORATED = _BARRIER | {"fib"}
-# Injectors whose chart draws NO corroborated level, only order lines: m24's order pair, and m36's two
-# lettered-line exercises (the answer IS a plan line, and a drawn market level would point at it). Named
+# Injectors whose chart draws NO corroborated level, only order lines: m24's order pair, and the lettered-line
+# exercises of m09, m13, m16 and m36 (the answer IS a plan line, and a drawn market level would point at it). Named
 # here rather than discovered so that an injector which silently stops publishing its
 # support/resistance cannot slip through the tests below by looking like this case.
-_ORDER_LINE_ONLY = {"stop_limit_gap", "stop_choice", "target_choice"}
+_ORDER_LINE_ONLY = {
+    "stop_limit_gap",
+    "stop_choice",
+    "target_choice",
+    "spring_stop",
+    "spring_target",
+    "fib_stop",
+    "squeeze_stop",
+    "trade_plan",
+}
 _CONTENT = Path(__file__).resolve().parents[2] / "content" / "crypto-futures"
 
 

@@ -71,7 +71,7 @@ def test_the_exported_digest_is_the_committed_fingerprint_extended() -> None:
         digest = document_sha256(documents[exported])
         assert digest[:16] == fingerprint, f"{key}: exported {digest[:16]} != committed {fingerprint}"
         checked += 1
-    assert checked == len(GOLDEN) == 96
+    assert checked == len(GOLDEN) == 116
 
 
 def test_the_exporter_and_the_golden_suite_canonicalize_identically() -> None:

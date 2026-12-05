@@ -108,7 +108,7 @@ cd frontend && npm install && npm run dev
 
 Open <http://localhost:5173>, register an account, and review the full course:
 
-- **36 modules across 7 blocks, 47 lessons** (nine modules carry a second lesson, one a third), through a
+- **36 modules across 7 blocks, 49 lessons** (nine modules carry a second lesson, one a third, m36 five), through a
   capstone (m27) that assembles everything into a **complete trading plan** — one worked trade end to
   end (top-down protocol, sizing from the stop, live management, and the **daily stop** that closes a
   losing day), then the journal, the risk tiers that only a journal can earn, validation and the step
@@ -134,7 +134,7 @@ Open <http://localhost:5173>, register an account, and review the full course:
   can be liquidated in a rally its own spot leg is winning — *delta-neutral is not margin-neutral*, m06
   unchanged — and the **calendar** of unlocks, listings, expiries and venue outages, which is m19's
   "conditions, never direction" mould for the third and last time.
-- **Setups: where to enter and where the stop goes** (m36, displayed between m27 and m28 — the one
+- **Setups: entering, placing the stop and exiting** (m36, displayed between m27 and m28 — the one
   module out of numeric order, with the reason in `course.yaml`, because appending it would put it after
   the epilogue and ids are permanent). m27 has one trade; m36 turns it into the setups a trader repeats —
   **break and retest, range edge, sweep and return, continuation after a compression**, long and short,
@@ -148,6 +148,15 @@ Open <http://localhost:5173>, register an account, and review the full course:
   (`stop_choice`) or the target at the next opposing level (`target_choice`); the distractors are drawn
   so the right line is nearest, middle or furthest equally often, and `tests/test_chart_setups.py` holds
   that and the geometry over 300 seeds. A `reward_to_risk` calculation measures R to the target.
+  Two more lessons follow: **exits** (m36-l4: the chart and calendar reasons to close before the target,
+  what is not a reason and its cost in expectancy, partials as a written rule) and **confluence**
+  (m36-l5: independent reasons versus one reason counted twice, an A/B checklist, half risk on a B,
+  sized by a `position_size_from_risk` calculation). The module ends on **`trade_plan`**: one chart
+  where the learner picks the stop (A/B/C), then the target (D/E/F), sees the R of those lines and
+  decides to take or skip the trade with a 2R minimum; the answer is one label
+  `plan_<stop>_<target>_<go|skip>`, graded all-or-nothing, so it needs no new exercise type. The
+  pattern lessons before it drill the same craft without the m36 words: `spring_stop` and
+  `spring_target` in m09, `fib_stop` in m13 and `squeeze_stop` in m16.
 - **Order flow and microstructure** (block F, m29–m34): what a candle hides — maker/taker, the
   aggressor, and delta as the number OHLCV throws away; **CVD** (cumulative volume delta) with
   **CVD divergence as absorption made visible** rather than inferred, which is the confirmation m09's
@@ -1242,11 +1251,11 @@ uv run python scripts/verify_golden_stability.py --seeds 4       # a fast smoke 
 It prints **one digest** over every fingerprint of the whole generation workload — exercise mode and
 figure mode, every injector, every label, 50 probe seeds, plus the 34 generated content figures — next
 to the CPU model, the OpenBLAS build string, the SIMD level NumPy chose, glibc and NumPy versions. It
-also re-checks all **102 committed fingerprints** (the 96 in `tests/test_golden_exercise_mode.py` plus
+also re-checks all **122 committed fingerprints** (the 116 in `tests/test_golden_exercise_mode.py` plus
 the 6 pins in `tests/test_generation_numerics.py`) and reports them separately from the digest, because
 "the digest differs but the committed fingerprints hold" and "both differ" are very different
 diagnoses: the first says this machine computes different numbers, the second says the numbers moved
-here too. **Exit code is 0 only if all 102 hold.**
+here too. **Exit code is 0 only if all 122 hold.**
 
 **Identical digests plus a zero exit code, on two machines of different microarchitectures, is the
 pass** — that pair certifies the whole surface a cross-language golden would rest on. If the digests
@@ -1257,7 +1266,7 @@ defined until it is understood.
 
 One subtlety worth knowing before trusting the digest: it hashes each whole generated document, while a
 committed fingerprint hashes a named sub-structure of one, so the digest does not *contain* the
-committed values. What it contains is the same generated **documents** — all 96 golden ones verified
+committed values. What it contains is the same generated **documents** — all 116 golden ones verified
 byte-identical inside the sweep, which is why the workload sweeps the goldens' own 3-target divergence
 config alongside the 5-target one. Change that list and four golden documents drop out of the sweep.
 
@@ -1365,7 +1374,7 @@ A raw double is not wrong arithmetic; it is float noise the port has to reproduc
 **The goldens reuse the committed fingerprints' own recipe**, so the first 16 hex digits of a line
 *are* the fingerprint `tests/test_golden_exercise_mode.py` has committed, where it has one. Two files,
 two promises: `exercise-mode.tsv` never moves, `figures.tsv` moves only with content and only with a
-note. `backend/tests/test_generation_goldens.py` asserts the overlap for all 96 goldens and the 4
+note. `backend/tests/test_generation_goldens.py` asserts the overlap for all 116 goldens and the 4
 checkable pins, which is what stops the artifact and the suite becoming two opinions.
 
 ## Deployment

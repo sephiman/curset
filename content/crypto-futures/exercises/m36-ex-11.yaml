@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: quiz
+variants:
+  - id: rejection-before-target-r
+    prompt:
+      en: "Long at 62,100, stop at 61,600, 0.2 BTC. The plan marks a minor high at 63,500 and says a rejection there gets closed. A 1-hour candle touches 63,600 and closes at 63,200. What do you realise if you close on that close?"
+      es: "Largo en 62.100, stop en 61.600, 0,2 BTC. El plan marca un máximo menor en 63.500 y dice que un rechazo ahí se cierra. Una vela de 1 hora toca 63.600 y cierra en 63.200. ¿Qué realizas si cierras en ese cierre?"
+    options:
+      - id: a
+        text:
+          en: "+1.1R, because the move from entry to the close is 1,100 points."
+          es: "+1,1R, porque el recorrido de la entrada al cierre es de 1.100 puntos."
+      - id: b
+        text:
+          en: "+1.8R, the part of the 4R target that you leave on the table."
+          es: "+1,8R, la parte del objetivo de 4R que dejas sobre la mesa."
+      - id: c
+        correct: true
+        text:
+          en: "+2.2R: 1,100 points over a 500 risk, or 220 USDT on 0.2 BTC."
+          es: "+2,2R: 1.100 puntos sobre un riesgo de 500, o 220 USDT con 0,2 BTC."
+      - id: d
+        text:
+          en: "+4R, because the plan's target is still the reference for the result."
+          es: "+4R, porque el objetivo del plan sigue siendo la referencia del resultado."
+    explanation:
+      en: "R divides the gain per unit by the risk per unit: (63,200 − 62,100) ÷ 500 = 2.2R. The 1.8R is what the early exit gives up if price reaches 64,100, not what you collect. The 4R is only realised if the target is hit."
+      es: "El R divide la ganancia por unidad entre el riesgo por unidad: (63.200 − 62.100) ÷ 500 = 2,2R. Los 1,8R son lo que la salida anticipada cede si el precio llega a 64.100, no lo que cobras. Los 4R solo se realizan si se toca el objetivo."
+  - id: close-through-level-exit
+    prompt:
+      en: "A long leans on a retest of the 62,000 level, with the retest's wick at 61,800 and the stop at 61,600. Which candle is a reason to exit before the stop is hit?"
+      es: "Un largo se apoya en el retest del nivel de 62.000, con la mecha del retest en 61.800 y el stop en 61.600. ¿Qué vela es una razón para salir antes de que salte el stop?"
+    options:
+      - id: a
+        correct: true
+        text:
+          en: "A 1-hour candle that closes at 61,750, under both the level and the wick."
+          es: "Una vela de 1 hora que cierra en 61.750, bajo el nivel y bajo la mecha."
+      - id: b
+        text:
+          en: "A candle that drops to 61,850 and closes at 62,050, with the stop untouched."
+          es: "Una vela que baja a 61.850 y cierra en 62.050, con el stop sin tocar."
+      - id: c
+        text:
+          en: "Any candle whose wick goes under 62,000, even if it closes back above it."
+          es: "Cualquier vela cuya mecha baje de 62.000, aunque cierre de nuevo por encima."
+      - id: d
+        text:
+          en: "None: the stop at 61,600 has not been hit, so the plan has no exit yet."
+          es: "Ninguna: el stop en 61.600 no ha saltado, así que el plan aún no tiene salida."
+    explanation:
+      en: "A close under the level and under the retest's wick puts price back inside the old range, which kills the idea before the stop is hit. Exiting at 61,750 costs −0.7R instead of −1R. A wick that closes back above is the retest working, and the close is what counts."
+      es: "Un cierre bajo el nivel y bajo la mecha del retest devuelve el precio al viejo rango, y eso mata la idea antes de que salte el stop. Salir en 61.750 cuesta −0,7R en lugar de −1R. Una mecha que cierra de nuevo por encima es el retest funcionando, y lo que cuenta es el cierre."
+  - id: event-predicts-direction
+    kind: true_false
+    prompt:
+      en: "A large options expiry in two hours predicts that price will fall, so the plan closes the whole position before it."
+      es: "Un vencimiento grande de opciones dentro de dos horas predice que el precio va a bajar, así que el plan cierra toda la posición antes."
+    answer: false
+    explanation:
+      en: "A scheduled event predicts conditions, not direction. The expiry brings forced flow and noise in a narrow window, and the plan's rule is to close or reduce before it, with the fraction written in advance. It says nothing about which way price goes."
+      es: "Un evento programado predice condiciones, no dirección. El vencimiento trae flujo forzado y ruido en una ventana estrecha, y la regla del plan es cerrar o reducir antes, con la fracción escrita de antemano. No dice hacia dónde irá el precio."

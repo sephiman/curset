@@ -27,6 +27,7 @@ candles' own price range, because a price line outside it is clipped off the cha
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import ClassVar
 
@@ -54,7 +55,7 @@ from tradeschool.exercises.charts.types import Series
 
 # A tier no other figure injector draws from, so a figure's level prices never coincide with another's.
 _BASE_PRICES = (160.0, 640.0, 2450.0, 12400.0, 35500.0)
-_KINDS = ("retest", "edge", "sweep")
+_KINDS = ("retest", "edge", "sweep")  # the random pool; "fib" and "squeeze" are only built on request
 
 _NOISE = 0.004
 _PLATEAU = 0.020  # half-width of the flat at each test, so the smoothing keeps price against the line
@@ -82,7 +83,24 @@ _G_NEAR_TESTS = (0.40, 0.64)
 _G_ENTRY = {"edge": 0.025, "sweep": 0.015}
 _G_PIERCE = 0.022  # the sweep's wick through the edge
 
+# --- fib: offsets from the 0.618 retracement of the impulse (long frame) ---
+_F_ORIGIN = -0.074  # the impulse's origin: 0.618 of the way back from the high lands on 0
+_F_HIGH = 0.120  # the impulse's high: the next opposing level
+_F_ENTRY = 0.012
+_F_PIERCE = 0.022  # the trigger's wick past the 0.618
+
+# --- squeeze: offsets from the band's top (long frame) ---
+_S_BAND = 0.024  # the band's height
+_S_OLD_HIGH = 0.100  # the high the chart starts on: the next opposing level
+_S_OLD_LOW = -0.110  # the low the trend into the band started from
+_S_TOP_TESTS = (0.50, 0.74)
+_S_BOTTOM_TESTS = (0.62, 0.86)
+_S_START = 0.46
+_S_ENTRY = 0.012
+_S_DIP = 0.006  # how far back into the band the breakout bar's wick reaches
+
 CANDIDATES = ("line_a", "line_b", "line_c")
+TARGET_LETTERS = ("line_d", "line_e", "line_f")
 
 
 @dataclass
@@ -103,6 +121,7 @@ class Scene:
     old_beyond_target: float  # an older extreme on the target side, beyond the next opposing level
     atr: float
     guards: list[LevelGuard]
+    invalidation: float  # the price the stop goes beyond: the trigger's extreme, or the band's far edge
 
     def beyond(self, price: float, distance: float) -> float:
         """`distance` further from the trade's direction: lower for a long, higher for a short."""
@@ -126,19 +145,35 @@ def _extreme(values: list[float], lo: int, hi: int, high: bool) -> float:
 
 
 def build_scene(
-    rng: np.random.Generator, n: int, kind: str | None = None, sign: float | None = None
+    rng: np.random.Generator,
+    n: int,
+    kind: str | None = None,
+    sign: float | None = None,
+    rooms: Mapping[str, float] | None = None,
 ) -> Scene:
-    """Draw (or take) the scene kind and direction, then build it. Consumes the rng identically per kind."""
+    """Draw (or take) the scene kind and direction, then build it. Consumes the rng identically per kind.
+
+    `rooms` overrides, per kind, the distance to the next opposing level (the retest's prior high, the
+    range's height): a trade with room to its target, or one without.
+    """
     picked_kind = _KINDS[int(rng.integers(0, len(_KINDS)))]
     picked_sign = 1.0 if bool(rng.integers(0, 2)) else -1.0
     kind = kind or picked_kind
     sign = sign if sign is not None else picked_sign
     base = float(rng.choice(_BASE_PRICES)) * float(rng.uniform(0.9, 1.1))
+    if kind == "fib":
+        return _build_fib(rng, n, sign, base)
+    if kind == "squeeze":
+        return _build_squeeze(rng, n, sign, base)
+    room = (rooms or {}).get(kind)
     trigger_v = n - 1
     if kind == "retest":
+        top = _R_TOP if room is None else room
+        k = top / _R_TOP
+        old_high = _R_OLD_HIGH if room is None else max(_R_OLD_HIGH, top + 0.040)
         pts: list[tuple[float, float]] = [
-            (0.00, _R_OLD_HIGH),
-            (0.03, _R_OLD_HIGH - 0.010),
+            (0.00, old_high),
+            (0.03, old_high - 0.010),
             (0.13, _R_BASE),
             (0.16, _R_BASE),
             (0.23, -0.045),
@@ -146,21 +181,21 @@ def build_scene(
             (0.36, -0.030),
             *_coil(_R_COIL[1], -_TEST_D),
             (0.47, -0.016),
-            (_R_BREAK, 0.020),
-            (0.57, 0.070),
-            (_R_TOP_F - 0.015, _R_TOP),
-            (_R_TOP_F + 0.015, _R_TOP),
-            (0.74, 0.070),
-            (0.84, 0.030),
+            (_R_BREAK, 0.020 * k),
+            (0.57, 0.070 * k),
+            (_R_TOP_F - 0.015, top),
+            (_R_TOP_F + 0.015, top),
+            (0.74, 0.070 * k),
+            (0.84, 0.030 * k),
             (0.93, 0.010),
             (1.00, 0.010),
         ]
         entry_d, tip_d = _R_ENTRY, -_R_PIERCE
     else:
-        h = _G_HEIGHT
+        h = _G_HEIGHT if room is None else room
         pts = [
-            (0.00, _G_OLD_HIGH),
-            (0.03, _G_OLD_HIGH - 0.008),
+            (0.00, h + 0.045),
+            (0.03, h + 0.045 - 0.008),
             (0.12, _G_OLD_LOW),
             (0.14, _G_OLD_LOW),
             (_G_START, 0.030),
@@ -222,7 +257,7 @@ def build_scene(
         far_edge = None
     else:
         start = WARMUP + int(_G_START * n)
-        far_price = round(base * float(np.exp(sign * _G_HEIGHT)), 2)
+        far_price = round(base * float(np.exp(sign * h)), 2)
         near_tests = tuple(
             WARMUP
             + resolve_swing(close_visible, int(f * n), "low" if sign > 0 else "high", w=int(_PLATEAU * n))
@@ -274,12 +309,155 @@ def build_scene(
         old_beyond_target=round(old_target, 2),
         atr=atr,
         guards=guards,
+        invalidation=series.low[t] if sign > 0 else series.high[t],
+    )
+
+
+def _atr(series: Series, t: int) -> float:
+    highs, lows = np.asarray(series.high[t - _ATR_BARS : t]), np.asarray(series.low[t - _ATR_BARS : t])
+    return float(np.mean(highs - lows))
+
+
+def _build_fib(rng: np.random.Generator, n: int, sign: float, base: float) -> Scene:
+    """An impulse, a pullback into the 0.618 whose trigger wick overshoots it, and a close back above."""
+    pts = [
+        (0.00, -0.030),
+        (0.05, _F_ORIGIN),
+        (0.10, _F_ORIGIN),
+        (0.20, -0.035),
+        (0.30, 0.020),
+        (0.40, 0.075),
+        (0.47, _F_HIGH),
+        (0.53, _F_HIGH),
+        (0.62, 0.085),
+        (0.72, 0.050),
+        (0.82, 0.025),
+        (0.90, 0.012),
+        (1.00, 0.010),
+    ]
+    trigger_v = n - 1
+    shape = shape_from_points([(f, sign * y) for f, y in pts], n)
+    close_visible = base * np.exp(shape + bounded_noise(rng, n, amp=_NOISE))
+    level_price = round(base, 2)
+    lean = _side(sign, against=False)
+    clamp_close_inside(close_visible, level_price, lean, start=int(0.56 * n))
+    close_visible[trigger_v] = base * float(np.exp(sign * _F_ENTRY))
+    close_full = with_warmup(rng, close_visible, sigma=0.003)
+    series = build_series(rng, close_full)
+    t = trigger_v + WARMUP
+    tip = round(base * float(np.exp(-sign * _F_PIERCE)), 2)
+    if sign > 0:
+        series.low[t] = min(series.low[t], tip)
+    else:
+        series.high[t] = max(series.high[t], tip)
+    w = WARMUP
+    # Nothing since the impulse's high trades past the trigger's wick: it is the pullback's extreme.
+    guards = [LevelGuard(tip, lean, no_breach=((w + int(0.56 * n), t),))]
+    apply_level_guards(series, guards)
+    highs, lows = series.high, series.low
+    target = _extreme(highs if sign > 0 else lows, w + int(0.40 * n), t, sign > 0)
+    origin = _extreme(lows if sign > 0 else highs, w, w + int(0.20 * n), sign < 0)
+    extreme = series.low[t] if sign > 0 else series.high[t]
+    return Scene(
+        kind="fib",
+        sign=sign,
+        series=series,
+        close_full=close_full,
+        trigger=t,
+        level=level_price,
+        far_edge=None,
+        tip=extreme,
+        entry=series.close[t],
+        target=round(target, 2),
+        old_beyond_stop=round(origin, 2),
+        old_beyond_target=round(target, 2),
+        atr=_atr(series, t),
+        guards=guards,
+        invalidation=extreme,
+    )
+
+
+def _build_squeeze(rng: np.random.Generator, n: int, sign: float, base: float) -> Scene:
+    """A trend into a narrow band, and the bar that closes out of it in the trend's direction."""
+    b = _S_BAND
+    pts = [
+        (0.00, _S_OLD_HIGH),
+        (0.04, _S_OLD_HIGH - 0.006),
+        (0.15, _S_OLD_LOW),
+        (0.19, _S_OLD_LOW),
+        (0.28, -0.075),
+        (0.37, -0.040),
+        (0.44, -0.010),
+        *_coil(_S_TOP_TESTS[0], -0.004),
+        (0.56, -b / 2),
+        *_coil(_S_BOTTOM_TESTS[0], -b + 0.004),
+        (0.68, -b / 2),
+        *_coil(_S_TOP_TESTS[1], -0.004),
+        (0.80, -b / 2),
+        *_coil(_S_BOTTOM_TESTS[1], -b + 0.004),
+        (0.92, -b / 2),
+        (1.00, -0.008),
+    ]
+    trigger_v = n - 1
+    shape = shape_from_points([(f, sign * y) for f, y in pts], n)
+    close_visible = base * np.exp(shape + bounded_noise(rng, n, amp=_NOISE))
+    top = round(base, 2)
+    bottom = round(base * float(np.exp(-sign * b)), 2)
+    against, lean = _side(sign, against=True), _side(sign, against=False)
+    start = int(_S_START * n)
+    clamp_close_inside(close_visible, top, against, start=start)
+    clamp_close_inside(close_visible, bottom, lean, start=start)
+    close_visible[trigger_v] = base * float(np.exp(sign * _S_ENTRY))  # after the clamps: it breaks out
+    close_full = with_warmup(rng, close_visible, sigma=0.003)
+    series = build_series(rng, close_full)
+    t = trigger_v + WARMUP
+    dip = round(base * float(np.exp(-sign * _S_DIP)), 2)
+    if sign > 0:
+        series.low[t] = min(series.low[t], dip)
+    else:
+        series.high[t] = max(series.high[t], dip)
+    w = WARMUP
+    top_tests = tuple(
+        w + resolve_swing(close_visible, int(f * n), "high" if sign > 0 else "low", w=int(_PLATEAU * n)) + off
+        for f in _S_TOP_TESTS
+        for off in (0, 1)
+    )
+    bottom_tests = tuple(
+        w + resolve_swing(close_visible, int(f * n), "low" if sign > 0 else "high", w=int(_PLATEAU * n)) + off
+        for f in _S_BOTTOM_TESTS
+        for off in (0, 1)
+    )
+    band_start = w + start
+    guards = [
+        LevelGuard(top, against, tests=top_tests, no_breach=((band_start, t),)),
+        LevelGuard(bottom, lean, tests=bottom_tests, no_breach=((band_start, len(close_full)),)),
+    ]
+    apply_level_guards(series, guards)
+    highs, lows = series.high, series.low
+    target = _extreme(highs if sign > 0 else lows, w, w + int(0.08 * n), sign > 0)
+    origin = _extreme(lows if sign > 0 else highs, w, w + int(0.30 * n), sign < 0)
+    return Scene(
+        kind="squeeze",
+        sign=sign,
+        series=series,
+        close_full=close_full,
+        trigger=t,
+        level=top,
+        far_edge=None,
+        tip=series.low[t] if sign > 0 else series.high[t],
+        entry=series.close[t],
+        target=round(target, 2),
+        old_beyond_stop=round(origin, 2),
+        old_beyond_target=round(target, 2),
+        atr=_atr(series, t),
+        guards=guards,
+        invalidation=bottom,
     )
 
 
 def stop_price(scene: Scene) -> float:
-    """Beyond the trigger's extreme by a fraction of the recent average bar range."""
-    return round(scene.beyond(scene.tip, _MARGIN_ATR * scene.atr), 2)
+    """Beyond the invalidating price by a fraction of the recent average bar range."""
+    return round(scene.beyond(scene.invalidation, _MARGIN_ATR * scene.atr), 2)
 
 
 def stop_candidates(scene: Scene) -> tuple[float, list[float], list[float]]:
@@ -293,22 +471,29 @@ def stop_candidates(scene: Scene) -> tuple[float, list[float], list[float]]:
     right = stop_price(scene)
     if scene.kind == "edge":
         near = [(scene.entry + scene.level) / 2.0]
+    elif scene.kind == "squeeze":  # inside the band, and on the edge it broke out of
+        near = [(scene.level + scene.invalidation) / 2.0, scene.level]
     else:
         near = [(scene.level + scene.tip) / 2.0, scene.level]
     far = [(right + scene.old_beyond_stop) / 2.0, scene.old_beyond_stop]
     return right, [round(v, 2) for v in near], [round(v, 2) for v in far]
 
 
-def target_candidates(scene: Scene) -> tuple[float, list[float], list[float]]:
+def target_candidates(
+    scene: Scene, fractions: tuple[float, float] = (0.25, 0.55)
+) -> tuple[float, list[float], list[float]]:
     """The next opposing level, two lines short of it where price never paused, and two past it."""
     right, entry = scene.target, scene.entry
-    near = [entry + 0.25 * (right - entry), entry + 0.55 * (right - entry)]
+    near = [entry + fractions[0] * (right - entry), entry + fractions[1] * (right - entry)]
     far = [(right + scene.old_beyond_target) / 2.0, scene.old_beyond_target]
     return right, [round(v, 2) for v in near], [round(v, 2) for v in far]
 
 
 def _lettered(
-    rng: np.random.Generator, target: str, candidates: tuple[float, list[float], list[float]]
+    rng: np.random.Generator,
+    target: str,
+    candidates: tuple[float, list[float], list[float]],
+    letters: tuple[str, ...] = CANDIDATES,
 ) -> list[Level]:
     """Pick two distractors so the right line is nearest, middle or furthest equally often, then letter.
 
@@ -330,7 +515,7 @@ def _lettered(
         distractors = near[:2]
     else:
         distractors = [near[int(rng.integers(0, len(near)))], far[int(rng.integers(0, len(far)))]]
-    others = [c for c in CANDIDATES if c != target]
+    others = [c for c in letters if c != target]
     order = rng.permutation(len(others))
     lines = [Level(price=right, label=target, kind="plan")]
     lines += [
@@ -340,14 +525,14 @@ def _lettered(
     return sorted(lines, key=lambda lv: -lv.price)
 
 
-def _result(scene: Scene, label: str, levels: list[Level]) -> PatternResult:
+def _result(scene: Scene, label: str, levels: list[Level], marker: bool = True) -> PatternResult:
+    """The chart answer; `marker=False` drops the «Trigger» mark for lessons before m36."""
+    side = "low" if scene.sign > 0 else "high"
     return PatternResult(
         close_full=scene.close_full,
         warmup=WARMUP,
         label=label,
-        annotations=[
-            Annotation(index=scene.trigger, kind="low" if scene.sign > 0 else "high", label="trigger")
-        ],
+        annotations=[Annotation(index=scene.trigger, kind=side, label="trigger")] if marker else [],
         levels=levels,
         level_guards=scene.guards,
         candles_full=scene.series,
@@ -381,6 +566,82 @@ class TargetChoiceInjector(PatternInjector):
         entry = Level(price=scene.entry, label="entry", kind="plan")
         stop = Level(price=stop_price(scene), label="stop", kind="plan")
         return _result(scene, target, [entry, stop, *_lettered(rng, target, target_candidates(scene))])
+
+
+class _PatternStopChoice(PatternInjector):
+    """`stop_choice` on one scene kind, for the lessons that teach that pattern (m09, m13, m16)."""
+
+    labels: ClassVar[tuple[str, ...]] = CANDIDATES
+    hides_resolution: ClassVar[bool] = False
+    indicator: ClassVar[str] = "none"
+    kind: ClassVar[str]
+
+    def build(self, rng: np.random.Generator, n: int, target: str) -> PatternResult:
+        scene = build_scene(rng, n, kind=self.kind)
+        entry = Level(price=scene.entry, label="entry", kind="plan")
+        return _result(scene, target, [entry, *_lettered(rng, target, stop_candidates(scene))], marker=False)
+
+
+class SpringStopInjector(_PatternStopChoice):
+    name: ClassVar[str] = "spring_stop"
+    kind: ClassVar[str] = "sweep"
+
+
+class FibStopInjector(_PatternStopChoice):
+    name: ClassVar[str] = "fib_stop"
+    kind: ClassVar[str] = "fib"
+
+
+class SqueezeStopInjector(_PatternStopChoice):
+    name: ClassVar[str] = "squeeze_stop"
+    kind: ClassVar[str] = "squeeze"
+
+
+class SpringTargetInjector(PatternInjector):
+    """`target_choice` on a spring (m09): the first target is the range's other edge."""
+
+    name: ClassVar[str] = "spring_target"
+    labels: ClassVar[tuple[str, ...]] = CANDIDATES
+    hides_resolution: ClassVar[bool] = False
+    indicator: ClassVar[str] = "none"
+
+    def build(self, rng: np.random.Generator, n: int, target: str) -> PatternResult:
+        scene = build_scene(rng, n, kind="sweep")
+        entry = Level(price=scene.entry, label="entry", kind="plan")
+        stop = Level(price=stop_price(scene), label="stop", kind="plan")
+        return _result(
+            scene, target, [entry, stop, *_lettered(rng, target, target_candidates(scene))], marker=False
+        )
+
+
+# The distance to the next opposing level per kind: room for 2.5R or more ("go"), or 1.4R at most ("skip").
+_PLAN_ROOMS = {
+    "go": {"retest": 0.16, "edge": 0.13, "sweep": 0.13},
+    "skip": {"retest": 0.06, "edge": 0.06, "sweep": 0.065},
+}
+#: `plan_<stop letter>_<target letter>_<go|skip>`: the whole trade as one label, graded all or nothing.
+PLAN_LABELS = tuple(
+    f"plan_{s[-1]}_{t[-1]}_{d}" for s in CANDIDATES for t in TARGET_LETTERS for d in ("go", "skip")
+)
+
+
+class TradePlanInjector(PatternInjector):
+    """The whole trade on one chart (m36-l5): pick the stop, pick the target, then take it or not."""
+
+    name: ClassVar[str] = "trade_plan"
+    labels: ClassVar[tuple[str, ...]] = PLAN_LABELS
+    hides_resolution: ClassVar[bool] = False
+    indicator: ClassVar[str] = "none"
+
+    def build(self, rng: np.random.Generator, n: int, target: str) -> PatternResult:
+        _, stop_letter, target_letter, decision = target.split("_")
+        scene = build_scene(rng, n, rooms=_PLAN_ROOMS[decision])
+        entry = Level(price=scene.entry, label="entry", kind="plan")
+        stops = _lettered(rng, f"line_{stop_letter}", stop_candidates(scene))
+        targets = _lettered(
+            rng, f"line_{target_letter}", target_candidates(scene, (0.35, 0.65)), TARGET_LETTERS
+        )
+        return _result(scene, target, [entry, *stops, *targets])
 
 
 _FIGURE_SCENES = {"retest_long": ("retest", 1.0), "range_short": ("edge", -1.0), "sweep_long": ("sweep", 1.0)}

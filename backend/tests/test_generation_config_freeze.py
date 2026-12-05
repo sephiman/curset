@@ -125,7 +125,7 @@ def test_a_frozen_config_reparses_into_the_config_it_was_written_from(tmp_path: 
 def test_a_document_built_from_the_frozen_config_matches_its_committed_fingerprint(
     tmp_path: Path,
 ) -> None:
-    """The load-bearing one: frozen bytes off disk must reproduce the 96 committed goldens.
+    """The load-bearing one: frozen bytes off disk must reproduce the 116 committed goldens.
 
     The key mapping is the golden suite's own — `fakeout:0` is the multi-target config, and the bare
     `divergence:N` goldens are the three-target list, not the five-target one.
@@ -143,7 +143,7 @@ def test_a_document_built_from_the_frozen_config_matches_its_committed_fingerpri
             f"{golden_key}: the frozen config produced {digest[:16]}, committed {fingerprint}"
         )
         checked += 1
-    assert checked == len(GOLDEN) == 96
+    assert checked == len(GOLDEN) == 116
 
 
 def test_dropping_one_target_moves_the_document(tmp_path: Path) -> None:
@@ -223,8 +223,8 @@ def test_the_index_lists_every_config_with_the_hash_of_its_own_bytes(tmp_path: P
 
 
 def test_the_frozen_set_is_the_agreed_shape() -> None:
-    """25 multi-target configs and one per injector-label pair, counted rather than described."""
+    """30 multi-target configs and one per injector-label pair, counted rather than described."""
     documents = config_documents(_all_ids())
     multi = [key for key in documents if key.endswith(":multi") or key.endswith(":golden")]
-    assert len(multi) == 25, f"expected 23 injectors + 2 oscillators, got {len(multi)}"
-    assert len(documents) == 119, f"the frozen config set changed size: {len(documents)}"
+    assert len(multi) == 30, f"expected 28 injectors + 2 oscillators, got {len(multi)}"
+    assert len(documents) == 154, f"the frozen config set changed size: {len(documents)}"

@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: quiz
+variants:
+  - id: cutting-winners-expectancy
+    prompt:
+      en: "A system wins 40% of trades with 2.5R winners and −1R losers, so its expectancy is +0.4R. It starts closing half of its winners at 1R. What is the expectancy now?"
+      es: "Un sistema gana el 40% de las operaciones con ganadoras de 2,5R y perdedoras de −1R, así que su esperanza es +0,4R. Empieza a cerrar la mitad de sus ganadoras en 1R. ¿Cuál es ahora la esperanza?"
+    options:
+      - id: a
+        text:
+          en: "+0.4R, because the win rate is still 40%."
+          es: "+0,4R, porque el win rate sigue siendo el 40%."
+      - id: b
+        correct: true
+        text:
+          en: "+0.1R, because the average winner falls to 1.75R."
+          es: "+0,1R, porque la ganadora media baja a 1,75R."
+      - id: c
+        text:
+          en: "+0.7R, which is the average winner times the win rate."
+          es: "+0,7R, que es la ganadora media por el win rate."
+      - id: d
+        text:
+          en: "+1.75R, the new average winner on each trade."
+          es: "+1,75R, la nueva ganadora media en cada operación."
+    explanation:
+      en: "The average winner is 0.5 × 2.5 + 0.5 × 1 = 1.75R, and the expectancy is 0.40 × 1.75 − 0.60 × 1 = +0.1R. The win rate does not change, but the payoff does. The 0.7R forgets to subtract the losers."
+      es: "La ganadora media es 0,5 × 2,5 + 0,5 × 1 = 1,75R, y la esperanza es 0,40 × 1,75 − 0,60 × 1 = +0,1R. El win rate no cambia, pero el payoff sí. Los 0,7R olvidan restar las perdedoras."
+  - id: partials-breakeven-r
+    prompt:
+      en: "Entry 62,100, stop 61,600, 0.2 BTC. The plan closes half at 1.5R and leaves the other half for 3R. Price hits 1.5R, then comes back and the rest exits at break-even. What R does the whole trade realise?"
+      es: "Entrada 62.100, stop 61.600, 0,2 BTC. El plan cierra la mitad en 1,5R y deja la otra mitad para 3R. El precio toca 1,5R, vuelve y el resto sale en break-even. ¿Qué R realiza la operación entera?"
+    options:
+      - id: a
+        text:
+          en: "+1.5R, the level at which the first half closed."
+          es: "+1,5R, el nivel en el que cerró la primera mitad."
+      - id: b
+        text:
+          en: "+2.25R, what the two halves give at the plan's levels."
+          es: "+2,25R, lo que dan las dos mitades en sus niveles del plan."
+      - id: c
+        text:
+          en: "−1R, because price turned before the target."
+          es: "−1R, porque el precio se dio la vuelta antes del objetivo."
+      - id: d
+        correct: true
+        text:
+          en: "+0.75R, from 0.5 × 1.5R plus 0.5 × 0R at break-even."
+          es: "+0,75R, de 0,5 × 1,5R más 0,5 × 0R en break-even."
+    explanation:
+      en: "Half the position pays 1.5R and the other half pays 0R, so the trade realises 0.75R, or 75 USDT. Without the partial and with the stop at break-even, it would have ended at 0R. The 2.25R only happens if both halves reach their levels."
+      es: "La mitad de la posición paga 1,5R y la otra mitad paga 0R, así que la operación realiza 0,75R, o 75 USDT. Sin el parcial y con el stop en break-even, habría acabado en 0R. Los 2,25R solo ocurren si las dos mitades llegan a sus niveles."
+  - id: small-loss-not-a-reason
+    prompt:
+      en: "Long at 62,100 with the stop at 61,600 and the level at 62,000. A candle drops to 61,850 and closes at 62,050. Which action does the exit rule support?"
+      es: "Largo en 62.100 con el stop en 61.600 y el nivel en 62.000. Una vela baja a 61.850 y cierra en 62.050. ¿Qué acción respalda la regla de salida?"
+    options:
+      - id: a
+        correct: true
+        text:
+          en: "Hold: the level held on the close and the stop is 250 lower."
+          es: "Mantener: el nivel aguantó en el cierre y el stop está 250 más abajo."
+      - id: b
+        text:
+          en: "Close now, to cap the loss at −0.1R before it grows into −1R."
+          es: "Cerrar ya, para frenar la pérdida en −0,1R antes de que llegue a −1R."
+      - id: c
+        text:
+          en: "Close half, because a loss on paper is already a reason to reduce."
+          es: "Cerrar la mitad, porque una pérdida en papel ya es una razón para reducir."
+      - id: d
+        text:
+          en: "Move the target closer, since the trade has shown that it is slow."
+          es: "Acercar el objetivo, porque la operación ha demostrado que es lenta."
+    explanation:
+      en: "The wick dipped under the level, but the close came back above it. No structure changed, and the stop is already the exit for losses. Closing would realise −0.1R that the plan does not ask for, in a trade that is still alive."
+      es: "La mecha bajó del nivel, pero el cierre volvió por encima. No ha cambiado ninguna estructura, y el stop ya es la salida para las pérdidas. Cerrar realizaría −0,1R que el plan no pide, en una operación que sigue viva."

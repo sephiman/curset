@@ -8,6 +8,7 @@ import { divergenceMarkers, patternBands, patternMarkers } from "@/components/ch
 import { Button } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
 import { AttemptResult } from "@/features/exercises/AttemptResult";
+import { isTradePlan, parsePlan, planLevels, TradePlanSteps } from "@/features/exercises/TradePlanSteps";
 
 /** Interactive chart exercise: divergence charts answer with a `divergence`, `pattern_chart` with a
  * `label`. Practice passes onSubmit + result; exams pass `deferred` (capture-only). */
@@ -41,6 +42,7 @@ export function ChartExercise({
     setSelected(choice);
     deferred?.onChange(isDivergence ? { divergence: choice } : { label: choice });
   };
+  const plan = !isDivergence && isTradePlan(choices);
   const labelNs = isDivergence ? "divergence" : "chartLabel";
   const label = (choice: string): string => t(`${labelNs}.${choice}`);
 
@@ -58,6 +60,19 @@ export function ChartExercise({
       ? (result.correctAnswer as Record<string, string>)[answerKey]
       : null;
 
+  // A trade plan draws the lines of the step reached; once graded, the right stop and target.
+  const allLevels = payload.levels ?? [];
+  const startPlan = initialChoice ? parsePlan(initialChoice) : null;
+  const [planShown, setPlanShown] = useState(() =>
+    planLevels(allLevels, startPlan?.stop ?? null, startPlan?.target ?? null),
+  );
+  const rightPlan = revealed ? parsePlan(revealed) : null;
+  const levels = !plan
+    ? payload.levels
+    : rightPlan
+      ? planLevels(allLevels, rightPlan.stop, rightPlan.target)
+      : planShown;
+
   return (
     <div className="mt-3 space-y-3">
       {payload.series && (
@@ -70,7 +85,7 @@ export function ChartExercise({
             cvd={payload.cvd}
             momentum={payload.momentum ? { values: payload.momentum, state: payload.momentum_state } : undefined}
             overlays={payload.overlays}
-            levels={payload.levels}
+            levels={levels}
             diagonals={payload.diagonals}
             bands={bands}
             indicator={payload.indicator ?? "rsi"}
@@ -81,7 +96,24 @@ export function ChartExercise({
         </FramedChart>
       )}
 
-      {!result ? (
+      {!result && plan ? (
+        <>
+          <TradePlanSteps
+            levels={allLevels}
+            initial={initialChoice}
+            onChange={(label, shown) => {
+              setPlanShown(shown);
+              setSelected(label);
+              if (label) deferred?.onChange({ label });
+            }}
+          />
+          {onSubmit && (
+            <Button disabled={!selected || !!pending} onClick={() => selected && onSubmit({ label: selected })}>
+              {t("exercise.submit")}
+            </Button>
+          )}
+        </>
+      ) : !result ? (
         <>
           <div className="flex flex-wrap gap-2">
             {choices.map((choice) => (

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: calculation
+formula: position_size_from_risk
+prompt:
+  en: "Your plan risks 1% per trade on an A setup and half of that on a B. This trade is a B. Your account is **{equity}** USDT and you risk **{risk_pct}** of it. Your stop sits **{stop_distance}** USDT from the entry. What size do you open, in BTC?"
+  es: "Tu plan arriesga un 1% por operación en un setup A y la mitad en uno B. Esta operación es B. Tu cuenta tiene **{equity}** USDT y arriesgas el **{risk_pct}** de ella. Tu stop está a **{stop_distance}** USDT de la entrada. ¿Qué tamaño abres, en BTC?"
+# Risk pinned at the B half (0.5%); equity and stop distance sample so the size ends in at most four
+# decimals.
+params:
+  equity: { kind: int_range, min: 4000, max: 20000, step: 4000 }
+  risk_pct: { kind: choice, values: ["0.005"] }
+  stop_distance: { kind: choice, values: ["400", "500", "1000"] }
+round: 4
+unit: BTC
+explanation:
+  en: "The risk in USDT is the account times the risk percentage, here half of the plan's 1%. The size is that risk divided by the stop distance, so being stopped out loses exactly that amount. An A setup with the same stop would open twice the size."
+  es: "El riesgo en USDT es la cuenta por el porcentaje de riesgo, aquí la mitad del 1% del plan. El tamaño es ese riesgo dividido entre la distancia al stop, así que si salta el stop pierdes exactamente esa cantidad. Un setup A con el mismo stop abriría el doble de tamaño."

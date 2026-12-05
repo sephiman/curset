@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+type: quiz
+variants:
+  - id: grade-missing-volume
+    prompt:
+      en: "A long: the zone held twice, the daily chart is rising and a trigger candle closes in the zone. Entry 70,000, stop 69,000, next high 72,500, so 2.5R. The trigger candle's volume is below average. How is it graded?"
+      es: "Un largo: la zona aguantó dos veces, el diario sube y una vela de trigger cierra en la zona. Entrada 70.000, stop 69.000, siguiente máximo 72.500, es decir 2,5R. El volumen de la vela del trigger está por debajo de la media. ¿Cómo se califica?"
+    options:
+      - id: a
+        text:
+          en: "Setup A, at the plan's full risk, because the R is above 2."
+          es: "Setup A, con el riesgo completo del plan, porque el R supera 2."
+      - id: b
+        correct: true
+        text:
+          en: "Setup B: only the independent confirmation is missing."
+          es: "Setup B: solo falta la confirmación independiente."
+      - id: c
+        text:
+          en: "No trade, because any missing point rules the setup out."
+          es: "No hay operación, porque cualquier punto que falte descarta el setup."
+      - id: d
+        text:
+          en: "Setup A, since the zone, the trigger and the R are met."
+          es: "Setup A, ya que se cumplen la zona, el trigger y el R."
+    explanation:
+      en: "The zone, the trigger and the minimum R are met, so there is a trade. Point 5, the independent confirmation, is missing, and that makes it B. Only no zone, no trigger, less than 2R, or a higher timeframe against you or with no direction, takes the trade out."
+      es: "La zona, el trigger y el R mínimo se cumplen, así que hay operación. Falta el punto 5, la confirmación independiente, y eso la hace B. Solo la falta de zona o de trigger, menos de 2R, o una temporalidad superior en contra o sin dirección, deja la operación fuera."
+  - id: size-of-b
+    prompt:
+      en: "Account 10,000 USDT, plan risk 1%, graduated risk in force. A B long enters at 70,400 with the stop at 69,600. What size does it take?"
+      es: "Cuenta de 10.000 USDT, riesgo del plan 1%, con riesgo graduado en vigor. Un largo B entra en 70.400 con el stop en 69.600. ¿Qué tamaño toma?"
+    options:
+      - id: a
+        text:
+          en: "0.125 BTC, since the stop distance is 800 and the risk 100 USDT."
+          es: "0,125 BTC, porque la distancia al stop es 800 y el riesgo 100 USDT."
+      - id: b
+        text:
+          en: "0.25 BTC, since a B setup doubles the size of an A setup."
+          es: "0,25 BTC, porque un setup B dobla el tamaño de uno A."
+      - id: c
+        correct: true
+        text:
+          en: "0.0625 BTC: 50 USDT of risk, half of 1%, divided by 800."
+          es: "0,0625 BTC: 50 USDT de riesgo, la mitad del 1%, entre 800."
+      - id: d
+        text:
+          en: "0.03125 BTC: 25 USDT of risk divided by 800."
+          es: "0,03125 BTC: 25 USDT de riesgo entre 800."
+    explanation:
+      en: "A B setup risks half the plan's 1%, which is 50 USDT, and `50 ÷ 800 = 0.0625 BTC`. The 0.125 BTC is the A size, at the full 100 USDT. Graduating lowers the risk on the weaker setup and never raises anything above the plan."
+      es: "Un setup B arriesga la mitad del 1% del plan, es decir 50 USDT, y `50 ÷ 800 = 0,0625 BTC`. Los 0,125 BTC son el tamaño de A, con los 100 USDT completos. Graduar baja el riesgo del setup más flojo y nunca sube nada por encima del plan."
+  - id: daily-against
+    prompt:
+      en: "A long meets the zone, the trigger, 3R and a volume confirmation, but the daily chart is falling. What does the list say?"
+      es: "Un largo cumple la zona, el trigger, 3R y una confirmación de volumen, pero el diario baja. ¿Qué dice la lista?"
+    options:
+      - id: a
+        text:
+          en: "Setup A, since four of the five points are met."
+          es: "Setup A, ya que se cumplen cuatro de los cinco puntos."
+      - id: b
+        text:
+          en: "Setup B at half the plan's risk, to pay for the weaker context."
+          es: "Setup B con la mitad del riesgo del plan, para compensar el contexto débil."
+      - id: c
+        text:
+          en: "Setup B, as long as the stop is placed beyond the zone."
+          es: "Setup B, siempre que el stop vaya más allá de la zona."
+      - id: d
+        correct: true
+        text:
+          en: "No trade: a higher timeframe against you rules it out."
+          es: "No hay operación: una temporalidad superior en contra la descarta."
+    explanation:
+      en: "A higher timeframe against you leaves the trade out, as in m36-l2. Half the risk does not fix it, because the signal contradicts the bias and is discarded. B only covers the missing independent confirmation. A higher timeframe with no direction leaves it out too (m23-l2)."
+      es: "Una temporalidad superior en contra deja la operación fuera, como en m36-l2. La mitad del riesgo no lo arregla, porque la señal contradice el sesgo y se descarta. B solo cubre la confirmación independiente que falta. Una temporalidad superior sin dirección también la deja fuera (m23-l2)."

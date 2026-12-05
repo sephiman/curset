@@ -460,6 +460,12 @@ blocks:
         type: pattern_chart
       - id: m09-ex-6
         type: quiz
+      - id: m09-ex-7
+        key: spring-stop
+        type: pattern_chart
+      - id: m09-ex-8
+        key: spring-target
+        type: pattern_chart
   - id: m10
     title:
       en: Moving averages and trend
@@ -624,6 +630,9 @@ blocks:
         type: quiz
       - id: m13-ex-4
         type: quiz
+      - id: m13-ex-5
+        key: fib-stop
+        type: pattern_chart
   - id: m14
     title:
       en: Volume and confirmation
@@ -796,6 +805,9 @@ blocks:
       - id: m16-ex-3
         key: m32-ex-3
         type: quiz
+      - id: m16-ex-4
+        key: squeeze-stop
+        type: pattern_chart
 - id: block-d
   title:
     en: Market context
@@ -1498,11 +1510,11 @@ blocks:
   - id: m36
     key: setups
     title:
-      en: 'Setups: where to enter and where the stop goes'
-      es: 'Setups: dónde entrar y dónde poner el stop'
+      en: 'Setups: entering, placing the stop and exiting'
+      es: 'Setups: entrar, poner el stop y salir'
     summary:
-      en: 'Four setups with their entry, stop and target; three ways to enter and the R filter that says when there is no trade; the stop beyond the invalidation with an ATR margin, trailed by structure.'
-      es: 'Cuatro setups con su entrada, su stop y su objetivo; tres formas de entrar y el filtro de R que dice cuándo no hay operación; el stop más allá de la invalidación con un margen de ATR, movido por estructura.'
+      en: 'Four setups with their entry, stop and target; three ways to enter and the R filter that says when there is no trade; the stop beyond the invalidation with an ATR margin, trailed by structure; the exits before the target that the plan writes down; and confluence, which grades a setup A or B.'
+      es: 'Cuatro setups con su entrada, su stop y su objetivo; tres formas de entrar y el filtro de R que dice cuándo no hay operación; el stop más allá de la invalidación con un margen de ATR, movido por estructura; las salidas antes del objetivo que escribe el plan; y la confluencia, que gradúa un setup como A o B.'
     assumes:
     - m08
     - m16
@@ -1612,6 +1624,68 @@ blocks:
         type: quiz
       - id: m36-ex-10
         key: setups-ex-10
+        type: pattern_chart
+    - id: m36-l4
+      key: setups-l4
+      title:
+        en: 'Exits: when to close before the target'
+        es: 'Salidas: cuándo cerrar antes del objetivo'
+      summary:
+        en: >-
+          Closing before the target is a rule of the plan, written before entering and tied to a fact: a
+          rejection at a marked level, a close back through the level the trade depends on, a
+          continuation that fails, or a scheduled event inside the horizon. Fear, wanting to "lock it
+          in", a small loss or moving the target closer are not reasons, and in a system with a 40% win
+          rate and 2.5R winners, closing half the winners at 1R cuts the expectancy from +0.4R to +0.1R.
+          Partials lower the average R and smooth the equity curve.
+        es: >-
+          Cerrar antes del objetivo es una regla del plan, escrita antes de entrar y ligada a un hecho:
+          un rechazo en un nivel marcado, un cierre de vuelta por el nivel del que depende la operación,
+          una continuación que falla o un evento programado dentro del horizonte. El miedo, el
+          «asegurar», una pérdida pequeña o acercar el objetivo no son razones para salir, y en un
+          sistema con un 40% de aciertos y ganadoras de 2,5R, cerrar la mitad de las ganadoras en 1R
+          baja la esperanza de +0,4R a +0,1R. Los parciales bajan el R medio y suavizan la curva de
+          capital.
+      exercises:
+      - id: m36-ex-11
+        key: setups-ex-11
+        type: quiz
+      - id: m36-ex-12
+        key: setups-ex-12
+        type: quiz
+    - id: m36-l5
+      key: setups-l5
+      title:
+        en: 'Confluence: what adds and what repeats'
+        es: 'Confluencia: qué suma y qué repite'
+      summary:
+        en: >-
+          Confluence is several independent reasons at the same price, counted by where their
+          information comes from: RSI, MACD and moving averages computed from the same closes are worth
+          one reason. A written list of five points separates an A setup from a B setup, and with no
+          zone, trigger or 2R there is no trade. Risk is graduated without ever passing the plan's limit
+          or portfolio risk, and the journal decides whether B stays in the plan.
+        es: >-
+          Confluencia son varias razones independientes en el mismo precio, y se cuentan según de dónde
+          sale su información: RSI, MACD y medias móviles calculados con los mismos cierres valen una
+          sola razón. Una lista escrita de cinco puntos separa el setup A del B, y sin zona, trigger o
+          2R no hay operación. El riesgo se gradúa sin pasar nunca del límite del plan ni del riesgo de
+          cartera, y el diario decide si B sigue en el plan.
+      exercises:
+      - id: m36-ex-13
+        key: setups-ex-13
+        type: quiz
+      - id: m36-ex-14
+        key: setups-ex-14
+        type: quiz
+      - id: m36-ex-15
+        key: setups-ex-15
+        type: calculation
+      - id: m36-ex-16
+        key: setups-ex-16
+        type: pattern_chart
+      - id: m36-ex-17
+        key: setups-ex-17
         type: pattern_chart
   # m28 is block E's capstone: m25 states expectancy as a claim, m28 is how the claim gets tested, and
   # it leans on m26's streak psychology (the abandonment criterion) and m27's journal (the sample). As
