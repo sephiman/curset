@@ -24,7 +24,13 @@ from tradeschool.exercises.types import ExerciseType
 _FIGURE_REF = re.compile(r"::figure\{id=([^}\s]+)\}")
 # Injectors that exist only to draw lesson figures. A figure SHOWS the resolution; an exercise must cut
 # before it, so an exercise built on one of these would hand over its own answer.
-_FIGURE_ONLY_INJECTORS = {"market_structure", "liquidity_sweep", "stop_limit_gap", "trade_anatomy", "setup_scene"}
+_FIGURE_ONLY_INJECTORS = {
+    "market_structure",
+    "liquidity_sweep",
+    "stop_limit_gap",
+    "trade_anatomy",
+    "setup_scene",
+}
 
 
 def _t(s: str) -> LocalizedText:

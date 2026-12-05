@@ -125,7 +125,9 @@ def _extreme(values: list[float], lo: int, hi: int, high: bool) -> float:
     return max(window) if high else min(window)
 
 
-def build_scene(rng: np.random.Generator, n: int, kind: str | None = None, sign: float | None = None) -> Scene:
+def build_scene(
+    rng: np.random.Generator, n: int, kind: str | None = None, sign: float | None = None
+) -> Scene:
     """Draw (or take) the scene kind and direction, then build it. Consumes the rng identically per kind."""
     picked_kind = _KINDS[int(rng.integers(0, len(_KINDS)))]
     picked_sign = 1.0 if bool(rng.integers(0, 2)) else -1.0
@@ -203,7 +205,9 @@ def build_scene(rng: np.random.Generator, n: int, kind: str | None = None, sign:
         pre_break = WARMUP + int((_R_BREAK - 0.07) * n)
         after_break = WARMUP + int((_R_BREAK + 0.05) * n)
         coil = tuple(
-            WARMUP + resolve_swing(close_visible, int(f * n), "high" if sign > 0 else "low", w=int(_PLATEAU * n)) + off
+            WARMUP
+            + resolve_swing(close_visible, int(f * n), "high" if sign > 0 else "low", w=int(_PLATEAU * n))
+            + off
             for f in _R_COIL
             for off in (0, 1)
         )
@@ -220,12 +224,16 @@ def build_scene(rng: np.random.Generator, n: int, kind: str | None = None, sign:
         start = WARMUP + int(_G_START * n)
         far_price = round(base * float(np.exp(sign * _G_HEIGHT)), 2)
         near_tests = tuple(
-            WARMUP + resolve_swing(close_visible, int(f * n), "low" if sign > 0 else "high", w=int(_PLATEAU * n)) + off
+            WARMUP
+            + resolve_swing(close_visible, int(f * n), "low" if sign > 0 else "high", w=int(_PLATEAU * n))
+            + off
             for f in _G_NEAR_TESTS
             for off in (0, 1)
         )
         far_tests = tuple(
-            WARMUP + resolve_swing(close_visible, int(f * n), "high" if sign > 0 else "low", w=int(_PLATEAU * n)) + off
+            WARMUP
+            + resolve_swing(close_visible, int(f * n), "high" if sign > 0 else "low", w=int(_PLATEAU * n))
+            + off
             for f in _G_FAR_TESTS
             for off in (0, 1)
         )
@@ -325,7 +333,9 @@ def _lettered(
     others = [c for c in CANDIDATES if c != target]
     order = rng.permutation(len(others))
     lines = [Level(price=right, label=target, kind="plan")]
-    lines += [Level(price=p, label=others[int(i)], kind="plan") for p, i in zip(distractors, order, strict=True)]
+    lines += [
+        Level(price=p, label=others[int(i)], kind="plan") for p, i in zip(distractors, order, strict=True)
+    ]
     # Published top to bottom, so the order of the payload says nothing about which letter is right.
     return sorted(lines, key=lambda lv: -lv.price)
 
@@ -335,7 +345,9 @@ def _result(scene: Scene, label: str, levels: list[Level]) -> PatternResult:
         close_full=scene.close_full,
         warmup=WARMUP,
         label=label,
-        annotations=[Annotation(index=scene.trigger, kind="low" if scene.sign > 0 else "high", label="trigger")],
+        annotations=[
+            Annotation(index=scene.trigger, kind="low" if scene.sign > 0 else "high", label="trigger")
+        ],
         levels=levels,
         level_guards=scene.guards,
         candles_full=scene.series,
