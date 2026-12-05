@@ -3,6 +3,11 @@ set -e
 
 echo "=== Running pre-push checks (the cheap part of CI) ==="
 
+for tool in npm uv; do
+  command -v "$tool" >/dev/null 2>&1 || { echo "pre-push: '$tool' is not installed on this host (Arch: sudo pacman -S nodejs npm / uv)" >&2; exit 1; }
+done
+[ -d frontend/node_modules ] || { echo "pre-push: run 'npm ci' in frontend/ first" >&2; exit 1; }
+
 echo "--> [1/5] Frontend build (TypeScript & Vite)..."
 (cd frontend && npm run build)
 
