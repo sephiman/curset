@@ -18,7 +18,7 @@ for coverage, the OEP 2020 sets («programa anterior») as evidence for keeping 
 - **Intro lessons (m00-l01, ps-l01) — dentro de alcance.** 29 sections, all mapped to Anexo I and R4.1 / R6.4.
 - **Bloque I — dentro de alcance, cubierto y al día.** 473 sections: 460 mapped, 1 instrumental, 7 kept by exam
   evidence (6 with the note; the seventh is a parent heading whose own text maps), 5 removed; no gaps. Coverage
-  134/134, unchanged by the cuts. No norm newer; RDL 31/2026 still unconvalidated (its pending marks stay). Two
+  134/134, unchanged by the cuts. No norm newer; RDL 31/2026 still unconvalidated (its pending marks stay). Two **Closed 2026-12-08:** RDL 31/2026 convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292).
   prose gaps found by the esquema check are open (theory ledger, «Open items after R2b / R2c»).
 - **Bloque II — dentro de alcance y al día; cubierto salvo «sin fuente oficial».** 116 sections: 112 mapped, 4 kept
   by exam evidence (2 notes); no removals, no gaps. The coverage MISSes are the «sin fuente oficial» facts below (no
@@ -133,7 +133,7 @@ official page states the fact):
 
 Norms (`r2b/currency/normativa.md`): all 78 BOE entries at their latest consolidation on 2026-11-06 (five are never
 consolidated); the EU texts at their latest Cellar versions. Ley 34/2002's stored date corrected (2025-12-18 was the
-API's metadata date; act.php says 23-01-2025 and the PDF is byte-identical). **RDL 31/2026**: not convalidated on
+API's metadata date; act.php says 23-01-2025 and the PDF is byte-identical). **RDL 31/2026**: not convalidated on **Closed 2026-12-08:** RDL 31/2026 convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292).
 boe.es on 2026-11-06 (no later reference or «convalidación» in its análisis; no BOE resolution found); plazo about
 04-12-2026. No cambio pendiente has passed and no «(desde …)» mark refers to a past date (pending: Reglamento del
 Congreso, XVI legislatura; RDL 31/2026, 01-12-2026 and 01-01-2027; RD 707/2026, 02-01-2027).

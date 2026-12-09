@@ -1,13 +1,13 @@
 # Programa y normas del ejercicio — Cuerpo General Administrativo de la Administración del Estado, ingreso libre
 
-Fuente: Resolución de 18 de diciembre de 2025, de la Secretaría de Estado de Función Pública, por la que
+Fuente: Resolución de 24 de noviembre de 2026, de la Secretaría de Estado de Función Pública, por la que
 se convocan procesos selectivos para el ingreso y acceso en Cuerpos de la Administración General del
-Estado, y se encarga su realización a la Comisión Permanente de Selección. BOE núm. 306, de 22 de
-diciembre de 2025, Sec. II.B, págs. 170737–170741. Identificador: BOE-A-2025-26262.
-Fichero: `convocatorias/2025-12-22_BOE-A-2025-26262_convocatoria.pdf`.
+Estado, y se encarga su realización a la Comisión Permanente de Selección. BOE núm. 294, de 26 de
+noviembre de 2026, Sec. II.B, págs. 161007–161011. Identificador: BOE-A-2026-24839.
+Fichero: `convocatorias/2026-11-26_BOE-A-2026-24839_convocatoria.pdf`.
 
 Texto copiado literalmente del PDF del BOE. Solo se han quitado la cabecera y el pie de página
-(«BOLETÍN OFICIAL DEL ESTADO…», «cve: BOE-A-2025-26262», «Verificable en https://www.boe.es») y se han
+(«BOLETÍN OFICIAL DEL ESTADO…», «cve: BOE-A-2026-24839», «Verificable en https://www.boe.es») y se han
 unido las líneas partidas por el salto de página. La ortografía y la puntuación son las del BOE.
 
 Notas de extracción:
@@ -16,8 +16,8 @@ Notas de extracción:
   numerado. Se copia entero; ese párrafo es a la vez el título oficial y la descripción.
 - El punto 2.1 remite al «programa recogido en el punto 6 del presente anexo», pero en el Anexo III el
   programa es el punto 3 y no hay punto 6. Se copia tal cual.
-- En el punto 2.2 el BOE escribe «quedando en ese caso la pregunta cómo no contestada» (con tilde). Se
-  copia tal cual.
+- El programa de 2025 (BOE-A-2025-26262) está en `programa-2025.md`; las diferencias están en
+  `docs/age-convocatoria-diff-2026.md`.
 
 ---
 
@@ -29,16 +29,8 @@ Normas específicas de la convocatoria de las pruebas selectivas para el ingreso
 General Administrativo de la Administración del Estado
 
 1. El número de plazas convocadas en el Cuerpo General Administrativo de la Administración del Estado
-por el sistema de ingreso libre, código 1135, será de 2.512 plazas, de las que 230 se reservarán para
-ser cubiertas por personas con discapacidad con un grado igual o superior al 33 por ciento.
-
-El total de las plazas convocadas se establece de acuerdo con lo siguiente:
-
-– al Real Decreto 656/2024, de 2 de julio, corresponden 12 plazas, de las cuales 1 se reservará para
-ser cubierta por personas con discapacidad.
-
-– al Real Decreto 651/2025, de 15 de julio, al que corresponden 2.500 plazas, de las cuales 229 se
-reservarán para ser cubiertas por personas con discapacidad.
+por el sistema de ingreso libre, código 1135, será de 2.300 plazas, de las que 223 se reservarán para
+ser cubiertas por personas con discapacidad con un grado igual o superior al 33 %.
 
 2. Proceso de selección.
 
@@ -47,7 +39,7 @@ continuación se indican, ambas obligatorias y eliminatorias y que se realizará
 
 2.1 Primera parte: consistirá en contestar por escrito un cuestionario de un máximo de 70 preguntas.
 
-De éstas, 40 versarán sobre las materias previstas en los bloques I, II, III, IV y V del programa
+De estas, 40 versarán sobre las materias previstas en los bloques I, II, III, IV y V del programa
 recogido en el punto 6 del presente anexo, y 30 serán del bloque VI; podrán preverse 5 preguntas
 adicionales de reserva que serán valoradas, por su orden, en el caso de que se anule alguna de las 70
 anteriores.
@@ -63,7 +55,7 @@ valoradas, por su orden, en el caso de que se anule alguna de las 20 anteriores.
 El tiempo máximo de realización de este ejercicio será de cien minutos.
 
 El cuestionario de ambas partes estará compuesto por preguntas con respuestas alternativas, de las
-cuales sólo una de ellas es correcta. Para su realización, las personas aspirantes deberán señalar en
+cuales solo una de ellas es correcta. Para su realización, las personas aspirantes deberán señalar en
 la hoja de examen las opciones de respuesta que estimen válidas de acuerdo con las instrucciones que se
 faciliten. Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará
 descontando un tercio del valor de una respuesta correcta. Las respuestas en blanco no penalizan.
@@ -74,7 +66,7 @@ elegido, que se señalen ambos supuestos o que la marca no sea válida.
 No se corregirán aquellas respuestas cuyas marcas no hayan sido cumplimentadas según las instrucciones
 que figurarán al dorso de la hoja de respuestas de examen, y que se incluyen como anexo XI en esta
 convocatoria, considerándose cualquier otra marca como no válida y quedando en ese caso la pregunta
-cómo no contestada.
+como no contestada.
 
 2.3 Calificación del ejercicio único.
 
@@ -94,19 +86,19 @@ Selección, teniendo en cuenta lo siguiente:
 
 Las puntuaciones directas mínimas que la Comisión Permanente de Selección fije para superar cada parte
 del ejercicio equivaldrán a las calificaciones mínimas necesarias para superarlas. Las puntuaciones
-directas mínimas no podrán ser inferiores al 30 por ciento de la puntuación directa máxima obtenible.
+directas mínimas no podrán ser inferiores al 30 % de la puntuación directa máxima obtenible.
 
 Las puntuaciones directas máximas obtenibles equivaldrán a las calificaciones máximas del ejercicio.
 
 Con el fin de respetar los principios de publicidad, transparencia, objetividad y seguridad jurídica
 que deben regir el acceso al empleo público, el órgano de selección deberá publicar, con anterioridad a
-la realización de la prueba, los criterios de corrección, valoración y superación de aquella, que no
+la realización de la prueba, los criterios de corrección, valoración y superación de aquella que no
 estén expresamente establecidos en las bases de esta convocatoria.
 
 2.3.3 La calificación final de las personas aspirantes vendrá determinada por la calificación obtenida
 en el ejercicio único.
 
-En el supuesto de que dos o más aspirantes obtuvieran la misma calificación total, el orden se
+En el supuesto de que dos o más personas aspirantes obtuvieran la misma calificación total, el orden se
 establecerá atendiendo a los siguientes criterios referidos al ejercicio único:
 
 Primero: la mayor calificación obtenida en la primera parte; segundo: el mayor número de respuestas
@@ -160,7 +152,7 @@ gobierno.
 8. La Administración General del Estado. Órganos centrales. Órganos superiores y directivos. Órganos
 territoriales. La Administración del Estado en el Exterior.
 
-9. La Organización territorial del Estado: las Comunidades Autónomas. Constitución y distribución de
+9. La organización territorial del Estado: las Comunidades Autónomas. Constitución y distribución de
 competencias entre el Estado y las Comunidades Autónomas. Estatutos de Autonomía.
 
 10. La Administración local: entidades que la integran. La provincia, el municipio y la isla.
@@ -182,7 +174,7 @@ y criterios de ordenación.
 carácter público. Servicios telemáticos. Oficinas integradas de atención al ciudadano. Ventanilla
 única empresarial. El Punto de Acceso General de la Administración General del Estado.
 
-4. La protección de datos personales y su régimen Jurídico: principios, derechos, responsable y
+4. La protección de datos personales y su régimen jurídico: principios, derechos, responsable y
 encargado del tratamiento, delegado y autoridades de protección de datos. Derechos digitales.
 
 ### III. Derecho administrativo general
@@ -194,7 +186,7 @@ límites. Otras fuentes del derecho administrativo.
 2. El acto administrativo: concepto, clases y elementos. Eficacia y validez de los actos
 administrativos. Su motivación y notificación.
 
-3. Las Leyes del Procedimiento Administrativo Común de las Administraciones Públicas y del Régimen
+3. Las leyes del Procedimiento Administrativo Común de las Administraciones Públicas y del Régimen
 Jurídico del Sector Público. Procedimiento administrativo común y su alcance: iniciación, ordenación,
 instrucción y terminación. La revisión de los actos en vía administrativa: revisión de oficio y
 recursos administrativos. El recurso contencioso-administrativo. Actividad administrativa impugnable.
@@ -237,8 +229,8 @@ La carrera administrativa. Promoción interna.
 7. El régimen de la Seguridad Social de los funcionarios. La MUFACE y las clases pasivas.
 
 8. El personal laboral al servicio de las Administraciones públicas. Selección. Derechos, deberes e
-incompatibilidades. El IV Convenio único para el personal laboral de la Administración General del
-Estado: ámbito de aplicación y sistema de clasificación.
+incompatibilidades. El IV Convenio colectivo único para el personal laboral de la Administración
+General del Estado: ámbito de aplicación y sistema de clasificación.
 
 9. El régimen de la Seguridad Social del personal laboral. La acción protectora. Tipos y
 características de las prestaciones.
@@ -274,11 +266,11 @@ de subvenciones.
 ### VI. Informática básica y ofimática
 
 1. Informática básica: conceptos fundamentales sobre el hardware y el software. Sistemas de
-almacenamiento de datos. Sistemas operativos. Nociones básicas de seguridad informática.
+almacenamiento de datos. Sistemas operativos. Nociones básicas de seguridad de la información.
 
-2. Introducción al sistema operativo: el entorno Windows. Fundamentos. Trabajo en el entorno gráfico
-de Windows: ventanas, iconos, menús contextuales, cuadros de diálogo. El escritorio y sus elementos. El
-menú inicio. Copilot.
+2. Introducción al sistema operativo: el entorno Windows. Fundamentos. Trabajo en el entorno gráfico de
+Windows: ventanas, iconos, menús contextuales, cuadros de diálogo. El escritorio y sus elementos. El
+menú inicio.
 
 3. El explorador de Windows. Gestión de carpetas y archivos. Operaciones de búsqueda. Herramientas
 «Este equipo» y «Acceso rápido». Accesorios. Herramientas del sistema.
@@ -292,18 +284,19 @@ Configuración. Introducción y edición de datos. Fórmulas y funciones. Gráfi
 Personalización del entorno de trabajo.
 
 6. Bases de datos: Access 365. Principales funciones y utilidades. Tablas. Consultas. Formularios.
-Informes. Relaciones. Importación, vinculación y exportación de datos.
+Informes. Relaciones.
 
-7. Correo electrónico: Outlook 365. Conceptos elementales y funcionamiento. El entorno de trabajo.
-Enviar, recibir, responder y reenviar mensajes. Creación de mensajes. Reglas de mensaje. Libreta de
-direcciones.
+7. Correo electrónico: Outlook 365. Conceptos elementales y funcionamiento. Crear, enviar, recibir,
+responder y reenviar mensajes. Reglas de mensaje. Libreta de direcciones. Entorno colaborativo:
+Microsoft Teams y OneDrive.
 
-8. La Red Internet: origen, evolución y estado actual. Conceptos elementales sobre protocolos y
-servicios en Internet. Funcionalidades básicas de los navegadores web.
+8. Internet. Funcionalidades básicas de los navegadores web. Asistentes de inteligencia artificial en
+el puesto de trabajo. Uso responsable y riesgos.
 
 ---
 
 Recuento: 6 bloques, 45 temas (I: 11, II: 4, III: 7, IV: 9, V: 6, VI: 8).
 
-No se incluye la sección «Cambios entre convocatorias»: las convocatorias de 2024 y 2022 no están en
-`sources/convocatorias/` y el responsable decidió no esperarlas (2026-10-16).
+Las diferencias entre la convocatoria de 2025 y la de 2026 están en `docs/age-convocatoria-diff-2026.md`;
+el programa de 2025 se conserva en `programa-2025.md`. Las convocatorias de 2024, 2022 no están en
+`sources/convocatorias/`.

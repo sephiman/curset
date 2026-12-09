@@ -4,7 +4,7 @@
 Covers:
 - Ten official exam presets declared in course.yaml (conv2020 to conv2025)
 - Question counts per set match the ledger (vigente + vigente-con-nota)
-- Total questions equals 1,187 across all ten sets
+- Total questions equals 1,173 across all ten sets
 - No excluded question present (anulada, dudosa, norma modificada, función retirada)
 - Every note of vigente-con-nota questions renders in explanation / solution panel
 - Attribution to INAP with date, model and exclusion header
@@ -30,15 +30,15 @@ CONTENT_DIR = Path(__file__).resolve().parent.parent.parent / "content" / "age-a
 LEDGER_PATH = Path(__file__).resolve().parent.parent.parent / "docs" / "age-official-exams-ledger.md"
 
 OFFICIAL_PRESET_IDS = [
-    ("conv2025-a", "ofi-conv2025-a", 119, 6),
-    ("conv2025-b", "ofi-conv2025-b", 119, 6),
-    ("conv2025-x", "ofi-conv2025-x", 124, 1),
-    ("conv2024-a", "ofi-conv2024-a", 118, 7),
-    ("conv2024-b", "ofi-conv2024-b", 118, 7),
-    ("conv2024-x", "ofi-conv2024-x", 121, 4),
-    ("conv2022", "ofi-conv2022", 116, 9),
-    ("conv2022-x", "ofi-conv2022-x", 120, 5),
-    ("conv2020", "ofi-conv2020", 112, 13),
+    ("conv2025-a", "ofi-conv2025-a", 118, 7),
+    ("conv2025-b", "ofi-conv2025-b", 118, 7),
+    ("conv2025-x", "ofi-conv2025-x", 122, 3),
+    ("conv2024-a", "ofi-conv2024-a", 117, 8),
+    ("conv2024-b", "ofi-conv2024-b", 117, 8),
+    ("conv2024-x", "ofi-conv2024-x", 120, 5),
+    ("conv2022", "ofi-conv2022", 114, 11),
+    ("conv2022-x", "ofi-conv2022-x", 117, 8),
+    ("conv2020", "ofi-conv2020", 110, 15),
     ("conv2020-x", "ofi-conv2020-x", 120, 5),
 ]
 
@@ -120,7 +120,7 @@ def test_total_official_questions_equals_ledger_sum(registry: CourseRegistry) ->
         assert isinstance(config, QuizConfig)
         total += len(config.variants)
         assert len(config.variants) == expected_count
-    assert total == 1187
+    assert total == 1173
 
 
 def test_no_excluded_question_is_present_in_official_exercises(registry: CourseRegistry) -> None:
@@ -225,11 +225,11 @@ def test_official_exam_printable_generates_with_key_sheet(registry: CourseRegist
     assert doc["title"] == "Examen oficial 2025 · Modelo A"
     assert len(doc["parts"]) == 1
     questions = doc["parts"][0]["questions"]
-    assert len(questions) == 119
+    assert len(questions) == 118
     key_sheet = doc["keySheet"]
     assert len(key_sheet) == 1
     keys = key_sheet[0]["keys"]
-    assert len(keys) == 119
+    assert len(keys) == 118
 
     # Bijection check: every question has a corresponding key
     q_numbers = [q["number"] for q in questions]

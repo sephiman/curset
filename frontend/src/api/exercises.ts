@@ -175,6 +175,9 @@ export interface AttemptReview extends AttemptInstance {
   explanation: string | null;
   createdAt: string;
   answeredAt: string | null;
+  /** The question has left the course: the old attempt is shown as it was, with this note. */
+  withdrawn?: boolean;
+  withdrawnNote?: string | null;
 }
 
 export interface AttemptSummary {

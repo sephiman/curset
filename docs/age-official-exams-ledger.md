@@ -22,17 +22,17 @@ Status was checked against the consolidated texts on boe.es as of 2026-10-16, an
 
 | Questionnaire | Questions | vigente | vigente-con-nota | anulada | norma modificada | función retirada | dudosa | fuera de temario |
 |---|---|---|---|---|---|---|---|---|
-| conv2025_A | 125 | 118 | 1 | 6 | 0 | 0 | 0 | 0 |
-| conv2025_B | 125 | 118 | 1 | 6 | 0 | 0 | 0 | 0 |
-| conv2025_X | 125 | 121 | 3 | 1 | 0 | 0 | 0 | 0 |
-| conv2024_A | 125 | 117 | 1 | 5 | 1 | 1 | 0 | 0 |
-| conv2024_B | 125 | 117 | 1 | 5 | 1 | 1 | 0 | 0 |
-| conv2024_X | 125 | 110 | 11 | 1 | 1 | 2 | 0 | 0 |
-| conv2022 | 125 | 107 | 9 | 5 | 2 | 2 | 0 | 0 |
-| conv2022_X | 125 | 112 | 8 | 4 | 0 | 0 | 1 | 0 |
-| conv2020 | 125 | 107 | 5 | 7 | 3 | 3 | 0 | 0 |
+| conv2025_A | 125 | 117 | 1 | 6 | 0 | 0 | 0 | 1 |
+| conv2025_B | 125 | 117 | 1 | 6 | 0 | 0 | 0 | 1 |
+| conv2025_X | 125 | 119 | 3 | 1 | 0 | 0 | 0 | 2 |
+| conv2024_A | 125 | 116 | 1 | 5 | 1 | 1 | 0 | 1 |
+| conv2024_B | 125 | 116 | 1 | 5 | 1 | 1 | 0 | 1 |
+| conv2024_X | 125 | 109 | 11 | 1 | 1 | 2 | 0 | 1 |
+| conv2022 | 125 | 105 | 9 | 5 | 2 | 2 | 0 | 2 |
+| conv2022_X | 125 | 109 | 8 | 4 | 0 | 0 | 1 | 3 |
+| conv2020 | 125 | 105 | 5 | 7 | 3 | 3 | 0 | 2 |
 | conv2020_X | 125 | 114 | 6 | 0 | 2 | 3 | 0 | 0 |
-| **Total** | 1250 | 1141 | 46 | 40 | 10 | 12 | 1 | 0 |
+| **Total** | 1250 | 1117 | 46 | 40 | 10 | 12 | 1 | 24 |
 
 Modelo B repeats modelo A in a different order (supuestos I and II swapped, two stems with minor wording changes in 2024), so its counts duplicate modelo A's.
 
@@ -43,6 +43,8 @@ Round R2, bloque VI (2026-10-17), checked four ofimática rows against the Micro
 Round R2b (2026-10-17) classified conv2024_X P1 48 as «Clave oficial discutida»: `ms-win-idioma.html` makes the speech language follow the display language, while the key d says the display, speech and keyboard languages can differ. It was listed before as «Sin fuente oficial» in the theory ledger; the page is the reason, so it is a disputed key. The same round classified conv2024_X sup. I 4 as «Clave oficial discutida» (arts. 43.2.b), 62 and 63.1.a) LGP give the transfer 220 → 202 to Hacienda, not to the ministry's own minister; candidate since bloque V), and dropped the note on conv2025_A/B sup. I 16, which art. 114.12 RDL 6/2023 supports (fifteen días naturales). The counts above include these changes.
 
 Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS, RDL 4/2000, TRLCPE and ET. Every official question of IV.5, IV.7, IV.8, IV.9 and of the other temas naming those norms was re-read blind against the new texts (`docs/age-verification/audit-2026-11/questions.md`): none has its key or a distractor on a changed precept, so no status changes; the counts above stand. The Ley 4/2026 «Revisado R1» notes stay as written: the law has been in force since 23-10-2026 and those keys hold.
+
+Round OEP 2026 (2026-12-08): 24 questions on topics that left the programme with BOE-A-2026-24839 (VI.2, VI.6 and VI.8: Copilot, Access import/export, the origin of Internet and its protocols and services) got the status `fuera de temario (programa 2026)` and left the official sets; the Summary counts above include them. Classified by an opus judge per question (verdicts in `docs/_work/oep2026/official-*.verdict.json`).
 
 ## conv2025_A — Convocatoria 2025 — ejercicio único, modelo A
 
@@ -120,7 +122,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 65 | VI.7 | vigente | d |  |  |
 | 66 | VI.7 | vigente | d |  |  |
 | 67 | VI.8 (o VI.2) | vigente | d |  |  |
-| 68 | VI.8 | vigente | c |  |  |
+| 68 | VI.8 | fuera de temario (programa 2026) | c |  |  |
 | 69 | VI.8 (o VI.1) | vigente | b |  |  |
 | 70 | VI.1 | vigente | b |  |  |
 
@@ -281,7 +283,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 65 | VI.7 | anulada | ANULADA |  | Errata del cuestionario: impresa como «66» (hay dos preguntas 66); la plantilla la da como «65. ANULADA (en el cuestionario aparece como pregunta 66)». Se numera por posición. = modelo A P1 64 |
 | 66 | VI.7 (o VI.8) | anulada | ANULADA |  | = modelo A P1 63 |
 | 67 | VI.8 (o VI.2) | vigente | d |  | = modelo A P1 67 |
-| 68 | VI.8 | vigente | c |  | = modelo A P1 68 |
+| 68 | VI.8 | fuera de temario (programa 2026) | c |  | = modelo A P1 68 |
 | 69 | VI.1 | vigente | b |  | = modelo A P1 70 |
 | 70 | VI.8 (o VI.1) | vigente | b |  | = modelo A P1 69 |
 
@@ -440,10 +442,10 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 64 | VI.7 | vigente | b |  |  |
 | 65 | VI.7 | vigente | b |  |  |
 | 66 | VI.7 | vigente-con-nota | a | Clave oficial discutida: la ayuda de Microsoft («Buscar en Outlook», `content/age-administrativo-c1/sources/otros/ms-outlook-buscar.html`, 17-10-2026) dice que las cadenas de números de menos de cinco dígitos se omiten y que una búsqueda así no obtiene resultados; «9876» no devuelve lo que dice la clave a. |  |
-| 67 | VI.8 | vigente | a |  |  |
+| 67 | VI.8 | fuera de temario (programa 2026) | a |  |  |
 | 68 | VI.8 | vigente | b |  |  |
 | 69 | VI.8 (o VI.1) | vigente | b |  |  |
-| 70 | VI.8 | vigente | a |  |  |
+| 70 | VI.8 | fuera de temario (programa 2026) | a |  |  |
 
 ### Primera parte — preguntas de reserva
 
@@ -602,7 +604,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 66 | VI.2 | vigente | b |  |  |
 | 67 | VI.5 | vigente | c |  |  |
 | 68 | VI.7 | vigente | b |  |  |
-| 69 | VI.8 | vigente | b |  |  |
+| 69 | VI.8 | fuera de temario (programa 2026) | b |  |  |
 | 70 | VI.8 | anulada | ANULADA |  |  |
 
 ### Primera parte — preguntas de reserva
@@ -762,7 +764,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 66 | VI.2 | vigente | b |  | = modelo A P1 66 |
 | 67 | VI.5 | vigente | c |  | = modelo A P1 67 |
 | 68 | VI.7 | vigente | b |  | = modelo A P1 68 |
-| 69 | VI.8 | vigente | b |  | = modelo A P1 69 |
+| 69 | VI.8 | fuera de temario (programa 2026) | b |  | = modelo A P1 69 |
 | 70 | VI.8 | anulada | ANULADA |  | = modelo A P1 70 |
 
 ### Primera parte — preguntas de reserva
@@ -900,7 +902,7 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 44 | VI.1 | vigente | a |  |  |
 | 45 | VI.1 (o VI.6) | vigente | b |  |  |
 | 46 | VI.6 | vigente | d |  |  |
-| 47 | VI.8 | vigente | b |  |  |
+| 47 | VI.8 | fuera de temario (programa 2026) | b |  |  |
 | 48 | VI.2 | vigente-con-nota | d | Clave oficial discutida: la ayuda de Microsoft («Administrar la configuración de idioma y distribución del teclado/entrada en Windows», `content/age-administrativo-c1/sources/otros/ms-win-idioma.html`, 17-10-2026) dice, para instalar la voz de un idioma: «Asegúrese de que el idioma en el que se va a usar la voz está establecido como idioma para mostrar». La voz sigue al idioma para mostrar; la clave d dice que pueden ser diferentes. |  |
 | 49 | VI.2 | función retirada | d |  | Las apps Correo y Contactos que cita la respuesta se retiraron el 31-12-2024 y las sustituye el nuevo Outlook para Windows. |
 | 50 | VI.1 | vigente | c |  |  |
@@ -1080,10 +1082,10 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 63 | VI.7 | anulada | ANULADA |  |  |
 | 64 | VI.7 | vigente | c |  |  |
 | 65 | VI.7 | vigente | c |  |  |
-| 66 | VI.8 | vigente | b |  |  |
+| 66 | VI.8 | fuera de temario (programa 2026) | b |  |  |
 | 67 | VI.6 | vigente | a |  |  |
 | 68 | VI.7 | vigente | a |  |  |
-| 69 | VI.8 | vigente | b |  |  |
+| 69 | VI.8 | fuera de temario (programa 2026) | b |  |  |
 | 70 | VI.1 | vigente | c |  |  |
 
 ### Primera parte — preguntas de reserva
@@ -1238,13 +1240,13 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 61 | VI.6 | vigente | d |  |  |
 | 62 | VI.6 | vigente-con-nota | a | Clave oficial discutida: «Compactar y reparar base de datos» también está en Archivo > Información, de modo que la opción c también puede ser correcta. |  |
 | 63 | VI.6 | vigente | b |  |  |
-| 64 | VI.8 | vigente | a |  |  |
+| 64 | VI.8 | fuera de temario (programa 2026) | a |  |  |
 | 65 | VI.7 | vigente | a |  |  |
 | 66 | II.3 | vigente | a |  |  |
 | 67 | VI.7 (o VI.8) | vigente | c |  |  |
 | 68 | VI.7 | vigente | d |  |  |
-| 69 | VI.8 | vigente | a |  |  |
-| 70 | VI.8 | vigente | d |  |  |
+| 69 | VI.8 | fuera de temario (programa 2026) | a |  |  |
+| 70 | VI.8 | fuera de temario (programa 2026) | d |  |  |
 
 ### Primera parte — preguntas de reserva
 
@@ -1402,9 +1404,9 @@ Currency audit 2026-11 (2026-11-05): RDL 31/2026 (BOE-A-2026-21872) changes LGSS
 | 65 | VI.8 | vigente | c |  |  |
 | 66 | VI.8 | vigente | d |  |  |
 | 67 | VI.8 | vigente | c |  |  |
-| 68 | VI.8 | vigente | c |  |  |
+| 68 | VI.8 | fuera de temario (programa 2026) | c |  |  |
 | 69 | VI.8 (o VI.7) | vigente | d |  |  |
-| 70 | VI.8 | vigente | d |  |  |
+| 70 | VI.8 | fuera de temario (programa 2026) | d |  |  |
 
 ### Primera parte — preguntas de reserva
 

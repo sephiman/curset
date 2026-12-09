@@ -125,7 +125,7 @@ def test_the_simulacro_draws_30_from_bloque_i_and_30_generated_with_5_reserve_la
     registry: CourseRegistry,
 ) -> None:
     preset = _preset(registry, "simulacro")
-    assert (preset.time_limit_minutes, preset.pause) == (90, "never")
+    assert (preset.time_limit_minutes, preset.pause) == (110, "never")
     part_1, part_2 = preset.parts
     assert counted_questions(registry, part_1, None) == 60
     assert counted_questions(registry, part_2, None) == 50
@@ -176,16 +176,16 @@ def test_the_psicotecnicos_preset_is_30_generated_items_timed_as_the_part_share(
     registry: CourseRegistry,
 ) -> None:
     preset = _preset(registry, "psicotecnicos")
-    assert preset.time_limit_minutes == 25
+    assert preset.time_limit_minutes == 30
     (part,) = preset.parts
     assert counted_questions(registry, part, None) == 30
     assert part.scoring is None
 
 
-def test_the_parts_alone_get_their_share_of_the_90_minutes(registry: CourseRegistry) -> None:
-    assert _preset(registry, "parte-1").time_limit_minutes == 49
-    assert _preset(registry, "parte-2").time_limit_minutes == 41
-    assert 49 + 41 == 90
+def test_the_parts_alone_get_their_share_of_the_110_minutes(registry: CourseRegistry) -> None:
+    assert _preset(registry, "parte-1").time_limit_minutes == 60
+    assert _preset(registry, "parte-2").time_limit_minutes == 50
+    assert 60 + 50 == 110
 
 
 def test_bloque_and_tema_are_parametric_over_the_bloques_and_the_temas(registry: CourseRegistry) -> None:
@@ -388,7 +388,7 @@ async def test_part_2_is_graded_from_exactly_the_part_1_cut_and_not_a_third_belo
         assert part_2["reason"] == "previous-part-not-passed"
 
 
-async def test_a_sitting_is_submitted_when_the_90_minutes_run_out(c2_client: AsyncClient) -> None:
+async def test_a_sitting_is_submitted_when_the_110_minutes_run_out(c2_client: AsyncClient) -> None:
     await _sign_up(c2_client, "c2_times_out")
     exam = (await c2_client.post(f"{API}/exams", json={"presetId": "simulacro"})).json()
     attempt_id = exam["questions"][0]["attemptId"]
@@ -399,10 +399,10 @@ async def test_a_sitting_is_submitted_when_the_90_minutes_run_out(c2_client: Asy
         await session.execute(
             update(ExamSession)
             .where(ExamSession.id == exam_uuid)
-            .values(created_at=ExamSession.created_at - timedelta(minutes=89, seconds=30))
+            .values(created_at=ExamSession.created_at - timedelta(minutes=109, seconds=30))
         )
         await session.commit()
-    # Still inside the 90 minutes.
+    # Still inside the 110 minutes.
     assert await _answer(c2_client, exam, attempt_id, "a") in (204, 400)
 
     async with get_sessionmaker()() as session:
@@ -430,7 +430,7 @@ async def test_the_exam_list_offers_the_presets_and_the_sitting_never_pauses(c2_
     by_id = {p["id"]: p for p in presets}
     assert {"simulacro", "parte-1", "parte-2", "psicotecnicos", "bloque", "tema"} <= set(by_id)
     assert by_id["simulacro"]["pause"] == "never"
-    assert by_id["simulacro"]["timeLimitMinutes"] == 90
+    assert by_id["simulacro"]["timeLimitMinutes"] == 110
 
 
 async def test_the_print_endpoint_regenerates_the_same_paper_from_its_seed(c2_client: AsyncClient) -> None:
@@ -439,6 +439,6 @@ async def test_the_print_endpoint_regenerates_the_same_paper_from_its_seed(c2_cl
     again = (await c2_client.get(f"{API}/exams/presets/simulacro/print?seed=11")).json()
     assert first == again
     assert first["seed"] == 11
-    assert first["timeLimitMinutes"] == 90
+    assert first["timeLimitMinutes"] == 110
     generated = [q for q in first["parts"][0]["questions"] if q["id"].startswith("gen:")]
     assert len(generated) == 30

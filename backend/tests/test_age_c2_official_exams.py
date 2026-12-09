@@ -106,11 +106,12 @@ def test_no_excluded_ledger_row_is_present(exam: Exam) -> None:
     assert len(tags) + len(excluded) == 120
 
 
-def test_variants_follow_questionnaire_order_with_consecutive_ids(exam: Exam) -> None:
+def test_variants_follow_questionnaire_order_with_ids_that_keep_their_gaps(exam: Exam) -> None:
     included = [tag_of(r) for r in ledger().exams[exam.code] if r.estado in ("vigente", "vigente-con-nota")]
     variants = config(exam.slug).variants
     assert [v.tags[1] for v in variants] == included
-    assert [v.id for v in variants] == [f"q{n:03d}" for n in range(1, len(variants) + 1)]
+    numbers = [int(v.id.removeprefix("q")) for v in variants]
+    assert numbers == sorted(set(numbers))  # ids keep the gaps left by withdrawn questions
 
 
 def test_only_vigente_con_nota_questions_carry_an_explanation(exam: Exam) -> None:

@@ -34,9 +34,9 @@ requirements); method as C1's R1 (`docs/age-round-1-handoff.md`).
 All 77 entries shared with C1 point at byte-identical files (sha256 checked per file; the other 4 are C2-only). For the shared norms, every currency field now matches C1's post-audit `normativa.yaml`:
 
 - **Ley 4/2026 applied** (in force 23-10-2026): `cambios_aplicados` added, with C1's fields and precept lists, to LBRL (DF 3), Ley 16/1985 (DF 4), TREBEP (DF 11), LGSS (DF 12), RDL 1/2013 (artículo primero) and Ley 39/2006 (artículo segundo y DA 3). Their `version_vigente` notes now read «el fichero trae integrada la redacción … es el texto vigente». The DF numbers were checked in this course's copy of the Ley 4/2026. The Ley 4/2026 entry's note says its changes are in `cambios_aplicados`. The header documents the field.
-- **RDL 31/2026 in force since 21-10-2026, convalidación pending.** RDL 4/2000, RDL 670/1987 and LGSS carry C1's notes, «sin convalidación del Congreso (art. 86.2 CE) en boe.es el 2026-11-05: si se deroga, estos preceptos vuelven a la redacción anterior», without C1's «se conserva el fichero anterior» (this course has no earlier file). Their `amended_2025_2026` lines and `cambios_pendientes` now carry C1's exact precepts and modifying provisions.
+- **RDL 31/2026 in force since 21-10-2026, convalidación pending.** RDL 4/2000, RDL 670/1987 and LGSS carry C1's notes, «sin convalidación del Congreso (art. 86.2 CE) en boe.es el 2026-11-05: si se deroga, estos preceptos vuelven a la redacción anterior», without C1's «se conserva el fichero anterior» (this course has no earlier file). Their `amended_2025_2026` lines and `cambios_pendientes` now carry C1's exact precepts and modifying provisions. **Closed 2026-12-08:** RDL 31/2026 convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292).
 - **`version_vigente` of RDL 4/2000 and LGSS** was «sin comprobar». It now says what the files show. I checked this course's copies: the «Téngase en cuenta…» notice with «Redacción anterior» sits under RDL 4/2000 art. 19.1 and under LGSS arts. 144.4, 169.1.a), 171, 172, 173.1 and 309.1.
-- **Not re-checked this round:** whether the Congreso has convalidated RDL 31/2026 since 2026-11-05 (the 30-working-day window ends about 04-12-2026).
+- **Not re-checked this round:** whether the Congreso has convalidated RDL 31/2026 since 2026-11-05 (the 30-working-day window ends about 04-12-2026). **Closed 2026-12-08:** RDL 31/2026 convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292).
 
 ### Pending changes (`cambios_pendientes`)
 
@@ -140,6 +140,6 @@ It also noted that «colmena» counts as a group of animals only through its thi
 - **Psicotécnico batch.** Open decision 1 of the requirements: the index proposes the 13 recurring types first.
 - **Glyph and accent:** the identity round (R2.2).
 - **Exam presets:** after the bank (R3) and section L (generated items in a part).
-- **RDL 31/2026:** check convalidación or derogation before about 04-12-2026; if derogated, the three Seguridad Social entries revert.
+- **RDL 31/2026:** check convalidación or derogation before about 04-12-2026; if derogated, the three Seguridad Social entries revert. **Closed 2026-12-08:** RDL 31/2026 convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292).
 - **I.15:** decide whether CE (art. 134) is tagged I.15.
 - **Unchanged from R0a:** the source for «Grupos de envío y recepción»; the 26 Microsoft pages marked «live check pending (403 on 2026-11-05)»; the «Etiqueta actual» and Word-shortcut checks on a Spanish-locale Windows 11.

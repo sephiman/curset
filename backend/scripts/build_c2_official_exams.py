@@ -23,6 +23,7 @@ from scripts.c2_official_exam_tables import (  # noqa: E402
     PrintedTable,
     Row,
 )
+from scripts.official_ids import C2_IDS_PATH, load_ids, stable_id  # noqa: E402
 
 REPO_ROOT = _BACKEND.parent
 CONTENT_DIR = REPO_ROOT / "content" / "age-auxiliar-c2"
@@ -340,12 +341,19 @@ def build_exam(exam: Exam, ledger: Ledger) -> dict[str, object]:
     questions = parse_pdf(exam)
     tables = tables_by_question(exam, ledger)
     variants: list[dict[str, object]] = []
+    ids = load_ids(C2_IDS_PATH)
     for row in rows:
         if not row.included:
             continue
         key = (row.section, row.number)
         variants.append(
-            variant_payload(f"q{len(variants) + 1:03d}", row, exam.code, questions[key], tables.get(key))
+            variant_payload(
+                stable_id(ids, exam.code, row.section, row.number),
+                row,
+                exam.code,
+                questions[key],
+                tables.get(key),
+            )
         )
     return {"type": "quiz", "shuffle": False, "variants": variants}
 

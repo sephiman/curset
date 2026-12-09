@@ -80,7 +80,7 @@ Pages fetched (all answered HTTP 200 to an automated request):
   - Three norms the C2 exams cite and C1 lacks: RD 210/2024 (estructura del MTDFP; 2025 part 2 reserve 4), Orden TDF/379/2024 (directivos públicos profesionales; 2024 part 1, 29), Orden PCM/1382/2021 (REG-AGE; 2024 part 2, 9).
 - **C1 is now out of date for those three norms**, and its `cambios_pendientes` for Ley 4/2026 (effective 23-10-2026) have passed. Not touched (C1 is read-only for this round); a C1 currency audit should pick them up.
 - **Cambio-pendiente (4 entries):** Reglamento del Congreso art. 23 (XVI legislatura); RD 366/2007 art. 13 (RD 707/2026, from 02-01-2027); LGSS arts. 144.4, 169.1.a), 171, 172 and 173.1 (from 01-12-2026) and art. 309 (from 01-01-2027); RDL 4/2000 art. 19.1 (from 01-12-2026, per the boe.es analysis). For the RDL 31/2026 entries I did not check whether the consolidated PDF already shows the future wording; `version_vigente.note` says so.
-- **RDL 31/2026 needs convalidación** by the Congreso (art. 86.2 CE) within 30 working days of 21-10-2026. If it is derogated, the three Seguridad Social entries revert.
+- **RDL 31/2026 needs convalidación** by the Congreso (art. 86.2 CE) within 30 working days of 21-10-2026. If it is derogated, the three Seguridad Social entries revert. **Closed 2026-12-08:** RDL 31/2026 convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292).
 
 ### Norms not verified or not located
 

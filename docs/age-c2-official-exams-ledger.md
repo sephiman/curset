@@ -24,19 +24,21 @@ Status was checked against the consolidated texts in `content/age-auxiliar-c2/so
 
 | Questionnaire | Questions | vigente | vigente-con-nota | anulada | norma modificada | función retirada | dudosa | fuera de temario |
 |---|---|---|---|---|---|---|---|---|
-| conv2025_A | 120 | 118 | 0 | 1 | 1 | 0 | 0 | 0 |
-| conv2025_B | 120 | 118 | 0 | 1 | 1 | 0 | 0 | 0 |
-| conv2024_A | 120 | 116 | 2 | 1 | 0 | 0 | 1 | 0 |
-| conv2024_B | 120 | 116 | 2 | 1 | 0 | 0 | 1 | 0 |
-| conv2024_X | 120 | 110 | 7 | 1 | 0 | 1 | 1 | 0 |
-| conv2022 | 120 | 112 | 3 | 3 | 1 | 0 | 1 | 0 |
-| conv2020 | 120 | 113 | 3 | 2 | 0 | 2 | 0 | 0 |
-| conv2020_X | 120 | 112 | 2 | 2 | 1 | 3 | 0 | 0 |
-| **Total** | 960 | 915 | 19 | 12 | 4 | 6 | 4 | 0 |
+| conv2025_A | 120 | 114 | 0 | 1 | 1 | 0 | 0 | 4 |
+| conv2025_B | 120 | 114 | 0 | 1 | 1 | 0 | 0 | 4 |
+| conv2024_A | 120 | 112 | 2 | 1 | 0 | 0 | 1 | 4 |
+| conv2024_B | 120 | 112 | 2 | 1 | 0 | 0 | 1 | 4 |
+| conv2024_X | 120 | 106 | 7 | 1 | 0 | 1 | 1 | 4 |
+| conv2022 | 120 | 107 | 3 | 3 | 1 | 0 | 1 | 5 |
+| conv2020 | 120 | 108 | 3 | 2 | 0 | 2 | 0 | 5 |
+| conv2020_X | 120 | 109 | 2 | 2 | 1 | 3 | 0 | 3 |
+| **Total** | 960 | 877 | 19 | 12 | 4 | 6 | 4 | 38 |
 
 Distinct questions (modelo B not counted): 720. vigente 681, vigente-con-nota 17, anulada 10, norma modificada 3, función retirada 6, dudosa 3, fuera de temario 0.
 
 Modelo B repeats modelo A in a different order; its rows duplicate modelo A's classification and only the number and key letter change.
+
+Round OEP 2026 (2026-12-08): 38 questions on topics that left the programme with BOE-A-2026-24839 (II.6, II.10 and II.12: the same four topics) got the status `fuera de temario (programa 2026)` and left the official sets; the Summary counts above include them. Classified by an opus judge per question (verdicts in `docs/_work/oep2026/official-*.verdict.json`).
 
 ## Excluded and noted questions (distinct)
 
@@ -201,7 +203,7 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 35 | II.9 | vigente | c |  | Modelo B: P2 37. |
 | 36 | II.9 | vigente | c |  | Modelo B: P2 36. |
 | 37 | II.9 | vigente | a |  | Modelo B: P2 35. |
-| 38 | II.10 | vigente | a |  | Modelo B: P2 40. |
+| 38 | II.10 | fuera de temario (programa 2026) | a |  | Modelo B: P2 40. |
 | 39 | II.10 | vigente | c |  | Modelo B: P2 39. |
 | 40 | II.10 | vigente | c |  | Modelo B: P2 38. |
 | 41 | II.10 | vigente | a |  | Modelo B: P2 42. |
@@ -211,9 +213,9 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 45 | II.11 | vigente | b |  | Modelo B: P2 46. |
 | 46 | II.11 | vigente | b |  | Modelo B: P2 44. |
 | 47 | II.11 | vigente | a |  | Modelo B: P2 49. |
-| 48 | II.12 (o II.5) | vigente | b |  | Modelo B: P2 50. |
-| 49 | II.12 | vigente | a |  | Modelo B: P2 48. Errata del parse: el ctx «2025 - AUX-L- MODELO A Página 13 de 14» es la cabecera de página, no texto de la pregunta. |
-| 50 | II.12 | vigente | d |  | Modelo B: P2 47. |
+| 48 | II.12 (o II.5) | fuera de temario (programa 2026) | b |  | Modelo B: P2 50. |
+| 49 | II.12 | fuera de temario (programa 2026) | a |  | Modelo B: P2 48. Errata del parse: el ctx «2025 - AUX-L- MODELO A Página 13 de 14» es la cabecera de página, no texto de la pregunta. |
+| 50 | II.12 | fuera de temario (programa 2026) | d |  | Modelo B: P2 47. |
 
 ### Segunda parte — preguntas de reserva
 
@@ -348,17 +350,17 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 37 | II.9 | vigente | c |  | = modelo A P2 35. |
 | 38 | II.10 | vigente | c |  | = modelo A P2 40. |
 | 39 | II.10 | vigente | c |  | = modelo A P2 39. |
-| 40 | II.10 | vigente | a |  | = modelo A P2 38. |
+| 40 | II.10 | fuera de temario (programa 2026) | a |  | = modelo A P2 38. |
 | 41 | II.11 | vigente | c |  | = modelo A P2 43. Clave válida en Outlook clásico. |
 | 42 | II.10 | vigente | a |  | = modelo A P2 41. |
 | 43 | II.10 | vigente | d |  | = modelo A P2 42. |
 | 44 | II.11 | vigente | b |  | = modelo A P2 46. |
 | 45 | II.11 | vigente | a |  | = modelo A P2 44. |
 | 46 | II.11 | vigente | b |  | = modelo A P2 45. |
-| 47 | II.12 | vigente | d |  | = modelo A P2 50. |
-| 48 | II.12 | vigente | a |  | = modelo A P2 49. Errata del parse: el ctx «2025 - AUX-L- MODELO A Página 13 de 14» es la cabecera de página, no texto de la pregunta. |
+| 47 | II.12 | fuera de temario (programa 2026) | d |  | = modelo A P2 50. |
+| 48 | II.12 | fuera de temario (programa 2026) | a |  | = modelo A P2 49. Errata del parse: el ctx «2025 - AUX-L- MODELO A Página 13 de 14» es la cabecera de página, no texto de la pregunta. |
 | 49 | II.11 | vigente | a |  | = modelo A P2 47. |
-| 50 | II.12 (o II.5) | vigente | b |  | = modelo A P2 48. |
+| 50 | II.12 (o II.5) | fuera de temario (programa 2026) | b |  | = modelo A P2 48. |
 
 ### Segunda parte — preguntas de reserva
 
@@ -496,14 +498,14 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 40 | II.10 | vigente | d |  | Modelo B: P2 42. |
 | 41 | II.11 | vigente | c |  | Modelo B: P2 38. Clave válida en Outlook clásico. |
 | 42 | II.10 | vigente | a |  | Modelo B: P2 41. |
-| 43 | II.12 | vigente | d |  | Modelo B: P2 45. |
+| 43 | II.12 | fuera de temario (programa 2026) | d |  | Modelo B: P2 45. |
 | 44 | II.11 | vigente | c |  | Modelo B: P2 44. Clave válida en Outlook clásico (ámbito «Buzón actual»). |
 | 45 | II.11 | vigente | c |  | Modelo B: P2 43. Clave válida en Outlook clásico. |
-| 46 | II.12 (o II.5) | vigente | a |  | Modelo B: P2 46. |
+| 46 | II.12 (o II.5) | fuera de temario (programa 2026) | a |  | Modelo B: P2 46. |
 | 47 | II.5 (o II.12) | vigente | c |  | Modelo B: P2 48. |
 | 48 | II.6 | vigente | d |  | Modelo B: P2 50. |
-| 49 | II.12 | vigente | a |  | Modelo B: P2 49. |
-| 50 | II.12 (o II.4) | vigente | c |  | Modelo B: P2 47. |
+| 49 | II.12 | fuera de temario (programa 2026) | a |  | Modelo B: P2 49. |
+| 50 | II.12 (o II.4) | fuera de temario (programa 2026) | c |  | Modelo B: P2 47. |
 
 ### Segunda parte — preguntas de reserva
 
@@ -643,11 +645,11 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 42 | II.10 | vigente | d |  | = modelo A P2 40. |
 | 43 | II.11 | vigente | c |  | = modelo A P2 45. Clave válida en Outlook clásico. |
 | 44 | II.11 | vigente | c |  | = modelo A P2 44. Clave válida en Outlook clásico (ámbito «Buzón actual»). |
-| 45 | II.12 | vigente | d |  | = modelo A P2 43. |
-| 46 | II.12 (o II.5) | vigente | a |  | = modelo A P2 46. |
-| 47 | II.12 (o II.4) | vigente | c |  | = modelo A P2 50. |
+| 45 | II.12 | fuera de temario (programa 2026) | d |  | = modelo A P2 43. |
+| 46 | II.12 (o II.5) | fuera de temario (programa 2026) | a |  | = modelo A P2 46. |
+| 47 | II.12 (o II.4) | fuera de temario (programa 2026) | c |  | = modelo A P2 50. |
 | 48 | II.5 (o II.12) | vigente | c |  | = modelo A P2 47. |
-| 49 | II.12 | vigente | a |  | = modelo A P2 49. |
+| 49 | II.12 | fuera de temario (programa 2026) | a |  | = modelo A P2 49. |
 | 50 | II.6 | vigente | d |  | = modelo A P2 48. |
 
 ### Segunda parte — preguntas de reserva
@@ -788,12 +790,12 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 42 | II.7 | vigente-con-nota | a |  | Etiqueta actual: «Herramientas de Windows» (en Windows 10, «Herramientas administrativas»). |
 | 43 | II.7 | vigente | d |  |  |
 | 44 | II.12 | vigente | a |  |  |
-| 45 | II.12 | vigente | c |  |  |
-| 46 | II.12 | vigente | b |  |  |
+| 45 | II.12 | fuera de temario (programa 2026) | c |  |  |
+| 46 | II.12 | fuera de temario (programa 2026) | b |  |  |
 | 47 | II.12 | vigente | b |  |  |
 | 48 | II.12 | anulada | Anulada |  | Anulada en la plantilla definitiva. La misma pregunta (Apache) sale en 2024-P2-49 con clave válida. |
-| 49 | II.12 | vigente | b |  |  |
-| 50 | II.12 | vigente | c |  |  |
+| 49 | II.12 | fuera de temario (programa 2026) | b |  |  |
+| 50 | II.12 | fuera de temario (programa 2026) | c |  |  |
 
 ### Segunda parte — preguntas de reserva
 
@@ -908,16 +910,16 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 17 | II.12 (o II.6) | vigente | d |  | Internet Explorer se retiró el 15-06-2022; Microsoft Edge es el navegador integrado de Windows 11. La clave sigue siendo cierta. |
 | 18 | II.7 | vigente | c |  | Posible: en Windows 11 «Restaurar versiones anteriores» solo aparece en «Mostrar más opciones» (menú contextual clásico); también está en Propiedades > Versiones anteriores. |
 | 19 | II.7 | vigente | b |  |  |
-| 20 | II.12 (o II.5) | vigente | a |  |  |
+| 20 | II.12 (o II.5) | fuera de temario (programa 2026) | a |  |  |
 | 21 | II.7 (o II.6) | vigente | a |  |  |
 | 22 | II.7 (o II.6) | vigente | d |  |  |
 | 23 | II.7 | vigente | a |  |  |
 | 24 | II.7 | vigente | a |  |  |
 | 25 | II.7 | vigente | c |  | Posible: en Windows 11 la limpieza se hace también desde Configuración > Sistema > Almacenamiento (Archivos temporales, Sensor de almacenamiento); el Liberador de espacio en disco sigue incluido. |
-| 26 | II.12 | vigente | a |  | La clave describe una dirección IPv4; una IPv6 tiene ocho grupos hexadecimales separados por dos puntos. |
-| 27 | II.12 (o II.5) | vigente | b |  |  |
+| 26 | II.12 | fuera de temario (programa 2026) | a |  | La clave describe una dirección IPv4; una IPv6 tiene ocho grupos hexadecimales separados por dos puntos. |
+| 27 | II.12 (o II.5) | fuera de temario (programa 2026) | b |  |  |
 | 28 | II.12 (o II.11) | vigente | a |  | El enunciado es impreciso («servidores remotos de archivos»), pero IMAP es el único protocolo de correo entre las opciones. |
-| 29 | II.12 | vigente | b |  |  |
+| 29 | II.12 | fuera de temario (programa 2026) | b |  |  |
 | 30 | II.12 | vigente | d |  |  |
 | 31 | II.8 | vigente | a |  |  |
 | 32 | II.8 | vigente | b |  |  |
@@ -947,7 +949,7 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 1 | II.3 | vigente | a |  |  |
 | 2 | II.5 (o II.7) | vigente | d |  |  |
 | 3 | II.12 | anulada | Anulada |  | Anulada en la plantilla definitiva (motivo no publicado; probablemente porque la opción esperada escribe «ICPM» por ICMP). |
-| 4 | II.12 | vigente | d |  |  |
+| 4 | II.12 | fuera de temario (programa 2026) | d |  |  |
 | 5 | II.9 | vigente | d |  |  |
 
 ## conv2020 — OEP 2020 — ejercicio único (programa anterior)
@@ -1065,7 +1067,7 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 29 | II.9 | vigente | b |  |  |
 | 30 | II.9 | vigente | c |  |  |
 | 31 | II.10 | vigente | c |  |  |
-| 32 | II.10 | vigente | a |  |  |
+| 32 | II.10 | fuera de temario (programa 2026) | a |  |  |
 | 33 | II.10 | vigente | d |  |  |
 | 34 | II.10 | vigente | a |  |  |
 | 35 | II.10 | vigente | c |  |  |
@@ -1077,19 +1079,19 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 41 | II.11 | vigente | b |  |  |
 | 42 | II.11 | vigente | b |  | Posible: solo Outlook clásico. |
 | 43 | II.11 | vigente | a |  |  |
-| 44 | II.12 | vigente | d |  |  |
+| 44 | II.12 | fuera de temario (programa 2026) | d |  |  |
 | 45 | II.5 (o II.12) | vigente | a |  |  |
-| 46 | II.12 | vigente | a |  |  |
+| 46 | II.12 | fuera de temario (programa 2026) | a |  |  |
 | 47 | II.4 (o II.1) | vigente | d |  | La Directiva (UE) 2016/2102 no está en normativa.yaml; la transpone el RD 1112/2018, cuyo art. 1.2 recoge la misma definición. |
 | 48 | II.12 | vigente | a |  |  |
-| 49 | II.12 | vigente | a |  |  |
+| 49 | II.12 | fuera de temario (programa 2026) | a |  |  |
 | 50 | II.4 (o I.11) | vigente | a |  |  |
 
 ### Segunda parte — preguntas de reserva
 
 | Nº | Tema / tipo | Estado | Clave | Nota de clave | Nota |
 |---|---|---|---|---|---|
-| 1 | II.12 | vigente | c |  |  |
+| 1 | II.12 | fuera de temario (programa 2026) | c |  |  |
 | 2 | II.9 | vigente | a |  |  |
 | 3 | II.8 | vigente | d |  |  |
 | 4 | II.5 | vigente | c |  |  |
@@ -1197,7 +1199,7 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 16 | II.11 | vigente | d |  | Posible: en Outlook clásico de Microsoft 365 los módulos se muestran en la barra de aplicaciones de la izquierda y el cuadro «Opciones de navegación» puede no estar disponible. |
 | 17 | II.11 | vigente | a |  | Posible: Propiedades del mensaje solo en Outlook clásico. |
 | 18 | II.11 | vigente | a |  |  |
-| 19 | II.12 | vigente | b |  |  |
+| 19 | II.12 | fuera de temario (programa 2026) | b |  |  |
 | 20 | II.2 | vigente | b |  |  |
 | 21 | II.2 | vigente | a |  |  |
 | 22 | II.2 | vigente | d |  |  |
@@ -1226,8 +1228,8 @@ Modelo B repeats modelo A in a different order; its rows duplicate modelo A's cl
 | 45 | II.11 | vigente | b |  | Posible: válido en Outlook clásico; en el nuevo Outlook va en Configuración > Correo > Correo no deseado. |
 | 46 | II.11 | vigente | d |  | Posible: «Limpiar» solo existe en Outlook clásico. |
 | 47 | II.11 | vigente | c |  |  |
-| 48 | II.12 | vigente | b |  |  |
-| 49 | II.12 | vigente | b |  |  |
+| 48 | II.12 | fuera de temario (programa 2026) | b |  |  |
+| 49 | II.12 | fuera de temario (programa 2026) | b |  |  |
 | 50 | II.12 | vigente | c |  |  |
 
 ### Segunda parte — preguntas de reserva

@@ -196,6 +196,8 @@ class AttemptReviewResponse(BaseModel):
     lessonLink: LessonLinkOut | None = None
     excerpt: ExcerptOut | None = None
     noExcerpt: NoExcerptOut | None = None
+    withdrawn: bool = False
+    withdrawnNote: str | None = None
 
     @classmethod
     def build(
@@ -221,6 +223,8 @@ class AttemptReviewResponse(BaseModel):
             lessonLink=LessonLinkOut.build(link),
             excerpt=ExcerptOut.build(excerpt),
             noExcerpt=missing_reason(excerpt),
+            withdrawn=review.withdrawn_note is not None,
+            withdrawnNote=review.withdrawn_note,
         )
 
 

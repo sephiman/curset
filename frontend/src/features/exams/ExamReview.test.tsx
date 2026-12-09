@@ -209,6 +209,17 @@ describe("the results page of a scored exam", () => {
     expect(host.querySelectorAll("table[class*='min-w-full'] tbody tr")).toHaveLength(2);
   });
 
+  it("shows the note of a withdrawn question in place of its solution", () => {
+    const note = "Pregunta retirada: fuera del programa 2026";
+    exam = {
+      ...SIMULACRO,
+      questions: [question(0, { withdrawn: true, withdrawnNote: note, explanation: "Stays hidden." })],
+    };
+    render();
+    expect(host.querySelector("[role='note']")).toHaveTextContent(note);
+    expect(host.textContent).not.toContain("Stays hidden.");
+  });
+
   it("shows per-question time on review question cards", () => {
     render();
     expect(host.textContent).toContain("00:45");

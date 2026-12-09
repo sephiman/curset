@@ -4192,26 +4192,7 @@ pendiente: Ley 4/2026 / RD 813/2026» sentences in Normativa blocks. Wording unc
 - Glossary `g-plantilla`: now two Word desktop facts (Normal.dotm; «Ubicación predeterminada de plantillas
   personales»); no general definition, for want of a live-checked page that gives one.
 
-**Open item — RDL 31/2026 convalidación pendiente, plazo ~2026-12-04** (art. 86.2 CE: 30 días hábiles desde la
-publicación, 21-10-2026; boe.es shows no convalidación on 2026-11-05). The course keeps the RDL 31/2026 text as in force.
-If the Congreso does not convalidate it (derogación published in the BOE), the December audit reverts exactly this, in
-one step; the pre-audit text of every file below is in commit `bc6d8c3`:
-- `es/lessons/m04-l09.md`: the paragraph under «Cuidado de menores afectados por cáncer u otra enfermedad grave»
-  (arts. 190.1, 190.3, 192.1 LGSS: «ingreso hospitalario o situación asimilada», «hospitalización o tratamiento y de
-  cuidado», the extension beyond 26, the 50 % each for simultaneous enjoyment) back to its `bc6d8c3` text; the esquema
-  row of art. 192.1 likewise; the IT table row «Situaciones especiales del art. 169.1.a)» (art. 173.1, desde
-  01-12-2026) removed and the sentence «Las situaciones especiales tienen reglas propias (art. 173.1 LGSS).» restored.
-- The two Normativa notes removed: m04-l09 «Cambio pendiente: Real Decreto-ley 31/2026, de 20 de octubre, en vigor el
-  01-12-2026 (arts. 169.1.a), 171, 172 y 173.1)» and m04-l07 «… (art. 19.1)».
-- Bank: drop m04-l09-q077 and restore m04-l09-q025 (delete its `audit-2026-11` line in `bank/bloque-iv/drops.tsv`);
-  re-check blind against the old text the questions verified only against the RDL 31/2026 wording: m04-l09-q039–q044
-  (arts. 190–192) and sp-04 q12, q13 (arts. 172, 173.1).
-- `sources/normativa.yaml`: LGSS, RDL 4/2000, TRLCPE and ET back to their previous files (kept:
-  `…_lgss_2026-10-03.pdf`, `…_trlssfce_2024-12-21.pdf`, `…_trlcpe_2025-01-29.pdf`, `…_et_2026-10-03.pdf`) or to a new
-  boe.es consolidation that records the derogación; the RDL 31/2026 `cambios_pendientes` removed.
-- Rebuild exercises, excerpts (m04-l09-q018 and q022 come off `excerpt-exclusions.yaml`) and goldens.
-If it is convalidated: nothing reverts; on 01-12-2026 drop the «desde 01-12-2026» mark and the two notes, and move the
-01-12-2026 items of `normativa.yaml` to `cambios_aplicados` (LGSS 309.1 stays pending until 01-01-2027).
+**RDL 31/2026 — closed 2026-12-08.** Convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292); nothing reverts. The 01-12-2026 items of both courses' `normativa.yaml` are in `cambios_aplicados` (LGSS 309.1 stays pending until 01-01-2027).
 
 **Other open items (added).** m04-l09 lists no situaciones especiales de IT (coverage); post-election round for I.8
 and the «(hoy: …)» notes.
@@ -4274,6 +4255,8 @@ and 42/2026 (BOE 25-11). The course states them as law in force with no mark. If
 git-ignored; their A1 «before» text is in `docs/_work/c1-audit/a1/part7/Q1.md` and `Q2.md`, and the generated exercises at
 `9a188d24`). Convalidation deadline: art. 86.2 CE (30 días hábiles from publication, as the earlier RDL 31/2026 item counted); recheck boe.es for each from 2026-12-17.
 Coupled files: ET holds both RDL 39 and 42 (revert to the old ET file only if both fall); LCSP holds RDL 39 and 40.
+
+**Closed 2026-12-09:** RDL 38/2026, 39/2026 and 40/2026 were convalidated by Resoluciones of 26-11-2026 (BOE-A-2026-25021, BOE-A-2026-25022 and BOE-A-2026-25023, BOE 28-11-2026): nothing of theirs reverts, and the «recheck from 2026-12-17» above is void for them. **RDL 42/2026 (BOE 25-11-2026) is still unconvalidated** on boe.es on 2026-12-09; deadline 12-01-2027 (30 días hábiles from publication; 13-01-2027 if 07-12 is not a working day). Its revert list below stays live; the ET coupling is gone (RDL 39 is firm).
 
 
 # Revert list — group A (m04-l05; TREBEP arts. 48–49)

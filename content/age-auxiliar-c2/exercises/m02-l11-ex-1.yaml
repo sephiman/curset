@@ -415,3 +415,195 @@ variants:
   difficulty: 1
   tags:
   - "ofimática-menú"
+# anchor: fuente-incibe-glosario-ciberseguridad-pdf
+- id: m02-l12-q084
+  prompt:
+    es: "¿Cuál de las siguientes tareas tiene SMTP frente a los protocolos POP e IMAP, según el glosario de términos de ciberseguridad de INCIBE?"
+  options:
+  - id: a
+    correct: true
+    text:
+      es: "Enviar el correo, mientras que POP o IMAP se emplean para recibirlo"
+  - id: b
+    text:
+      es: "Enviar y recibir el correo, sin necesidad de usar POP ni IMAP"
+  - id: c
+    text:
+      es: "Recibir el correo, mientras que POP o IMAP se emplean para enviarlo"
+  - id: d
+    text:
+      es: "Descargar ficheros del servidor, mientras que POP o IMAP envían el correo"
+  explanation:
+    es: "A SMTP se le dejó la tarea específica de enviar correo, y la recepción se hace con POP o IMAP. Invertir las tareas contradice la página: SMTP envía y POP o IMAP reciben. SMTP tiene limitaciones en la recepción, por lo que se crearon POP e IMAP para recibir. La descarga de ficheros del servidor es la función de FTP, no la de SMTP."
+  citation: "fuente: `incibe-glosario-ciberseguridad.pdf`; «2.18.16. SMTP»"
+  difficulty: 1
+  tags:
+  - "concepto"
+# anchor: fuente-ms-outlook-imap-pop-html
+- id: m02-l12-q219
+  prompt:
+    es: "Según Microsoft, ¿qué método de acceso al correo electrónico es el recomendado cuando hay que comprobar los mensajes desde varios dispositivos?"
+  options:
+  - id: a
+    text:
+      es: "SMTP"
+  - id: b
+    text:
+      es: "POP"
+  - id: c
+    correct: true
+    text:
+      es: "IMAP"
+  - id: d
+    text:
+      es: "FTP"
+  explanation:
+    es: "Microsoft recomienda IMAP cuando se necesita comprobar el correo desde varios dispositivos, como un teléfono, un portátil y una tableta. «POP»: descarga los mensajes al equipo y los elimina del servicio, de modo que solo se puede acceder a ellos desde ese equipo. «SMTP» es el protocolo para enviar correo, según INCIBE, no un método de acceso para varios dispositivos. «FTP» es un servicio de transferencia de ficheros, según INCIBE, y no un método de acceso al correo."
+  citation: "fuente: `ms-outlook-imap-pop.html`; «¿Qué son IMAP y POP?»"
+  difficulty: 1
+  tags:
+  - "concepto"
+# anchor: fuente-ms-outlook-imap-pop-html
+- id: m02-l12-q220
+  prompt:
+    es: "Según Microsoft, ¿qué ocurre con un mensaje de correo electrónico cuando se lee mediante el protocolo IMAP?"
+  options:
+  - id: a
+    text:
+      es: "Se descarga en el equipo y se elimina del servicio de correo"
+  - id: b
+    correct: true
+    text:
+      es: "No se descarga ni se almacena en el equipo: se lee en el servicio"
+  - id: c
+    text:
+      es: "Se descarga en cada dispositivo, que guarda su propia copia"
+  - id: d
+    text:
+      es: "Se almacena en el equipo y sus datos adjuntos se descargan automáticamente"
+  explanation:
+    es: "Con IMAP el mensaje no se descarga ni se almacena en el equipo, sino que se lee en el servicio de correo. «Se descarga en el equipo y se elimina del servicio de correo» es el funcionamiento de POP: descarga los mensajes y los elimina del servicio. «Se descarga en cada dispositivo, que guarda su propia copia» contradice la página: el mensaje no se almacena en el equipo, y por eso se puede leer desde varios dispositivos. «Se almacena en el equipo y sus datos adjuntos se descargan automáticamente»: IMAP no descarga automáticamente los datos adjuntos; solo descarga un mensaje cuando se hace clic en él."
+  citation: "fuente: `ms-outlook-imap-pop.html`; «¿Qué son IMAP y POP?»"
+  difficulty: 1
+  tags:
+  - "comportamiento"
+# anchor: fuente-ms-outlook-imap-pop-html
+- id: m02-l12-q221
+  prompt:
+    es: "¿Qué consecuencia tiene, según Microsoft, que POP elimine del servicio de correo los mensajes ya descargados?"
+  options:
+  - id: a
+    correct: true
+    text:
+      es: "Solo se puede acceder a ellos desde el mismo equipo"
+  - id: b
+    text:
+      es: "Se reenvían automáticamente a los demás dispositivos del usuario"
+  - id: c
+    text:
+      es: "Se conservan en el servicio para el resto de dispositivos"
+  - id: d
+    text:
+      es: "Pueden leerse desde cualquier dispositivo del usuario"
+  explanation:
+    es: "Con POP, tras descargar el correo en el equipo, solo se puede acceder a él desde ese mismo equipo. «Pueden leerse desde cualquier dispositivo del usuario» es la ventaja de IMAP, que deja los mensajes en el servicio. «Se conservan en el servicio para el resto de dispositivos» contradice la página: POP los elimina del servicio de correo. «Se reenvían automáticamente a los demás dispositivos del usuario»: la página dice que, desde otro dispositivo, los mensajes descargados antes no estarán disponibles."
+  citation: "fuente: `ms-outlook-imap-pop.html`; «¿Qué son IMAP y POP?»"
+  difficulty: 1
+  tags:
+  - "comportamiento"
+# anchor: fuente-ms-outlook-imap-pop-html
+- id: m02-l12-q222
+  prompt:
+    es: "Según la página de Microsoft sobre IMAP y POP, ¿dónde se almacena el correo enviado cuando se usa POP?"
+  options:
+  - id: a
+    text:
+      es: "En el equipo y en el servidor a la vez, para leerlo desde otros dispositivos"
+  - id: b
+    correct: true
+    text:
+      es: "Localmente en el PC o el Mac, no en el servidor de correo"
+  - id: c
+    text:
+      es: "En el servicio de correo, accesible desde cualquier dispositivo"
+  - id: d
+    text:
+      es: "En el servidor SMTP del proveedor hasta que lo lee el destinatario"
+  explanation:
+    es: "Con POP el correo enviado se guarda localmente en el PC o Mac, y no en el servidor de correo. «En el servicio de correo, accesible desde cualquier dispositivo» contradice la página: el correo enviado no está en el servidor de correo. «En el servidor SMTP del proveedor hasta que lo lee el destinatario»: SMTP es el protocolo para enviar correo, según INCIBE; la página no dice que el servidor guarde los enviados hasta su lectura. «En el equipo y en el servidor a la vez, para leerlo desde otros dispositivos»: la página dice que se almacena localmente, no en el servidor."
+  citation: "fuente: `ms-outlook-imap-pop.html`; «¿Qué son IMAP y POP?»"
+  difficulty: 1
+  tags:
+  - "comportamiento"
+# anchor: fuente-ms-outlook-imap-pop-html
+- id: m02-l12-q223
+  prompt:
+    es: "¿Qué protocolo se usa para enviar los mensajes en una cuenta de correo configurada con IMAP o con POP, según Microsoft?"
+  options:
+  - id: a
+    text:
+      es: "FTP, con un servidor de ficheros"
+  - id: b
+    text:
+      es: "DNS, con un servidor de nombres"
+  - id: c
+    correct: true
+    text:
+      es: "SMTP, con un servidor de correo saliente"
+  - id: d
+    text:
+      es: "HTTP, con un servidor web"
+  explanation:
+    es: "Microsoft indica un servidor de correo saliente (SMTP) junto al entrante (IMAP o POP). «FTP, con un servidor de ficheros» es un servicio de transferencia de ficheros, según INCIBE. «HTTP, con un servidor web» es el protocolo de navegación web, según INCIBE. «DNS, con un servidor de nombres»: traduce nombres en direcciones IP, según INCIBE."
+  citation: "fuente: `ms-outlook-imap-pop.html`; «¿Qué son IMAP y POP?»"
+  difficulty: 1
+  tags:
+  - "concepto"
+# anchor: fuente-ms-outlook-imap-pop-html
+- id: m02-l12-q224
+  prompt:
+    es: "Según Microsoft, ¿a qué se debe normalmente que una aplicación de correo tenga dificultades para agregar una cuenta de forma automática?"
+  options:
+  - id: a
+    text:
+      es: "A que la cuenta es de correo web, que no admite aplicaciones de correo"
+  - id: b
+    text:
+      es: "A que el proveedor solo permite el envío por SMTP, sin recepción"
+  - id: c
+    text:
+      es: "A que la cuenta está configurada para el acceso IMAP"
+  - id: d
+    correct: true
+    text:
+      es: "A que la cuenta está configurada para el acceso POP"
+  explanation:
+    es: "La aplicación intenta configurar la cuenta con IMAP sin pedir nada, y las dificultades se deben normalmente a que la cuenta usa POP. «A que la cuenta está configurada para el acceso IMAP» es lo que la aplicación intenta por defecto, así que no suele causar el problema. «A que la cuenta es de correo web, que no admite aplicaciones de correo»: la página dice que se pueden agregar cuentas de correo web, como Gmail u Outlook.com, a la aplicación. «A que el proveedor solo permite el envío por SMTP, sin recepción»: SMTP sirve para enviar, y POP o IMAP para recibir; la página no atribuye el problema a SMTP."
+  citation: "fuente: `ms-outlook-imap-pop.html`; «¿Qué son IMAP y POP?»"
+  difficulty: 2
+  tags:
+  - "comportamiento"
+# anchor: fuente-ms-outlook-imap-pop-html
+- id: m02-l12-q225
+  prompt:
+    es: "Si una cuenta de correo usa POP, ¿qué datos debe pedirse al proveedor para configurarla a mano en la aplicación de correo, según Microsoft?"
+  options:
+  - id: a
+    correct: true
+    text:
+      es: "Los nombres del servidor POP y del servidor SMTP"
+  - id: b
+    text:
+      es: "Los nombres del servidor DNS y del servidor DHCP"
+  - id: c
+    text:
+      es: "Los nombres del servidor web y del servidor proxy"
+  - id: d
+    text:
+      es: "Los nombres del servidor IMAP y del servidor FTP"
+  explanation:
+    es: "Microsoft indica averiguar el nombre del servidor POP y del servidor SMTP del proveedor. «Los nombres del servidor DNS y del servidor DHCP» no son servidores de correo: DNS traduce nombres y DHCP asigna direcciones. «Los nombres del servidor IMAP y del servidor FTP»: la cuenta usa POP y no IMAP, y FTP es un servicio de transferencia de ficheros, no de correo. «Los nombres del servidor web y del servidor proxy» no son servidores de correo: el servidor web atiende la navegación y el proxy hace de intermediario hacia Internet."
+  citation: "fuente: `ms-outlook-imap-pop.html`; «¿Qué son IMAP y POP?»"
+  difficulty: 3
+  tags:
+  - "configuración"

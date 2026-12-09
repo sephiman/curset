@@ -315,7 +315,11 @@ export function ExamReview() {
                   {answerText(q, t, letters)}
                 </span>
               </p>
-              {CHART_TYPES.has(q.type) ? (
+              {q.withdrawn ? (
+                <p role="note" className="mt-2 rounded-md bg-amber-50 p-2 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                  {q.withdrawnNote}
+                </p>
+              ) : CHART_TYPES.has(q.type) ? (
                 <ChartExercise type={q.type} payload={q.payload} result={result} hideVerdict={!!q.unanswered} />
               ) : (
                 <SolutionPanel

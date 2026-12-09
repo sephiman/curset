@@ -1,14 +1,14 @@
 # Programa y normas del ejercicio — Cuerpo General Auxiliar de la Administración del Estado, ingreso libre
 
-Fuente: Resolución de 18 de diciembre de 2025, de la Secretaría de Estado de Función Pública, por la que
+Fuente: Resolución de 24 de noviembre de 2026, de la Secretaría de Estado de Función Pública, por la que
 se convocan procesos selectivos para el ingreso y acceso en Cuerpos de la Administración General del
-Estado, y se encarga su realización a la Comisión Permanente de Selección. BOE núm. 306, de 22 de
-diciembre de 2025, Sec. II.B, págs. 170728–170731. Identificador: BOE-A-2025-26262.
-Fichero: `convocatorias/2025-12-22_BOE-A-2025-26262_convocatoria.pdf` (mismo sha256 que la copia del
+Estado, y se encarga su realización a la Comisión Permanente de Selección. BOE núm. 294, de 26 de
+noviembre de 2026, Sec. II.B, págs. 160999–161002. Identificador: BOE-A-2026-24839.
+Fichero: `convocatorias/2026-11-26_BOE-A-2026-24839_convocatoria.pdf` (mismo sha256 que la copia del
 curso C1).
 
 Texto copiado literalmente del PDF del BOE. Solo se han quitado la cabecera y el pie de página
-(«BOLETÍN OFICIAL DEL ESTADO…», «cve: BOE-A-2025-26262», «Verificable en https://www.boe.es») y se han
+(«BOLETÍN OFICIAL DEL ESTADO…», «cve: BOE-A-2026-24839», «Verificable en https://www.boe.es») y se han
 unido las líneas partidas por el salto de página. La ortografía y la puntuación son las del BOE.
 
 Notas de extracción:
@@ -17,14 +17,14 @@ Notas de extracción:
   numerado. Se copia entero; ese párrafo es a la vez el título oficial y la descripción.
 - Los puntos 2.1 y 2.2 remiten al «programa recogido en el punto 5 del presente anexo», pero en el
   Anexo I el programa es el punto 3 y no hay punto 5. Se copia tal cual.
-- En el punto 2.2 el BOE escribe «quedando en ese caso la pregunta cómo no contestada» (con tilde). Se
-  copia tal cual.
 - Versiones de software: el punto 2.2 fija «Windows 11 y Microsoft 365 versión de escritorio» para las
   preguntas del bloque II sobre Windows y Office.
 - El Anexo I no fija las puntuaciones directas mínimas ni la fórmula de transformación: las fija la
   Comisión Permanente de Selección (punto 2.3.2). Para la convocatoria de 2025 están en
   `examenes-oficiales/2026_conv2025_puntuaciones-minimas.pdf` y
   `examenes-oficiales/2026_conv2025_formula-transformacion.pdf`; se copian al final de este fichero.
+- El programa de 2025 (BOE-A-2025-26262) está en `programa-2025.md`; las diferencias están en
+  `docs/age-convocatoria-diff-2026.md`.
 
 ---
 
@@ -36,12 +36,8 @@ Normas específicas de la convocatoria de las pruebas selectivas para el ingreso
 General Auxiliar de la Administración del Estado
 
 1. El número de plazas convocadas en el Cuerpo General Auxiliar de la Administración del Estado por el
-sistema de ingreso libre, código 1146, será de 1.700 plazas, de las que 156 se reservarán para ser
-cubiertas por personas con discapacidad con un grado igual o superior al 33 por ciento.
-
-El total de las plazas convocadas se establece de acuerdo con el Real Decreto 651/2025, de 15 de julio,
-al que corresponden 1.700 plazas, de las cuales 156 se reservarán para ser cubiertas por personas con
-discapacidad.
+sistema de ingreso libre, código 1146, será de 1.450 plazas, de las que 141 se reservarán para ser
+cubiertas por personas con discapacidad con un grado igual o superior al 33 %.
 
 2. Proceso de selección.
 
@@ -50,8 +46,8 @@ continuación se indican, ambas obligatorias y eliminatorias, y que se realizar�
 
 2.1 Primera parte: consistirá en contestar por escrito un cuestionario de un máximo de 60 preguntas.
 
-De éstas, 30 versarán sobre las materias previstas en el bloque I del programa recogido en el punto 5
-del presente anexo, y 30 serán de carácter psicotécnico dirigidas a evaluar aptitudes administrativas,
+De estas, 30 versarán sobre las materias previstas en el bloque I del programa recogido en el punto 5
+del presente anexo, y 30 serán de carácter psicotécnico, dirigidas a evaluar aptitudes administrativas,
 numéricas o verbales propias de las tareas desempeñadas por el Cuerpo General Auxiliar de la
 Administración del Estado; podrán preverse 5 preguntas adicionales de reserva que serán valoradas, por
 su orden, en el caso de que se anule alguna de las 60 anteriores.
@@ -64,18 +60,18 @@ que se anule alguna de las 50 anteriores.
 Las preguntas sobre el bloque II relacionadas con Windows y Office estarán referidas, en concreto, a
 las siguientes versiones: Windows 11 y Microsoft 365 versión de escritorio.
 
-El tiempo máximo para la realización de este ejercicio será de noventa minutos.
+El tiempo máximo para la realización de este ejercicio será de ciento diez minutos.
 
 El cuestionario de ambas partes estará compuesto por preguntas con respuestas alternativas, de las
-cuales sólo una de ellas será correcta. Para su realización, las personas aspirantes deberán señalar
-en la hoja de examen las opciones de respuesta que estimen válidas de acuerdo con las instrucciones
-que se faciliten. Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará
+cuales solo una de ellas será correcta. Para su realización, las personas aspirantes deberán señalar en
+la hoja de examen las opciones de respuesta que estimen válidas de acuerdo con las instrucciones que se
+faciliten. Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará
 descontando un tercio del valor de una respuesta correcta. Las respuestas en blanco no penalizan.
 
-No se corregirán aquellas respuestas cuyas marcas no hayan sido cumplimentadas según las
-instrucciones que figurarán al dorso de la hoja de respuestas de examen, y que se incluyen como anexo
-XI en esta convocatoria, considerándose cualquier otra marca como no válida y quedando en ese caso la
-pregunta cómo no contestada.
+No se corregirán aquellas respuestas cuyas marcas no hayan sido cumplimentadas según las instrucciones
+que figurarán al dorso de la hoja de respuestas de examen, y que se incluyen como anexo XI en esta
+convocatoria, considerándose cualquier otra marca como no válida, quedando en ese caso la pregunta como
+no contestada.
 
 2.3 Calificación del ejercicio único.
 
@@ -95,13 +91,13 @@ Selección, teniendo en cuenta lo siguiente:
 
 Las puntuaciones directas mínimas que la Comisión Permanente de Selección fije para superar cada parte
 del ejercicio equivaldrán a las calificaciones mínimas necesarias para superarlas. Las puntuaciones
-directas mínimas no podrán ser inferiores al 30 por ciento de la puntuación directa máxima obtenible.
+directas mínimas no podrán ser inferiores al 30 % de la puntuación directa máxima obtenible.
 
 Las puntuaciones directas máximas obtenibles equivaldrán a las calificaciones máximas del ejercicio.
 
 Con el fin de respetar los principios de publicidad, transparencia, objetividad y seguridad jurídica
 que deben regir el acceso al empleo público, el órgano de selección deberá publicar, con anterioridad a
-la realización de la prueba, los criterios de corrección, valoración y superación de aquella, que no
+la realización de la prueba, los criterios de corrección, valoración y superación de aquella que no
 estén expresamente establecidos en las bases de esta convocatoria.
 
 2.3.3 La calificación final de las personas aspirantes vendrá determinada por la calificación obtenida
@@ -115,8 +111,8 @@ correctas obtenidas en la segunda parte; tercero: el mayor número de respuestas
 la primera parte; cuarto: el menor número de contestaciones erróneas realizadas en la segunda parte;
 quinto: el menor número de contestaciones erróneas realizadas en la primera parte.
 
-Por último, se aplicará el orden de actuación de las personas aspirantes indicado en los puntos 8.1 y
-8.2 de las normas comunes.
+Por último, se aplicará el orden de actuación de las personas aspirantes indicado en las normas comunes
+8.1 y 8.2.
 
 ### Norma común 11.1 (legislación aplicable)
 
@@ -143,7 +139,7 @@ superiores. Derechos y deberes fundamentales. Su garantía y suspensión.
 2. El Tribunal Constitucional. La reforma de la Constitución. La Corona: funciones constitucionales del
 Rey. Sucesión y regencia.
 
-3. Las Cortes Generales: composición, atribuciones y funcionamiento del Congreso de los Diputados y
+3. Las Cortes Generales: composición, atribuciones y funcionamiento del Congreso de los Diputados y del
 Senado. El Defensor del Pueblo.
 
 4. El Poder Judicial. El Consejo General del Poder Judicial. El Tribunal Supremo. La organización
@@ -161,7 +157,7 @@ gobierno.
 8. La Administración General del Estado. Órganos centrales. Órganos superiores y órganos directivos.
 Órganos territoriales. Otros órganos administrativos. La Administración del Estado en el exterior.
 
-9. La Organización territorial del Estado. Las Comunidades Autónomas: Constitución y distribución de
+9. La organización territorial del Estado. Las Comunidades Autónomas: Constitución y distribución de
 competencias entre el Estado y las Comunidades Autónomas. La Administración local: entidades que la
 integran. La provincia, el municipio y la isla.
 
@@ -206,11 +202,11 @@ ciudadano. Ventanilla única empresarial. El Punto de Acceso General de la Admin
 Estado.
 
 5. Informática básica: conceptos fundamentales sobre el hardware y el software. Sistemas de
-almacenamiento de datos. Sistemas operativos. Nociones básicas de seguridad informática.
+almacenamiento de datos. Sistemas operativos. Nociones básicas de seguridad de la información.
 
 6. Introducción al sistema operativo: el entorno Windows. Fundamentos. Trabajo en el entorno gráfico de
 Windows: ventanas, iconos, menús contextuales, cuadros de diálogo. El escritorio y sus elementos. El
-menú inicio. Copilot.
+menú inicio.
 
 7. El explorador de Windows. Gestión de carpetas y archivos. Operaciones de búsqueda. Herramientas
 «Este equipo» y «Acceso rápido». Accesorios. Herramientas del sistema.
@@ -224,21 +220,22 @@ Configuración. Introducción y edición de datos. Fórmulas y funciones. Gráfi
 Personalización del entorno de trabajo.
 
 10. Bases de datos: Access 365. Principales funciones y utilidades. Tablas. Consultas. Formularios.
-Informes. Relaciones. Importación, vinculación y exportación de datos.
+Informes. Relaciones.
 
-11. Correo electrónico: Outlook 365. Conceptos elementales y funcionamiento. El entorno de trabajo.
-Enviar, recibir, responder y reenviar mensajes. Creación de mensajes. Reglas de mensaje. Libreta de
-direcciones.
+11. Correo electrónico: Outlook 365. Conceptos elementales y funcionamiento. Crear, enviar, recibir,
+responder y reenviar mensajes. Reglas de mensaje. Libreta de direcciones. Entorno colaborativo:
+Microsoft Teams y OneDrive.
 
-12. La Red Internet: origen, evolución y estado actual. Conceptos elementales sobre protocolos y
-servicios en Internet. Funcionalidades básicas de los navegadores web.
+12. Internet. Funcionalidades básicas de los navegadores web. Asistentes de inteligencia artificial en
+el puesto de trabajo. Uso responsable y riesgos.
 
 ---
 
 Recuento: 2 bloques, 28 temas (I: 16, II: 12).
 
-No se incluye la sección «Cambios entre convocatorias»: las convocatorias de 2024, 2022 y 2020 no están
-en `sources/convocatorias/`.
+Las diferencias entre la convocatoria de 2025 y la de 2026 están en `docs/age-convocatoria-diff-2026.md`;
+el programa de 2025 se conserva en `programa-2025.md`. Las convocatorias de 2024, 2022 y 2020 no están en
+`sources/convocatorias/`.
 
 ---
 

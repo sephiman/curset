@@ -39,6 +39,9 @@ export interface ExamQuestion {
   correctAnswer: unknown;
   solutionSteps: string[];
   explanation: string | null;
+  /** Set on a submitted exam's question the course has since withdrawn: the note shown in place of the solution. */
+  withdrawn?: boolean;
+  withdrawnNote?: string | null;
 }
 
 export interface ExamCase {

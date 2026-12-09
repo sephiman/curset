@@ -131,6 +131,8 @@ class ManifestCourse(BaseModel):
     exercise_types: list[ExerciseType]
     #: What the course calls a lesson where results are listed per lesson («tema»); absent: «lección».
     lesson_noun: LocalizedText | None = None
+    #: What an old attempt on a question the course has since withdrawn shows; absent: «Pregunta retirada».
+    withdrawn_note: LocalizedText | None = None
     #: Each lesson's questions are practised one by one from a «Practicar» page instead of quizzes
     #: embedded in its text; absent: practice is whatever the lesson embeds.
     lesson_practice: bool = False

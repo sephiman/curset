@@ -12,9 +12,9 @@ function phone(width: number) {
   return { viewport: { width, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
 }
 
-const TYPICAL_FIRST_QUESTION_SEED = 7;
+const TYPICAL_FIRST_QUESTION_SEED = 17;
 // This draw includes m06-l05-q158, whose stem holds an Excel formula with no break opportunity.
-const LONG_FORMULA_SEED = 48;
+const LONG_FORMULA_SEED = 12;
 const LONG_FORMULA = "=SI(Y(NO(B14<B7);NO(C14<B5));B14*B8;0)";
 
 /** The question's stem on screen, found by its opening words. */
@@ -92,7 +92,7 @@ test.describe("simulation sitting at 360 px", () => {
   test("shows the whole first question of a 70-question sitting without scrolling, with no tab bar", async ({ page }) => {
     await signIn(page);
     // A pinned draw whose first question is of median length among seeds 1–40 (the longest do not fit at
-    // 360 × 800). A bank edit changes the draw: re-pick the seed then (re-picked 2026-11-06, was 27).
+    // 360 × 800). A bank edit changes the draw: re-pick the seed then (re-picked 2026-12-09, was 7; the longest 360 px fits).
     const sitting = await startSitting(page.request, AGE, "parte-1", TYPICAL_FIRST_QUESTION_SEED);
     try {
       expect(sitting.questions.filter((q) => !q.reserve)).toHaveLength(70);

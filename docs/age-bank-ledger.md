@@ -36,26 +36,7 @@ the fact); q246 stays dropped (JavaScript/Python ruled out only by silence). q24
 q250 (.rtf) stay out: the only live Microsoft page stating them applies to Word para Mac. The «Formatos de archivo de
 Word distintos de .dotm» cover is back through q243 and q247.
 
-**Open item — RDL 31/2026 convalidación pendiente, plazo ~2026-12-04** (art. 86.2 CE: 30 días hábiles desde la
-publicación, 21-10-2026; boe.es shows no convalidación on 2026-11-05). The course keeps the RDL 31/2026 text as in force.
-If the Congreso does not convalidate it (derogación published in the BOE), the December audit reverts exactly this, in
-one step; the pre-audit text of every file below is in commit `bc6d8c3`:
-- `es/lessons/m04-l09.md`: the paragraph under «Cuidado de menores afectados por cáncer u otra enfermedad grave»
-  (arts. 190.1, 190.3, 192.1 LGSS: «ingreso hospitalario o situación asimilada», «hospitalización o tratamiento y de
-  cuidado», the extension beyond 26, the 50 % each for simultaneous enjoyment) back to its `bc6d8c3` text; the esquema
-  row of art. 192.1 likewise; the IT table row «Situaciones especiales del art. 169.1.a)» (art. 173.1, desde
-  01-12-2026) removed and the sentence «Las situaciones especiales tienen reglas propias (art. 173.1 LGSS).» restored.
-- The two Normativa notes removed: m04-l09 «Cambio pendiente: Real Decreto-ley 31/2026, de 20 de octubre, en vigor el
-  01-12-2026 (arts. 169.1.a), 171, 172 y 173.1)» and m04-l07 «… (art. 19.1)».
-- Bank: drop m04-l09-q077 and restore m04-l09-q025 (delete its `audit-2026-11` line in `bank/bloque-iv/drops.tsv`);
-  re-check blind against the old text the questions verified only against the RDL 31/2026 wording: m04-l09-q039–q044
-  (arts. 190–192) and sp-04 q12, q13 (arts. 172, 173.1).
-- `sources/normativa.yaml`: LGSS, RDL 4/2000, TRLCPE and ET back to their previous files (kept:
-  `…_lgss_2026-10-03.pdf`, `…_trlssfce_2024-12-21.pdf`, `…_trlcpe_2025-01-29.pdf`, `…_et_2026-10-03.pdf`) or to a new
-  boe.es consolidation that records the derogación; the RDL 31/2026 `cambios_pendientes` removed.
-- Rebuild exercises, excerpts (m04-l09-q018 and q022 come off `excerpt-exclusions.yaml`) and goldens.
-If it is convalidated: nothing reverts; on 01-12-2026 drop the «desde 01-12-2026» mark and the two notes, and move the
-01-12-2026 items of `normativa.yaml` to `cambios_aplicados` (LGSS 309.1 stays pending until 01-01-2027).
+**RDL 31/2026 — closed 2026-12-08.** Convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292); nothing reverts. The 01-12-2026 items of both courses' `normativa.yaml` are in `cambios_aplicados` (LGSS 309.1 stays pending until 01-01-2027).
 
 **Excerpts**: 167 checked blind (157 yes, 3 full-only, 7 no); exclusions added for m03-l04-q132, q136, m04-l09-q018,
 q022, m06-l02-q026. 5,595 keys, 5,504 excerpts, 91 without.

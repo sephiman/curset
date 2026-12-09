@@ -2695,9 +2695,6 @@ pending change (flips with the new legislatura), and organ names that change wit
 
 ## Open after this run
 
-- RDL 31/2026 convalidación pendiente, plazo ~2026-12-04: the exact revert list (m04-l09 fixes and table row, q077 out
-  and q025 back, the two notes, `normativa.yaml`, rebuild) is in the theory and bank ledgers; if convalidated, the
-  December run flips the 01-12-2026 marks.
 - VI.1 at 240/241: one question for the next growth round.
 - m04-l09 lists no situaciones especiales de IT; the new art. 169.1.a) has five (adds 4.ª menopausia, 5.ª violencia de
   género). Coverage, not currency: no official question asks them.

@@ -93,14 +93,20 @@ export function AttemptHistory({ exerciseId }: { exerciseId: string }) {
               />
             </div>
           )}
-          <AttemptResult
-            correct={review.isCorrect ?? false}
-            correctAnswer={reviewCorrectAnswer(review, t)}
-            solutionSteps={review.solutionSteps}
-            explanation={review.explanation}
-          />
+          {review.withdrawn ? (
+            <p role="note" className="mt-2 text-sm text-amber-800 dark:text-amber-200">
+              {review.withdrawnNote}
+            </p>
+          ) : (
+            <AttemptResult
+              correct={review.isCorrect ?? false}
+              correctAnswer={reviewCorrectAnswer(review, t)}
+              solutionSteps={review.solutionSteps}
+              explanation={review.explanation}
+            />
+          )}
           {/* A past answer is on screen here too, so the question can be reported from it. */}
-          {review.type === "quiz" && review.state === "answered" && (
+          {!review.withdrawn && review.type === "quiz" && review.state === "answered" && (
             <div className="mt-3 flex flex-wrap gap-3">
               <ReportQuestion key={review.attemptId} attemptId={review.attemptId} />
             </div>

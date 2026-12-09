@@ -4,7 +4,7 @@ import { AGE, abandonSitting, overflowingElements, signIn, startSitting, submitt
 /** Delta K at real widths: the desktop layout, and the «Por tema» cards on a phone. */
 
 const WIDTHS = [768, 1024, 1280, 1440] as const;
-const LONG_PATH_ANSWER_SEED = 73;
+const LONG_PATH_ANSWER_SEED = 2;
 const LONG_PATH = "C:\\Documents\\Newsletters\\Summer2018.pdf";
 const ESQUEMA_LESSON = `/courses/${AGE}/lessons/m01-l03`;
 const lessonIndex = (page: Page) => page.getByRole("navigation", { name: "En esta lección" });

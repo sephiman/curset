@@ -202,7 +202,7 @@ Run on the final tree:
 1. ~~2024X-P1-18~~: closed (decision 3 below).
 2. ~~I.10 intro~~: fixed in C1 and inherited (decision 2 below).
 3. ~~I.13 and I.14 length~~: the two candidate sections cut (decision 1 below).
-4. **RDL 31/2026**: still unconvalidated on 2026-11-05; if derogated, the RDL 4/2000, LGSS and RDL 670/1987 entries
+4. **RDL 31/2026**: still unconvalidated on 2026-11-05; if derogated, the RDL 4/2000, LGSS and RDL 670/1987 entries **Closed 2026-12-08:** RDL 31/2026 convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292).
    revert (I.14 cites RDL 4/2000 art. 19.1, first paragraph only, unchanged by the RDL).
 5. **Esquemas** are round R2c. The provenance audit already reads table rows, so esquema rows will need their own
    records then.
@@ -486,7 +486,7 @@ authorised m01-l11 intro sentence; it now looks such a sentence up before that c
 ## Open items after R2b / R2c
 
 1. ~~Prose gaps found by the esquema check~~: fixed (Juanjo, 2026-11-06), below.
-2. **RDL 31/2026** still unconvalidated on 2026-11-06 (plazo about 04-12-2026); revert list unchanged.
+2. **RDL 31/2026** still unconvalidated on 2026-11-06 (plazo about 04-12-2026); revert list unchanged. **Closed 2026-12-08:** RDL 31/2026 convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292).
 3. **Extractor:** `_FURNITURE` skips any element whose id contains «copilot», so Copilot pages lose content tab panels
    in excerpts and in `check_pages.py` (`r2b/currency/pages.md`). Goes to the next platform round:
    `docs/curset-platform-delta-exams.md` L7 (Juanjo, 2026-11-06).

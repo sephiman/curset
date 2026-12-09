@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # age-auxiliar-c2 course manifest — course → blocks → modules → lessons (stable ids, order = list position).
 # Requirements: docs/age-auxiliar-course-requirements.md (a delta to the C1 requirements). Programme:
-# sources/programa.md (Anexo I, BOE-A-2025-26262). Module mNN is bloque NN of the programme (01 = I, 02 = II) and
+# sources/programa.md (Anexo I, BOE-A-2026-24839). Module mNN is bloque NN of the programme (01 = I, 02 = II) and
 # lesson mNN-lMM its tema MM, so ids follow the official numbering. Block «Proceso de selección» sits before the
 # programme: m00 is the exam, ps the psicotécnicos (not a bloque, so it takes no number and keeps mNN = bloque NN).
 # Lesson titles are the tema paragraphs of the BOE, verbatim. Summaries are placeholders until round R2.
@@ -25,6 +25,8 @@ course:
     es: tema
   # Questions are practised per tema from its «Practicar» page; the lessons embed none.
   lesson_practice: true
+  withdrawn_note:
+    es: 'Pregunta retirada: fuera del programa 2026'
   option_labels: letters
 # The psicotécnico generators (platform delta L): weight = the type's questions among the scored 31-60 of the six
 # official questionnaires (docs/age-c2-psicotecnico-index.md, section 1), difficulty = the index's level mix.
@@ -118,7 +120,7 @@ blocks:
       title:
         es: Cómo es el examen
       summary:
-        es: El ejercicio único tiene dos partes, dura noventa minutos y cada error resta un tercio de acierto. La
+        es: El ejercicio único tiene dos partes, dura ciento diez minutos y cada error resta un tercio de acierto. La
           puntuación directa de cada parte se transforma en una calificación de 0 a 50, con 25 en la nota de corte.
           La lección da las notas de corte que fijó la Comisión en 2025.
       exercises:
@@ -226,7 +228,7 @@ blocks:
         type: quiz
     - id: m01-l03
       title:
-        es: 'Las Cortes Generales: composición, atribuciones y funcionamiento del Congreso de los Diputados y Senado. El
+        es: 'Las Cortes Generales: composición, atribuciones y funcionamiento del Congreso de los Diputados y del Senado. El
           Defensor del Pueblo.'
       summary:
         es: >-
@@ -379,9 +381,9 @@ blocks:
         type: quiz
     - id: m01-l09
       title:
-        es: 'La Organización territorial del Estado. Las Comunidades Autónomas: Constitución y distribución de competencias
-          entre el Estado y las Comunidades Autónomas. La Administración local: entidades que la integran. La provincia,
-          el municipio y la isla.'
+        es: 'La organización territorial del Estado. Las Comunidades Autónomas: Constitución y distribución de competencias entre
+          el Estado y las Comunidades Autónomas. La Administración local: entidades que la integran. La provincia, el
+          municipio y la isla.'
       summary:
         es: >-
           El Estado se organiza territorialmente en municipios, en provincias y en las Comunidades Autónomas
@@ -715,8 +717,8 @@ blocks:
         type: quiz
     - id: m02-l05
       title:
-        es: 'Informática básica: conceptos fundamentales sobre el hardware y el software. Sistemas de almacenamiento de
-          datos. Sistemas operativos. Nociones básicas de seguridad informática.'
+        es: 'Informática básica: conceptos fundamentales sobre el hardware y el software. Sistemas de almacenamiento de datos.
+          Sistemas operativos. Nociones básicas de seguridad de la información.'
       summary:
         es: >-
           Hardware y software: procesador, memoria RAM, caché, unidades del byte y periféricos.
@@ -748,12 +750,12 @@ blocks:
     - id: m02-l06
       title:
         es: 'Introducción al sistema operativo: el entorno Windows. Fundamentos. Trabajo en el entorno gráfico de Windows:
-          ventanas, iconos, menús contextuales, cuadros de diálogo. El escritorio y sus elementos. El menú inicio. Copilot.'
+          ventanas, iconos, menús contextuales, cuadros de diálogo. El escritorio y sus elementos. El menú inicio.'
       summary:
         es: >-
-          El entorno de Windows 11: Configuración, ventanas, escritorio, barra de tareas, notificaciones,
-          varios escritorios y menú Inicio. Conexión a redes Wi-Fi, Enlace Móvil y pantalla de bloqueo.
-          Microsoft Copilot y la inteligencia artificial generativa.
+          El entorno de Windows 11: Configuración, conexión a redes Wi-Fi, Enlace Móvil, Autoguardado y pantalla
+          de bloqueo. Ventanas, menús contextuales y cuadros de diálogo, con sus teclas. Escritorio, barra de
+          tareas, widgets, notificaciones, varios escritorios y menú Inicio.
       exercises:
       - id: m02-l06-ex-1
         type: quiz
@@ -870,12 +872,12 @@ blocks:
     - id: m02-l10
       title:
         es: 'Bases de datos: Access 365. Principales funciones y utilidades. Tablas. Consultas. Formularios. Informes.
-          Relaciones. Importación, vinculación y exportación de datos.'
+          Relaciones.'
       summary:
         es: >-
-          Access de Microsoft 365: objetos, límites, cifrado y división de la base de datos. Tablas con sus
-          tipos de datos y propiedades, consultas (acción, criterios, unión, combinaciones, SQL),
-          formularios, informes y relaciones. Importación, vinculación y exportación de datos.
+          Access de Microsoft 365: objetos, límites, compactar y reparar, cifrado y división de la base de datos.
+          Tablas con sus tipos de datos y propiedades, consultas (selección, acción, criterios, parámetros,
+          campos calculados, unión, combinaciones, SQL), formularios, informes y relaciones.
       exercises:
       - id: m02-l10-ex-1
         type: quiz
@@ -895,17 +897,16 @@ blocks:
         type: quiz
       - id: m02-l10-ex-9
         type: quiz
-      - id: m02-l10-ex-10
-        type: quiz
     - id: m02-l11
       title:
-        es: 'Correo electrónico: Outlook 365. Conceptos elementales y funcionamiento. El entorno de trabajo. Enviar, recibir,
-          responder y reenviar mensajes. Creación de mensajes. Reglas de mensaje. Libreta de direcciones.'
+        es: 'Correo electrónico: Outlook 365. Conceptos elementales y funcionamiento. Crear, enviar, recibir, responder y reenviar
+          mensajes. Reglas de mensaje. Libreta de direcciones. Entorno colaborativo: Microsoft Teams y OneDrive.'
       summary:
         es: >-
           Outlook de Microsoft 365, con las diferencias entre Outlook clásico y el nuevo Outlook.
           Direcciones, protocolos de correo, búsqueda, limpieza del buzón, calendario y tareas. Enviar,
-          recuperar, programar y cifrar mensajes, reglas, firmas y grupos de contactos.
+          recuperar, programar y cifrar mensajes, reglas, firmas y grupos de contactos. Entorno colaborativo:
+          Microsoft Teams y OneDrive.
       exercises:
       - id: m02-l11-ex-1
         type: quiz
@@ -927,21 +928,25 @@ blocks:
         type: quiz
       - id: m02-l11-ex-10
         type: quiz
+      - id: m02-l11-ex-11
+        type: quiz
+      - id: m02-l11-ex-12
+        type: quiz
     - id: m02-l12
       title:
-        es: 'La Red Internet: origen, evolución y estado actual. Conceptos elementales sobre protocolos y servicios en
-          Internet. Funcionalidades básicas de los navegadores web.'
+        es: 'Internet. Funcionalidades básicas de los navegadores web. Asistentes de inteligencia artificial en el puesto de
+          trabajo. Uso responsable y riesgos.'
       summary:
         es: >-
-          Origen de Internet, de ARPANET a la Web 4.0. Protocolos y servicios: TCP/IP, DNS, DHCP, VPN, HTTP
-          y HTTPS, correo y alojamiento web. Funciones de Microsoft Edge: historial, favoritos, pestañas,
-          InPrivate y extensiones.
+          Funciones de Microsoft Edge: cookies, historial, favoritos, descargas, pestañas, InPrivate, extensiones
+          y anclar un sitio a Inicio. Asistentes de inteligencia artificial en el puesto de trabajo: Reglamento de
+          IA, guías oficiales, uso responsable y riesgos.
 # Presets (R7.1 of the course requirements), scored per R7.2: Anexo I 2.2 and 2.3 of sources/programa.md and the CPS
 # notes of 2025. A wrong answer costs 1/3, a blank nothing; each part is 0-50 and 25 is its cut-off. The 2025 cut-offs
 # of the sistema general are exact fractions: part 1 minimum_raw 29 (N 60), part 2 minimum_raw 64/3 (N 50, printed
 # 21,33). Anexo I 2.3.1 a) says the CPS fixes the minimum of part 1 «para que pueda evaluarse la segunda», hence
-# requires_previous_pass. Time: 90 minutes for both parts together; a part or block alone gets its share of the 110
-# counted questions (49 seconds each), a decision of this course. The reserve of a mixed part comes from bloque I,
+# requires_previous_pass. Time: 110 minutes for both parts together; a part or block alone gets its share of the 110
+# counted questions (one minute each), a decision of this course. The reserve of a mixed part comes from bloque I,
 # since generated items have none (the official reserve mixes both).
       exercises:
       - id: m02-l12-ex-1
@@ -956,33 +961,21 @@ blocks:
         type: quiz
       - id: m02-l12-ex-6
         type: quiz
-      - id: m02-l12-ex-7
-        type: quiz
-      - id: m02-l12-ex-8
-        type: quiz
-      - id: m02-l12-ex-9
-        type: quiz
-      - id: m02-l12-ex-10
-        type: quiz
-      - id: m02-l12-ex-11
-        type: quiz
-      - id: m02-l12-ex-12
-        type: quiz
 exams:
 - id: simulacro
-  version: 1
+  version: 2
   title:
     es: Simulacro oficial
   description:
     es: >-
       El ejercicio único completo. Primera parte: 30 preguntas del bloque I y después 30 psicotécnicos, más 5 de
       reserva.
-      Segunda parte: 50 preguntas del bloque II, más 5 de reserva. Noventa minutos para las dos partes, sin pausa.
+      Segunda parte: 50 preguntas del bloque II, más 5 de reserva. Ciento diez minutos para las dos partes, sin pausa.
       Cada error resta un tercio de acierto y las respuestas en blanco no restan. Cada parte se califica de 0 a 50
       con la transformación de la Comisión Permanente de Selección. Con las notas de corte de 2025, 25 puntos son
       29 puntos directos en la primera parte y 21,33 en la segunda. La segunda parte solo se califica si superas
       la primera.
-  time_limit_minutes: 90
+  time_limit_minutes: 110
   pause: never
   parts:
   - id: parte-1
@@ -1018,16 +1011,16 @@ exams:
       minimum_raw: 64/3
     requires_previous_pass: true
 - id: parte-1
-  version: 1
+  version: 2
   title:
     es: Parte 1
   description:
     es: >-
-      La primera parte sola: 30 preguntas del bloque I y después 30 psicotécnicos, más 5 de reserva. Los 49
-      minutos son una estimación del curso: la convocatoria da 90 minutos para las dos partes juntas, y aquí la
+      La primera parte sola: 30 preguntas del bloque I y después 30 psicotécnicos, más 5 de reserva. Los 60
+      minutos son una estimación del curso: la convocatoria da 110 minutos para las dos partes juntas, y aquí la
       primera recibe su parte en proporción a sus preguntas. Sin pausa. Cada error resta un tercio de acierto. Se
       califica de 0 a 50, y 29 puntos directos valen 25.
-  time_limit_minutes: 49
+  time_limit_minutes: 60
   pause: never
   parts:
   - id: parte-1
@@ -1049,16 +1042,16 @@ exams:
       pass_minimum: 25
       minimum_raw: 29
 - id: parte-2
-  version: 1
+  version: 2
   title:
     es: Parte 2
   description:
     es: >-
-      La segunda parte sola: 50 preguntas del bloque II, más 5 de reserva. Los 41 minutos son una estimación del
-      curso: la convocatoria da 90 minutos para las dos partes juntas, y aquí la segunda recibe su parte en
+      La segunda parte sola: 50 preguntas del bloque II, más 5 de reserva. Los 50 minutos son una estimación del
+      curso: la convocatoria da 110 minutos para las dos partes juntas, y aquí la segunda recibe su parte en
       proporción a sus preguntas. Sin pausa. Cada error resta un tercio de acierto. Se califica de 0 a 50, y
       21,33 puntos directos valen 25.
-  time_limit_minutes: 41
+  time_limit_minutes: 50
   pause: never
   parts:
   - id: parte-2
@@ -1075,15 +1068,15 @@ exams:
       pass_minimum: 25
       minimum_raw: 64/3
 - id: psicotecnicos
-  version: 1
+  version: 2
   title:
     es: Psicotécnicos
   description:
     es: >-
-      30 psicotécnicos generados, en la proporción de tipos de los cuestionarios oficiales. Los 25 minutos son una
-      estimación del curso, la mitad de los 49 de la primera parte redondeada hacia arriba: la convocatoria solo
-      da 90 minutos para todo el ejercicio. Cada error resta un tercio de acierto.
-  time_limit_minutes: 25
+      30 psicotécnicos generados, en la proporción de tipos de los cuestionarios oficiales. Los 30 minutos son una
+      estimación del curso, la mitad de los 60 de la primera parte: la convocatoria solo
+      da 110 minutos para todo el ejercicio. Cada error resta un tercio de acierto.
+  time_limit_minutes: 30
   parts:
   - id: psicotecnicos
     title:
@@ -1093,14 +1086,14 @@ exams:
     penalty: 1/3
     blank: free
 - id: bloque
-  version: 1
+  version: 2
   title:
     es: Bloque
   description:
     es: >-
-      50 preguntas del bloque que elijas, en 41 minutos. El tiempo es una estimación del curso, al ritmo de los 90
+      50 preguntas del bloque que elijas, en 50 minutos. El tiempo es una estimación del curso, al ritmo de los 110
       minutos que la convocatoria da para las 110 preguntas del ejercicio. Cada error resta un tercio de acierto.
-  time_limit_minutes: 41
+  time_limit_minutes: 50
   parts:
   - id: preguntas
     title:
@@ -1111,14 +1104,14 @@ exams:
     penalty: 1/3
     blank: free
 - id: tema
-  version: 1
+  version: 2
   title:
     es: Tema
   description:
     es: >-
-      20 preguntas del tema que elijas, en 16 minutos. El tiempo es una estimación del curso, al ritmo de los 90
+      20 preguntas del tema que elijas, en 20 minutos. El tiempo es una estimación del curso, al ritmo de los 110
       minutos que la convocatoria da para las 110 preguntas del ejercicio. Cada error resta un tercio de acierto.
-  time_limit_minutes: 16
+  time_limit_minutes: 20
   parts:
   - id: preguntas
     title:
@@ -1129,12 +1122,12 @@ exams:
     penalty: 1/3
     blank: free
 - id: conv2025-a
-  version: 1
+  version: 2
   title:
     es: Examen oficial 2025 · Modelo A
   description:
     es: >-
-      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2025, ejercicio realizado el 23-05-2026, modelo A. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 118 con la clave de la plantilla definitiva y se excluyen 2: 1 anulada y 1 por norma modificada. Ninguna pregunta lleva nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario.
+      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2025, ejercicio realizado el 23-05-2026, modelo A. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 114 con la clave de la plantilla definitiva y se excluyen 6: 1 anulada, 1 por norma modificada, 4 fuera del programa 2026. Ninguna pregunta lleva nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario. El tiempo máximo es el de la convocatoria en que se hizo, 90 minutos.
   time_limit_minutes: 90
   pause: never
   parts:
@@ -1147,12 +1140,12 @@ exams:
     penalty: 1/3
     blank: free
 - id: conv2025-b
-  version: 1
+  version: 2
   title:
     es: Examen oficial 2025 · Modelo B
   description:
     es: >-
-      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2025, ejercicio realizado el 23-05-2026, modelo B. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 118 con la clave de la plantilla definitiva y se excluyen 2: 1 anulada y 1 por norma modificada. Ninguna pregunta lleva nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario.
+      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2025, ejercicio realizado el 23-05-2026, modelo B. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 114 con la clave de la plantilla definitiva y se excluyen 6: 1 anulada, 1 por norma modificada, 4 fuera del programa 2026. Ninguna pregunta lleva nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario. El tiempo máximo es el de la convocatoria en que se hizo, 90 minutos.
   time_limit_minutes: 90
   pause: never
   parts:
@@ -1165,12 +1158,12 @@ exams:
     penalty: 1/3
     blank: free
 - id: conv2024-a
-  version: 1
+  version: 2
   title:
     es: Examen oficial 2024 · Modelo A
   description:
     es: >-
-      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2024 (OEP 2023-2024), modelo A. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 118 con la clave de la plantilla definitiva y se excluyen 2: 1 anulada y 1 dudosa. 2 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario.
+      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2024 (OEP 2023-2024), modelo A. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 114 con la clave de la plantilla definitiva y se excluyen 6: 1 anulada, 1 dudosa, 4 fuera del programa 2026. 2 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario. El tiempo máximo es el de la convocatoria en que se hizo, 90 minutos.
   time_limit_minutes: 90
   pause: never
   parts:
@@ -1183,12 +1176,12 @@ exams:
     penalty: 1/3
     blank: free
 - id: conv2024-b
-  version: 1
+  version: 2
   title:
     es: Examen oficial 2024 · Modelo B
   description:
     es: >-
-      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2024 (OEP 2023-2024), modelo B. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 118 con la clave de la plantilla definitiva y se excluyen 2: 1 anulada y 1 dudosa. 2 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario.
+      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2024 (OEP 2023-2024), modelo B. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 114 con la clave de la plantilla definitiva y se excluyen 6: 1 anulada, 1 dudosa, 4 fuera del programa 2026. 2 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario. El tiempo máximo es el de la convocatoria en que se hizo, 90 minutos.
   time_limit_minutes: 90
   pause: never
   parts:
@@ -1201,12 +1194,12 @@ exams:
     penalty: 1/3
     blank: free
 - id: conv2024-x
-  version: 1
+  version: 2
   title:
     es: Examen oficial 2024 · Extraordinario
   description:
     es: >-
-      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2024, llamamiento extraordinario. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 117 con la clave de la plantilla definitiva y se excluyen 3: 1 anulada, 1 dudosa y 1 por función retirada. 7 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario.
+      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2024, llamamiento extraordinario. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 113 con la clave de la plantilla definitiva y se excluyen 7: 1 anulada, 1 por función retirada, 1 dudosa, 4 fuera del programa 2026. 7 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario. El tiempo máximo es el de la convocatoria en que se hizo, 90 minutos.
   time_limit_minutes: 90
   pause: never
   parts:
@@ -1219,12 +1212,12 @@ exams:
     penalty: 1/3
     blank: free
 - id: conv2022
-  version: 1
+  version: 2
   title:
     es: Examen oficial 2022
   description:
     es: >-
-      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2022 (OEP 2021-2022). Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 115 con la clave de la plantilla definitiva y se excluyen 5: 3 anuladas, 1 dudosa y 1 por norma modificada. 3 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario.
+      Instituto Nacional de Administración Pública (INAP) · Convocatoria 2022 (OEP 2021-2022). Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 110 con la clave de la plantilla definitiva y se excluyen 10: 3 anuladas, 1 por norma modificada, 1 dudosa, 5 fuera del programa 2026. 3 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario. El tiempo máximo es el de la convocatoria en que se hizo, 90 minutos.
   time_limit_minutes: 90
   pause: never
   parts:
@@ -1237,12 +1230,12 @@ exams:
     penalty: 1/3
     blank: free
 - id: conv2020
-  version: 1
+  version: 2
   title:
     es: Examen oficial 2020 (OEP 2020)
   description:
     es: >-
-      Instituto Nacional de Administración Pública (INAP) · OEP 2020, programa anterior. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 116 con la clave de la plantilla definitiva y se excluyen 4: 2 anuladas y 2 por función retirada. 3 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario.
+      Instituto Nacional de Administración Pública (INAP) · OEP 2020, programa anterior. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 111 con la clave de la plantilla definitiva y se excluyen 9: 2 anuladas, 2 por función retirada, 5 fuera del programa 2026. 3 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario. El tiempo máximo es el de la convocatoria en que se hizo, 90 minutos.
   time_limit_minutes: 90
   pause: never
   parts:
@@ -1255,12 +1248,12 @@ exams:
     penalty: 1/3
     blank: free
 - id: conv2020-x
-  version: 1
+  version: 2
   title:
     es: Examen oficial 2020 (OEP 2020) · Extraordinario
   description:
     es: >-
-      Instituto Nacional de Administración Pública (INAP) · OEP 2020, ejercicio extraordinario, programa anterior. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 114 con la clave de la plantilla definitiva y se excluyen 6: 3 por función retirada, 2 anuladas y 1 por norma modificada. 2 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario.
+      Instituto Nacional de Administración Pública (INAP) · OEP 2020, ejercicio extraordinario, programa anterior. Cuestionario original de 120 preguntas, con las de reserva. Se incluyen 111 con la clave de la plantilla definitiva y se excluyen 9: 2 anuladas, 1 por norma modificada, 3 por función retirada, 3 fuera del programa 2026. 2 preguntas llevan una nota en la solución. Las opciones van en su orden y con sus letras originales, y los psicotécnicos son los del cuestionario. El tiempo máximo es el de la convocatoria en que se hizo, 90 minutos.
   time_limit_minutes: 90
   pause: never
   parts:

@@ -348,5 +348,5 @@ cuenta para ordenar.
 
 ## Normativa
 
-- Resolución de 18 de diciembre de 2025, de la Secretaría de Estado de Función Pública
-  (BOE-A-2025-26262): anexo I, punto 2.1.
+- Resolución de 24 de noviembre de 2026, de la Secretaría de Estado de Función Pública
+  (BOE-A-2026-24839): anexo I, punto 2.1.

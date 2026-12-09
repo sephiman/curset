@@ -7,7 +7,7 @@ Nothing committed. Reports: `docs/age-c2-scope-audit.md` (Run 1, verdict per blo
 notes), 5 removed (I.1 «Las reformas»; I.13 personal eventual, personal directivo, causas de pérdida; I.15 principios
 de gestión presupuestaria), 0 gaps. Notes and trimmed Normativa lines: 12/12 PASS blind.
 **Coverage.** Bloque I 134/134, unchanged by the cuts; bloque II «sin fuente oficial» list carried over unchanged.
-**Currency.** 78 BOE norms and the EU texts current; LSSI stored date corrected. RDL 31/2026 not convalidated
+**Currency.** 78 BOE norms and the EU texts current; LSSI stored date corrected. RDL 31/2026 not convalidated **Closed 2026-12-08:** RDL 31/2026 convalidado por Resolución de 18-11-2026 (BOE-A-2026-24292).
 (plazo ~04-12-2026). No passed «desde» mark. Pages: 312/325 same, 10 changed (23 places PASS), V Plan and CE
 análisis by hand, `consilium-presidencia.html` 403.
 **R2c bloque I.** 45 esquemas, 239 rows: 214 inherited from C1 byte-identical, 25 verified here; 9 FAILs fixed and

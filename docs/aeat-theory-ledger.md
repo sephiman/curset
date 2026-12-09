@@ -826,14 +826,12 @@ Files below are under `content/aeat-agentes-hacienda/es/lessons/`. «Earlier wor
 **Convention in the lessons.** From 01-01-2027: earlier text kept with «redacción vigente hasta el 31-12-2026» and new text added with
 «desde 01-01-2027». Effects from 01-01-2026 (already applying): the new figure with «redacción del Real Decreto-ley 43/2026» and no «hasta».
 
-**Pending convalidation deadlines (to check on boe.es from 2026-12-17):** RDL 38/2026 about 2026-12-18; RDL 43/2026 about
-2026-12-24 (publication + 30 working days, art. 86.2 CE; the Mesa fixes the exact count). With the Cortes dissolved the vote falls to
-the Diputación Permanente. Not rechecked on the BOE in this round.
+**Closed 2026-12-09 for RDL 38/2026:** convalidado por Resolución de 26-11-2026 (BOE-A-2026-25021, BOE 28-11-2026); nothing of RDL 38 reverts (A9–A11 and B4.1–B4.3 stay).
+**RDL 43/2026 still pending** on boe.es on 2026-12-09. Deadline: 12-01-2027 (publication 25-11-2026 + 30 días hábiles, counted as for RDL 29/2026 and 31/2026: no Saturdays, Sundays, 08-12, 25-12, 01-01 or 06-01; 13-01-2027 if 07-12 is not a working day). The earlier «about 2026-12-18 / 2026-12-24» counted natural days and was wrong.
 
-**If both are convalidated:** nothing reverts; change «pendiente de convalidación» to «convalidado (Resolución de …)» in `normativa.yaml`.
+**If RDL 43 is convalidated:** nothing reverts; change «pendiente de convalidación» to «convalidado (Resolución de …)» in `normativa.yaml`.
 
-**If only RDL 43 falls:** revert every item whose RDL column says 43 (all except A9–A11 and B4.1–B4.3). **If only RDL 38 falls:** revert
-A9, A10, A11, B4.1–B4.3 only. **If both fall:** all items.
+**If RDL 43 falls:** revert every item whose RDL column says 43 (all except A9–A11 and B4.1–B4.3). (RDL 38 no longer applies: it was convalidated.)
 
 | Id | File:line | Sentence now | Earlier wording to restore | RDL | Effect |
 |---|---|---|---|---|---|

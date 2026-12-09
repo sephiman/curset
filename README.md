@@ -1140,10 +1140,10 @@ EUR-Lex XHTML (articles by their div, annexes by their heading id).
 
 **Presets and publication (round R5, `docs/age-c2-bank-ledger.md`).** The course is published (Spanish only; blue accent,
 a sheet-with-folded-corner glyph). `exams:` in its `course.yaml`: «Simulacro oficial» (part 1 = 30 questions of bloque I,
-then 30 generated psicotécnicos in the generator weights (`order: by-source`) + 5 reserve; part 2 = 50 of bloque II + 5 reserve; 90 minutes
-for both, no pause, a wrong answer costs 1/3, each part 0–50 with the CPS transformation and the 2025 cut-offs as
-exact fractions, 29 and 64/3; part 2 is graded only if part 1 reaches its minimum, Anexo I 2.3.1 a)), «Parte 1» (49
-min) and «Parte 2» (41 min) alone, «Psicotécnicos» (30 generated, 25 min), «Bloque» and «Tema». The eight official
+then 30 generated psicotécnicos in the generator weights (`order: by-source`) + 5 reserve; part 2 = 50 of bloque II + 5 reserve; 110 minutes
+for both (90 until the OEP 2026 convocatoria, BOE-A-2026-24839), no pause, a wrong answer costs 1/3, each part 0–50 with the CPS transformation and the 2025 cut-offs as
+exact fractions, 29 and 64/3; part 2 is graded only if part 1 reaches its minimum, Anexo I 2.3.1 a)), «Parte 1» (60
+min) and «Parte 2» (50 min) alone, «Psicotécnicos» (30 generated, 30 min), «Bloque» (50 min) and «Tema» (20 min). The official sets keep the 90 minutes of the convocatoria they were held in, and say so in their description. The eight official
 questionnaires are presets `conv2025-a` … `conv2020-x` over stored exercises `ofi-*` (build:
 `backend/scripts/build_c2_official_exams.py`; excluded statuses out, notes in the solution, tables as printed). A
 stored quiz question may carry an optional `table:` (title, header, rows), shown above its options in the sitting, the

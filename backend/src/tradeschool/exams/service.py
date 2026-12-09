@@ -96,6 +96,8 @@ class ExamQuestionView:
     is_correct: bool | None = None
     unanswered: bool = False
     result: GradeResult | None = None
+    #: Set on a submitted exam's question the course has since withdrawn: the old attempt, as it was shown.
+    withdrawn_note: str | None = None
 
 
 @dataclass
@@ -354,6 +356,42 @@ def _parts_view(
     return views
 
 
+def _withdrawn_question(
+    registry: CourseRegistry,
+    session_obj: ExamSession,
+    layout: dict[str, tuple[str, bool]],
+    default_part: str,
+    index: int,
+    attempt: Attempt,
+    ref: QuestionRef,
+    locale: str,
+) -> ExamQuestionView:
+    """A submitted sitting's withdrawn question, rebuilt from what the learner was shown."""
+    snapshot = attempt.instance_snapshot
+    block_id, module_id = _question_location(registry, ref.exercise_id, attempt.question_id)
+    part_id, reserve = layout.get(str(attempt.id), (default_part, False))
+    return ExamQuestionView(
+        index=index,
+        attempt_id=attempt.id,
+        module_id=module_id,
+        module_title=registry.module_title(module_id, locale) or module_id,
+        block_id=block_id,
+        block_title=registry.block_title(block_id, locale) or block_id,
+        exercise_id=ref.exercise_id,
+        exercise_type=ExerciseType(str(snapshot["type"])),
+        instance=GeneratedInstance(str(snapshot["prompt"]), dict(snapshot["payload"])),  # type: ignore[call-overload]
+        given_answer=attempt.given_answer,
+        answered=attempt.given_answer is not None,
+        part_id=part_id,
+        question_id=attempt.question_id or attempt.variant_id,
+        reserve=reserve,
+        time_seconds=attempt.time_seconds,
+        is_correct=bool(attempt.is_correct) and attempt.given_answer is not None,
+        unanswered=attempt.given_answer is None,
+        withdrawn_note=registry.withdrawn_note(locale),
+    )
+
+
 def _build_view(
     session_obj: ExamSession,
     registry: CourseRegistry,
@@ -370,7 +408,13 @@ def _build_view(
         exercise_id = ref.exercise_id
         config = registry.attempt_config(ref)
         if config is None:
-            continue  # exercise deactivated since the exam ran — skip defensively
+            if reveal:
+                questions.append(
+                    _withdrawn_question(
+                        registry, session_obj, layout, default_part, index, attempt, ref, locale
+                    )
+                )
+            continue  # an open sitting skips a question that left the course
         exercise_type, cfg = config
         generator = get_generator(exercise_type)
         instance = generator.generate(cfg, attempt.seed, locale)

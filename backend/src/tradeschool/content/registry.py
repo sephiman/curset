@@ -99,6 +99,9 @@ class StatUnit:
     module_id: str
 
 
+WITHDRAWN_NOTE_DEFAULT = {"es": "Pregunta retirada", "en": "Question withdrawn"}
+
+
 @dataclass(frozen=True)
 class QuestionRef:
     """The question one attempt showed, by its own id, in the exercise that holds it today."""
@@ -197,6 +200,16 @@ class CourseRegistry:
             only = config[1].only(ref.variant_id) if isinstance(config[1], QuizConfig) else None
             return None if only is None else (ExerciseType.QUIZ, only)
         return config
+
+    def is_withdrawn(self, ref: QuestionRef) -> bool:
+        """True when the question a stored attempt showed is no longer in the course."""
+        return self.attempt_config(ref) is None
+
+    def withdrawn_note(self, locale: str) -> str:
+        note = self.manifest.course.withdrawn_note
+        if note is not None and locale in note.languages():
+            return note.get(locale)
+        return WITHDRAWN_NOTE_DEFAULT.get(locale, WITHDRAWN_NOTE_DEFAULT["es"])
 
     def locate(self, exercise_key: str, question_id: str | None, variant_id: str | None) -> QuestionRef:
         """Where a stored attempt's question is today. A quiz question follows its own id to whichever
@@ -413,7 +426,8 @@ class CourseRegistry:
                     if exercise.official:
                         self._official_exercises[exercise.id] = True
                     config = self.exercise_configs.get(exercise.id)
-                    if config is not None and isinstance(config[1], QuizConfig):
+                    # An official set numbers its questions by position, so its ids are not identities.
+                    if config is not None and isinstance(config[1], QuizConfig) and not exercise.official:
                         for variant in config[1].variants:
                             self._variant_homes.setdefault(variant.id, []).append(exercise.id)
 

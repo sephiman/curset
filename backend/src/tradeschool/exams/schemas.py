@@ -86,6 +86,8 @@ class ExamQuestionOut(BaseModel):
     correctAnswer: object | None = None
     solutionSteps: list[str] = []
     explanation: str | None = None
+    withdrawn: bool = False
+    withdrawnNote: str | None = None
 
     @classmethod
     def build(cls, q: ExamQuestionView) -> ExamQuestionOut:
@@ -117,6 +119,8 @@ class ExamQuestionOut(BaseModel):
             correctAnswer=q.result.correct_answer if q.result else None,
             solutionSteps=q.result.solution_steps if q.result else [],
             explanation=q.result.explanation if q.result else None,
+            withdrawn=q.withdrawn_note is not None,
+            withdrawnNote=q.withdrawn_note,
         )
 
 

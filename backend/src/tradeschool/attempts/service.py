@@ -259,6 +259,7 @@ class AttemptReview:
     instance: GeneratedInstance
     result: GradeResult | None
     exercise_id: str  # display id, as everywhere the API speaks
+    withdrawn_note: str | None = None
 
 
 async def review_attempt(
@@ -269,7 +270,18 @@ async def review_attempt(
     locale: str,
 ) -> AttemptReview:
     attempt = await load_owned(session, registry, user_id, attempt_id)
-    display_id = question_ref(registry, attempt).exercise_id
+    ref = question_ref(registry, attempt)
+    display_id = ref.exercise_id
+    if registry.is_withdrawn(ref):
+        snapshot = attempt.instance_snapshot  # the question is gone: show what the learner was shown
+        return AttemptReview(
+            attempt=attempt,
+            exercise_type=ExerciseType(str(snapshot["type"])),
+            instance=GeneratedInstance(str(snapshot["prompt"]), dict(snapshot["payload"])),  # type: ignore[call-overload]
+            result=None,
+            exercise_id=display_id,
+            withdrawn_note=registry.withdrawn_note(locale),
+        )
     exercise_type, config = _resolve_attempt(registry, attempt)
     generator = get_generator(exercise_type)
     # Replay the exact scenario from the seed, localized to the requested language.

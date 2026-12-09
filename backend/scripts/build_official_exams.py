@@ -10,9 +10,16 @@ from __future__ import annotations
 
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import yaml
+
+_BACKEND = Path(__file__).resolve().parent.parent
+if str(_BACKEND) not in sys.path:
+    sys.path.insert(0, str(_BACKEND))
+
+from scripts.official_ids import C1_IDS_PATH, load_ids, stable_id  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 CONTENT_DIR = REPO_ROOT / "content" / "age-administrativo-c1"
@@ -236,9 +243,9 @@ def build_all() -> None:
         variants: list[dict[str, object]] = []
         excluded_count = 0
         excluded_reasons: dict[str, int] = {}
-        idx = 1
+        ids = load_ids(C1_IDS_PATH)
 
-        for (_sname, _qnum, prompt, opta, optb, optc, optd), row in zip(pdf_qs, rows, strict=True):
+        for (sname, qnum, prompt, opta, optb, optc, optd), row in zip(pdf_qs, rows, strict=True):
             estado = row["estado"]
             clave_raw = row["clave"]
 
@@ -260,8 +267,7 @@ def build_all() -> None:
             clave = clave_raw.split()[0].lower()
             assert clave in ("a", "b", "c", "d"), f"Invalid key {clave_raw!r} in {code} row {row}"
 
-            var_id = f"q{idx:03d}"
-            idx += 1
+            var_id = stable_id(ids, code, sname, qnum)
 
             variant: dict[str, object] = {
                 "id": var_id,
