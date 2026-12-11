@@ -294,6 +294,7 @@ public class Probe {
         ("import org.springframework.aop.framework.ProxyFactory;\n", True),
         ("import static org.springframework.util.Assert.notNull;\n", True),
         ("import kotlinx.coroutines.runBlocking\n", True),
+        ("import reactor.core.publisher.Flux;\n", True),
         ("import java.util.List;\n", False),
         ("// import org.springframework.x is only text\nclass A {}\n", False),
     ],

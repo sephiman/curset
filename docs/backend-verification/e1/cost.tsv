@@ -1,0 +1,28 @@
+step	agent	model	seconds	tokens	note
+writer m01-l05 (steps 1-4)	w-m01	sonnet	494	189072	109 items, 5 questions
+writer m09-l06 (steps 1-4)	w-m09	sonnet	581	202740	141 items, 15 questions, 20 sources
+blind check m01-l05	v-m01	opus	191	129264	118 checked, 89 pass; 0/5 questions
+recheck 1 m01-l05	v-m01	opus			12 checked, 5 pass; q06/q07 fail
+blind check m09-l06	v-m09	opus	399	155285	162 checked, 142 pass; 13/15 questions
+recheck 1 m01-l05	v-m01	opus	47	13665	cumulative 142930
+m01-l05 writer fix rounds	w-m01	sonnet	169	17867	cumulative 206939
+writer m05-l09 (steps 1-4)	w-m05	sonnet	1036	275779	142 items, 17 questions, 13 sources
+recheck 1 m09-l06	v-m09	opus	24	6105	13/13 pass; cumulative 161390
+m09-l06 writer fix round	w-m09	sonnet	67	7196	cumulative 209936
+writer m06-l05 + m06-l06 (steps 1-4)	w-m06	sonnet	1233	352250	174 + 145 items, 12 + 11 questions, 9 sources
+blind check m05-l09	v-m05	opus	212	170748	164 checked, 144 pass; 9/17 questions
+recheck 1 m05-l09	v-m05	opus	39	14432	16 checked, 12 pass
+m05-l09 writer fix round	w-m05	sonnet	75	7330	cumulative 283109
+recheck 2 m05-l09	v-m05	opus	68	1249	cumulative 186429
+blind check m06-l05	v-m06a	opus	197	159746	196 checked, 174 pass; 10/12 questions
+blind check m06-l06	v-m06b	opus	237	148311	162 checked, 141 pass; 7/11 questions
+case writer m09-case-h/i	c-m09	sonnet	471	175525	15 + 14 questions
+blind check m09 cases	v-cases	opus	126	113495	31 checked, 25 pass
+case writer m01-case-a	c-m01	sonnet	561	179858	14 questions
+recheck 1 m06-l05 + m06-l06	v-m06a v-m06b	opus	83	26839	cumulative
+m06 writer fix rounds	w-m06	sonnet	178	72455	
+blind check m01-case-a	v-m01case	opus	132	104380	15 checked, 10 pass (9 questions)
+blind check summaries	v-sum	opus	34	105866	5 checked, 4 pass
+m01-case-a replacements + recheck	c-m01 v-m01case	sonnet+opus	142	~19000	q15-q20 pass; case kept 15
+blind check spec + README	v-spec	opus			11/11 pass
+recheck summaries	v-sum	opus	50	1102	3/3 pass

@@ -1,8 +1,42 @@
 # backend-in-depth — theory ledger
 
-Requirements: `docs/backend-in-depth-course-requirements.md` v1.4 (v1.1 + amendments 1–17). A new session reads only «Where to resume».
+Requirements: `docs/backend-in-depth-course-requirements.md` v1.5 (v1.1 + amendments 1–18). A new session reads only «Where to resume».
 
 ## Where to resume
+
+**Round E1 (2026-12-11), nothing committed.** Programme extension (amendment 18): five new lessons. Decisions
+`docs/backend-verification/e1/decisions.tsv` (E1-*), cost `e1/cost.tsv`, briefs `e1/brief-writer.md`, `brief-verifier.md`,
+`brief-case-writer.md`; work and verdicts `docs/_work/backend-in-depth/e1/` (per-lesson folders, `cases/`).
+- Programme: 1.5, 5.9, 6.5, 6.6, 9.6 appended (25 bullets; 274 in all, 73 subsections). ORM bullets are 6.6, not 5.7, so the written
+  m05-l07 stays covered. Coverage rows in `s0/coverage/m01|m05|m06|m09.final.tsv`; `source-coverage.md` regenerated (0 unresolved refs);
+  check_coverage 270 covered, 4 dropped, 0 pending.
+- Lessons (prose words without code and Sources): m01-l05 1637, m05-l09 3061, m06-l05 3855, m06-l06 3193, m09-l06 3747. Sources added:
+  42 (19 AWS pages local/licence pending, 13 Reactor and Reactive Streams, 10 PostgreSQL, javadoc-objects, Fowler/Hohpe Tier C);
+  `pg-backup-file` fetched by mistake and unused. Reactor Core 3.8.8 pinned (evidence: Maven Central poms; the Boot page shows 4.2.0).
+- Snippets: 10 (m01-l05 4, m05-l09 6); `snippet_libs/pom.xml` gains reactor-core and reactor-test, `run_snippets` treats `reactor.`
+  imports as library snippets (test case added).
+- Blind check, first pass: m01-l05 86/109 items, 0/5 questions; m09-l06 126/141, 13/15; m05-l09 132/142, 9/17; m06-l05 155/174, 10/12;
+  m06-l06 129/145, 7/11. Commonest failures: repeating an earlier lesson beyond one cross-reference (m01-l01, m05-l07, m06-l02..l03,
+  m09-l02), dropped scope qualifiers (Lambda "Event Functions"), announcing sentences, glossary terms whose generic name already has
+  another sense (shard, partition key, concurrency, demand, optimizer, synchronous replication), and the length cue on keys.
+- Fix rounds: every rewrite rechecked; second fact failures deleted; dangling plain sentences, key points and glossary terms deleted
+  by the coordinator (E1-3, E1-7, E1-8); m05-l09 s070, lost with s069 on the same line, restored with an explicit subject and rechecked.
+  Trap for later rounds: deleting one sentence of a line can take its neighbour; a deletion can orphan a plain sentence or key point.
+- Questions published: m05-l09 8, m06-l05 8, m06-l06 6, m09-l06 13 (35); m01-l05 none (no candidate survived). Cases (requirements 6.4
+  as extended): m09-case-h 11 and m09-case-i 12 (9.6.d, under m09-l06), m01-case-a 15 (under m01-l05; 9 + 6 replacements). Built
+  only from verified questions, last verdict round wins. `wire_exercises.py` maps the new cases (CASE_LESSONS).
+- Glossary: 24 terms added; link_except added for g-monitor (verb senses), g-replay (m05-l09, m06-l05), g-propagation (m05-l09),
+  g-dead-letter-queue (m08-l02); `glossary-links.en.txt` and `lesson-refs.en.txt` regenerated after review.
+- Summaries (5), spec text (amendment 18, the 25 bullets, programme header) and README sentences blind-checked: all pass.
+- Not taught for lack of a stored source: deriving entities from requirements (1.5.a), the State pattern by name, BlockHound,
+  Micrometer tracing, RPO/RTO as terms, the lock queue behind a waiting `ALTER TABLE`, jsonb planner statistics, entity-cache
+  invalidation, operating cost of managed services.
+- Tests: `test_practice_presets.py` expects 10 cases (m01 + m09) and no longer caps plain code-reading questions at 100.
+- Closing run: `close_round.sh`: other courses and Android bundle byte-identical; backend 4902 passed, 35 skipped; frontend 2 golden
+  failures (the two reports above), fixed and rerun (87 passed); `tsc -b` clean; audits 0 problems (180 snippets, 1890 citations,
+  503 extracts in 1887 questions, 73 lessons in scope, 132 diagrams); lint 0 failures. `sh .husky/pre-push` passes. Playwright not run.
+- Cost ≈ 2.7M subagent tokens. Every new or changed text had a blind check; zero without one (coordinator deletions and the
+  byte-identical parts need none).
 
 **Round D4 fixes (2026-11-27), nothing committed.** Decisions D4-E-1..3 in `docs/backend-verification/d4/decisions.tsv`, cost rows in `d4/cost.tsv`, work and verdicts `docs/_work/backend-in-depth/d4fix/` (briefs, `extract.py`, `apply.py`, all `*.verdicts.tsv`).
 - 108 "<He/It/They/name/the page> rules out …" sentences in 36 attributed questions rewritten, source as subject, facts unchanged: 88 passed the first blind check; 19 retried (5 pass); 14 retried with the stored sentence as the that-clause (13 pass, 1 after a speaker fix). Failures were neighbouring source sentences pulled in and dropped qualifiers ("can", "most", "ideally").
@@ -111,15 +145,15 @@ Cost log: `docs/backend-verification/s2/cost.tsv` (~10M subagent tokens logged; 
 
 | Module | Title | Lessons | Bullet classes (S0) | State | Session | Notes |
 |---|---|---|---|---|---|---|
-| 01 | Pragmatic software design and patterns | 4 | F 1 F+X 4 J 7 drop 2 | done, gate tripped | S2 run 2 (2026-11-13) | 47 questions; l04 skipped by guard |
+| 01 | Pragmatic software design and patterns | 5 | F 1 F+X 4 J 7 drop 2 | done, gate tripped | S2 run 2 (2026-11-13) | 47 questions; l04 skipped by guard |
 | 02 | Algorithms and data structures | 7 | F+X 8 X 9 J 2 | done | S2+S3 (2026-11-14) | see «Module 02 — done» |
 | 03 | Modern JVM, concurrency and performance | 4 | F 11 F+X 4 J 1 | done | S2+S3 (2026-11-14) | see «Module 03 — done» |
 | 04 | Kotlin for Java developers | 5 | F 9 F+X 8 J 1 | done | S2+S3 (2026-11-14) | see «Module 04 — done» |
-| 05 | Spring Framework and Spring Boot internals | 8 | F 28 | done | S2+S3 (2026-11-14) | see «Module 05 — done» |
-| 06 | Relational persistence, transactions and SQL optimisation | 4 | F 11 | done | S2 (2026-11-13) | 88 questions after run-2 top-ups; see «S2 — module 06» |
+| 05 | Spring Framework and Spring Boot internals | 9 | F 28 | done | S2+S3 (2026-11-14) | see «Module 05 — done» |
+| 06 | Relational persistence, transactions and SQL optimisation | 6 | F 11 | done | S2 (2026-11-13) | 88 questions after run-2 top-ups; see «S2 — module 06» |
 | 07 | Networking and API design | 7 | F 24 F+X 1 J 3 | done | S2+S3 (2026-11-14) | see «Module 07 — done» |
 | 08 | Distributed systems, messaging and resilience | 7 | F 30 J 2 | done | S2+S3 (2026-11-14) | see «Module 08 — done» |
-| 09 | System design and data scalability | 5 | F 17 X 1 J 4 | done | S2+S3 (2026-11-14) | see «Module 09 — done» |
+| 09 | System design and data scalability | 6 | F 17 X 1 J 4 | done | S2+S3 (2026-11-14) | see «Module 09 — done» |
 | 10 | Platform, observability, security and AI integration | 6 | F 20 F+X 1 J 4 | done | S2+S3 (2026-11-14) | see «Module 10 — done» |
 | 11 | Code reading, debugging and testing | 6 | F 7 F+X 7 J 4 | done | S2+S3 (2026-11-14) | see «Module 11 — done» |
 | 12 | Staff-level technical leadership | 5 | J 17 drop 1 | done | S2+S3 (2026-11-14) | see «Module 12 — done» |

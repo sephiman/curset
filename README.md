@@ -1030,7 +1030,7 @@ Glyph: a calculator; accent ochre `#88521d` / `#d48f4a`. Stage 2 (round R3, `doc
 
 `backend-in-depth` is a self-paced, English-only course for senior backend engineers (requirements in
 `docs/backend-in-depth-course-requirements.md`, a delta to the oposiciones requirements), `draft` until session S3.
-Session S0 (2026-11-13) locked the programme (`content/backend-in-depth/programme.md`: 68 subsections, 249 bullets
+Session S0 (2026-11-13) locked the programme (`content/backend-in-depth/programme.md`: 68 subsections, 249 bullets, extended on 2026-12-11 to 73 and 274
 with stable ids such as `6.2.b` and their (J) marks), pinned a version per product (`sources/versions.yaml`, Java 25
 LTS, with the page that states each version registered in `sources/evidence.yaml` and kept outside git with the other sources) and stored the Tier A and Tier C
 sources (`sources/sources.yaml`: tier, product, version, URL, date, sha256, licence, `extract_allowed`, `storage`).
@@ -1062,6 +1062,9 @@ of one family per set. Round D4 added 9 more families (320 variants, lessons m01
 generators (37 in all). Its Part D (amendment 17) added attributed questions: a stem "According to AUTHOR in WORK, …"
 keyed to a stored sentence of a source that backs a lesson's `:::judgement` block, each wrong option contradicted by another
 sentence of the same source; 103 in 34 files `exercises/<lesson>-ex-attributed.yaml` (modules 01–03 and 06–12).
+Round E1 (amendment 18) wrote the five lessons of the extended programme (`m01-l05`, `m05-l09`, `m06-l05`, `m06-l06`,
+`m09-l06`), 35 quiz questions in their `-ex-1` files and three design cases (`m01-case-a` under `m01-l05`, `m09-case-h` and
+`m09-case-i` under `m09-l06`, declared by `wire_exercises.py`); snippets may import Reactor Core and Reactor Test 3.8.8.
 `tech_sources.py register-file` registers a file already in the repo (tier `course`; Markdown anchors from `#`
 headings), as `course-requirements` is. `docs/backend-verification/tools/close_round.sh` runs the closing checks.
 

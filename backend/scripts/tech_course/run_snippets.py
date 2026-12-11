@@ -37,7 +37,9 @@ DEFAULT_TIMEOUT = 30
 ISOLATION = ["unshare", "-rn", "--"]
 SUFFIXES = {".java", ".kt"}
 LIBS_GLOB = "libs/*"
-_LIBRARY_IMPORT = re.compile(r"^import\s+(?:static\s+)?(?:org\.springframework|org\.aspectj|kotlinx)\.", re.M)
+_LIBRARY_IMPORT = re.compile(
+    r"^import\s+(?:static\s+)?(?:org\.springframework|org\.aspectj|kotlinx|reactor)\.", re.M
+)
 
 
 class IsolationError(RuntimeError):

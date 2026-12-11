@@ -1,0 +1,31 @@
+id	lesson	decision	rule
+E1-0	-	Programme extended (amendment 18, requirements v1.5): 1.5, 5.9, 6.5, 6.6, 9.6; ORM bullets as 6.6 so written m05-l07 stays covered	amendment 18
+E1-1	m05-l09	Snippet libraries gain reactor-core and reactor-test (version managed by the Spring Boot 4.1.2 BOM: 3.8.8); run_snippets treats `reactor.` imports as library snippets; test case added	amendment 16
+E1-2	-	Four Sonnet writers: m01-l05; m05-l09; m06-l05 then m06-l06; m09-l06. Registry writes serialised with flock (e1/registry.lock)	CLAUDE.md subagents
+E1-m09-l06-1	m09-l06	AWS pages registered as the existing aws-* sources (tier A, version current, licence pending, extract_allowed false, local); two first fetches resolved to the wrong page (FIFO-queues.html, service-quotas.html), removed and refetched from sqs-fifo-queues.html and service-sizes-and-limits.html	amendment 11; S0 fetcher rules
+E1-m09-l06-2	m09-l06	9.6.c is J from fowler-hohpe-lock-in (Tier C, existing martinfowler.com rule); operating-cost comparison left out, no stored source	amendment 5
+E1-m09-l06-3	m09-l06	9.6.d is F: each case component is mapped to a managed service by a cited AWS sentence; Flink and the 400,000-vehicle sizing are not mapped (no stored source)	amendment 11
+E1-m01-l05-1	m01-l05	1.5.a entities-and-responsibilities part left out (no stored source states it; Tier B chapter lists only); written part is invariants at construction	amendment 5
+E1-m01-l05-2	m01-l05	1.5.b State pattern named only through the Refactoring catalog entry title line, in a J block; no pattern text from memory	amendment 11
+E1-m01-l05-3	m01-l05	1.5.c written as three J blocks attributed to JEP 409, JEP 441 and Parallel Change (Tier A JEP design text per amendment 11, Tier C Sato)	amendments 5, 11
+E1-m01-l05-4	m01-l05	Sources added: pg-ddl-constraints (PostgreSQL 18.7) and javadoc-objects (Java 25), both under existing licence rules	S0 rules
+E1-m06-l05-1	m06-l05	6.5.a: RPO and RTO are not defined by any stored source; the lesson teaches the facts behind them (archiving lag raises data lost, base backup interval versus replay time) without naming the terms	amendment 5
+E1-m06-l05-2	m06-l05	6.5.b: PostgreSQL 18 failover page is warm-standby-failover.html (failover.html is 404), stored as pg-failover; split brain and fencing are taught as the documentation words them (both systems think they are primary; STONITH)	amendment 11
+E1-m06-l05-3	m06-l05	6.5.d: the lock queue behind a waiting ALTER TABLE is stated by no stored source and no Tier C is stored, so it is not taught; the lesson teaches waiting, ACCESS EXCLUSIVE blocking SELECT, and lock_timeout	amendment 5
+E1-m06-l05-4	m06-l05	6.5.e: jsonb-specific planner statistics are stated by no stored source; only the per-column nature of statistics is taught	amendment 5
+E1-m06-l05-5	m06-l05	6.5.f: PostgreSQL 8.14.2 Designing JSON Documents is the only stored source; written as J attributed to the PostgreSQL 18 documentation	amendment 11
+E1-m05-l09-1	m05-l09	Reactor Core 3.8.8 is pinned from the reactor-bom 2025.0.8 pom (manages reactor-core and reactor-test 3.8.8) and the spring-boot-dependencies 4.1.2 pom (reactor-bom 2025.0.8), both on Maven Central; the current Spring Boot dependency-versions page lists Spring Boot 4.2.0 with Reactor 3.8.9, so it is not the evidence	amendment 9
+E1-m05-l09-2	m05-l09	5.9.a: the Reactive Streams specification is stored from the rendered GitHub page of README.md at v1.0.4 (reactive-streams-jvm-spec), because the raw README is a single anchor; MIT-0 licence rule added for github.com/reactive-streams/reactive-streams-jvm and its raw host	amendment 3
+E1-m05-l09-3	m05-l09	5.9.c: blocking-call detection is taught as the IllegalStateException that block(), blockFirst(), blockLast(), toIterable() and toStream() raise on the single and parallel schedulers; BlockHound is stored by no source, so it is not taught	amendment 5
+E1-m05-l09-4	m05-l09	5.9.e: tracing context is taught through the Reactor context-propagation page (ThreadLocal, Micrometer and SLF4J named there); no Micrometer Tracing page is stored for this lesson, so no tracing API is described	amendment 5
+E1-m05-l09-5	m05-l09	Licence rules added: projectreactor.io/docs/core/3.8.8/reference (copy notice of the guide, extracts allowed), projectreactor.io/docs/core/3.8.8/api (Apache-2.0 of the reactor-core repository), reactive-streams-jvm (MIT-0)	amendment 3
+E1-3	m01-l05	Coordinator deleted the original s011 blank-final sentence (failed fact; its rewrite r1-s007 failed again) and the orphan plain sentence on the compiler reporting a forgotten state; no new text	brief fix rounds
+E1-4	m05-l09	Reactor 3.8.8 evidence: Maven Central poms (reactor-bom 2025.0.8, spring-boot-dependencies 4.1.2) kept; the Boot dependency-versions page now shows 4.2.0, so it cannot state the pinned pair	S0 version rule
+E1-5	-	Cases m09-case-h, m09-case-i (9.6.d) and m01-case-a (1.5) by two Sonnet case writers; brief e1/brief-case-writer.md	amendment 18
+E1-m06-l06-1	m06-l06	6.6.a: open-in-view is named once with the m05-l07 citation and a pointer to 5.7; the lesson goes no further than the lazy-loading failure and its fixes	brief
+E1-m06-l06-2	m06-l06	6.6.e: no stored anchor states how the entity cache is invalidated, so the lesson teaches the cache concurrency strategies and the collection and query invalidation that anchors do state	amendment 5
+E1-m06-l06-3	m06-l06	questions carry extract null: hibernate-user-guide has no extract licence	S0 licence rules
+E1-6	m05-l09	Coordinator restored s070 (lost with s069 on the same line) with an explicit subject "An error-handling operator" instead of "It"; rechecked	brief fix rounds
+E1-7	m06-l06	Coordinator deletions after recheck 1: key point on JOIN FETCH Cartesian product, g-detachment, two uncited anchors from the 6.6.a Sources line; q09 discarded	brief fix rounds
+E1-8	m06-l05	Coordinator deletions after recheck 1: "The statement waits.", s079, s120 (second fact fail), s138 row, key points s168-s169; q12 discarded	brief fix rounds
+E1-9	-	Exercise files built from verified questions only (last verdict round wins): m05-l09 8, m06-l05 8, m06-l06 6, m09-l06 13; m01-l05 none. Cases m09-case-h 11, m09-case-i 12. wire_exercises maps the new cases to m09-l06 and m01-l05. 24 verified glossary terms appended as written (candidates already in glossary format)	amendment 18

@@ -7,6 +7,7 @@ entry the programme marks (J) (and every bullet of module 12, which section 9 de
 `[F]` is the programme's mark, not the final class: the source coverage report
 (`docs/backend-verification/s0/source-coverage.md`) may turn an `[F]` bullet into X, J or dropped.
 Ids are permanent; a later programme change appends ids and never renumbers.
+Extended on 2026-12-11 (requirements amendment 18): subsections 1.5, 5.9, 6.5, 6.6 and 9.6 appended.
 
 
 This is the programme the scope and coverage audits use. S0 copies it literally to `content/backend-in-depth/programme.md`. Entries marked (J) are judgement by nature.
@@ -31,6 +32,11 @@ This is the programme the scope and coverage audits use. S0 copies it literally 
   - `1.4.a` [J] Review checklist for assistant-generated code: unnecessary dependencies, broken encapsulation, leaky abstractions, hidden debt. (J)
   - `1.4.b` [F] Subtle failures typical of generated Java/Spring code: `@Transactional` on self-invocation, blocking `ForkJoinPool.commonPool()` from `CompletableFuture`, broken interrupt handling.
   - `1.4.c` [J] Explaining and defending each design decision in a take-home review. (J)
+- **1.5 Object-oriented design of a small system**
+  - `1.5.a` [F] From requirements to classes: entities, responsibilities, invariants and where each invariant is enforced.
+  - `1.5.b` [F] Explicit lifecycles: states and transitions modelled as a state machine (State pattern, sealed types) instead of flags.
+  - `1.5.c` [J] Extension points: judging which design absorbs a new requirement without changing existing code. (J)
+  - `1.5.d` [F] Concurrency in the model: which invariants an object guards in memory and which the database must guard (constraints, locks; see 6.2).
 
 ### Module 02 — Algorithms and data structures
 
@@ -148,6 +154,13 @@ This is the programme the scope and coverage audits use. S0 copies it literally 
   - `5.8.a` [F] Actuator: health groups, metrics, management endpoints.
   - `5.8.b` [F] Start-up and shutdown events; graceful shutdown.
   - `5.8.c` [F] Test slices (`@WebMvcTest`, `@DataJpaTest`), `@SpringBootTest`, test-context caching, `@ServiceConnection` with Testcontainers.
+- **5.9 Reactive programming with Project Reactor**
+  - `5.9.a` [F] The Reactive Streams contract: `Publisher`, `Subscriber`, `Subscription`, demand and backpressure.
+  - `5.9.b` [F] `Mono` and `Flux`: assembly versus subscription, cold and hot publishers.
+  - `5.9.c` [F] Schedulers: `publishOn` versus `subscribeOn`; blocking calls inside a reactive chain and how to detect them.
+  - `5.9.d` [F] Errors, retries and timeouts: `onErrorResume`, `onErrorMap`, `retryWhen` with backoff, `timeout`.
+  - `5.9.e` [F] Context propagation: the Reactor `Context`, tracing and logging context across operators and threads.
+  - `5.9.f` [F] Debugging and testing: assembly tracing, `checkpoint`, `StepVerifier` with virtual time.
 
 ### Module 06 — Relational persistence, transactions and SQL optimisation
 
@@ -166,6 +179,19 @@ This is the programme the scope and coverage audits use. S0 copies it literally 
   - `6.3.d` [F] ORM anti-patterns: N+1, fetch joins, DTO projections, session management, write batching.
 - **6.4 Zero-downtime schema evolution**
   - `6.4.a` [F] Expand and contract with Flyway or Liquibase, `CREATE INDEX CONCURRENTLY`, batched backfill, backward compatibility.
+- **6.5 Operating a relational database in production**
+  - `6.5.a` [F] Backup and recovery: base backups and write-ahead log archiving, point-in-time recovery, RPO and RTO.
+  - `6.5.b` [F] High availability: synchronous versus asynchronous standbys, failover and promotion, split brain and fencing, data lost on failover (see 8.5 and 9.2).
+  - `6.5.c` [F] Finding slow queries in production: per-statement statistics (`pg_stat_statements`), stale planner statistics and `ANALYZE`, plan regressions.
+  - `6.5.d` [F] Lock levels taken by DDL, the lock queue behind a waiting `ALTER TABLE`, and bounding it with `lock_timeout` (see 6.4).
+  - `6.5.e` [F] Semi-structured columns with `jsonb`: operators, GIN indexing, and what it gives up in constraints and planner statistics.
+  - `6.5.f` [J] Choosing between a `jsonb` column and a relational schema. (J)
+- **6.6 ORM mapping decisions**
+  - `6.6.a` [F] Lazy loading outside the persistence context: `LazyInitializationException` and how `open-in-view` hides it (see 5.7).
+  - `6.6.b` [F] Entity identity and equality: `equals` and `hashCode` before and after persisting, in sets and across persistence contexts.
+  - `6.6.c` [F] Identifier generation (`IDENTITY`, `SEQUENCE` with pooled optimisers, UUID) and its effect on insert batching.
+  - `6.6.d` [F] Inheritance mapping: single table, joined, table per class, and the queries each produces.
+  - `6.6.e` [F] Second-level and query caches: what they store, how they are invalidated, when they help.
 
 ### Module 07 — Networking and API design
 
@@ -276,6 +302,11 @@ This is the programme the scope and coverage audits use. S0 copies it literally 
   - `9.5.c` [F] Redis internals: data structures, single-threaded execution, RDB and AOF persistence, eviction policies, Sentinel and Cluster.
   - `9.5.d` [F] Elasticsearch internals: inverted index, segments and merges, refresh, shards and replicas, analysers, BM25, deep pagination.
   - `9.5.e` [J] Choosing between document, key-value, wide-column and time-series stores. (J)
+- **9.6 Managed cloud services in system design**
+  - `9.6.a` [F] The building blocks of this module as managed services of one cloud provider (AWS as the reference): queues and topics, event logs, key-value and document stores, object storage, functions.
+  - `9.6.b` [F] Limits and semantics that change a design: delivery guarantees, ordering, visibility timeouts, item size and partition throughput limits, cold starts.
+  - `9.6.c` [J] Managed service versus self-operated: operating cost, lock-in, limits. (J)
+  - `9.6.d` [F] The notification platform (9.4.c) and the ingestion pipeline (9.4.d) built on managed services.
 
 ### Module 10 — Platform, observability, security and AI integration
 

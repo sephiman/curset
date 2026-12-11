@@ -4,7 +4,7 @@
 # content change that moves a link shows up here as a diff. Do not hand-edit — fix the prose or
 # the entry's `match` / `link` / `link_except` in glossary.yaml and regenerate.
 #
-# 153 web marks · 43 of them also a PDF link · 231 linkable terms the book never links
+# 171 web marks · 43 of them also a PDF link · 255 linkable terms the book never links
 #
 # lesson   policy  term id                      context, with the marked words in «»
 m00-l01  WP      g-observability              Platform, «observability», security and AI integration goes from the ob…
@@ -24,6 +24,9 @@ m01-l04  W       g-advice                     …roxy can delegate to all of the
 m01-l04  W       g-cglib                      With «CGLIB» proxying, final methods and private methods c…
 m01-l04  WP      g-weaving                    …eclared annotations are not recognized by the «weaving» infrastructure when using AspectJ mode, so th…
 m01-l04  WP      g-self-injection             Use «self injection» and invoke methods on the proxy via the self …
+m01-l05  W       g-compact-constructor        …ce. Records give that check a short form, the «compact constructor».
+m01-l05  W       g-record-class               «Record classes» are implicitly final, so a sealed hierarchy o…
+m01-l05  W       g-sealed-class               Instead of inspecting an instance of a «sealed class» with if-else chains, user code can use a
 m02-l01  W       g-iterator                   is structurally modified while an «iterator» is in use, the iterator throws an exception u…
 m02-l01  WP      g-deque                      Array «deques» have no capacity restrictions and grow as nec…
 m02-l03  W       g-iterator                   «Iterators» allow the caller to remove elements from the …
@@ -44,6 +47,8 @@ m02-l07  W       g-binary-heap                Dijkstra's algorithm with a «bina
 m02-l07  W       g-path-compression           Disjoint sets with union by rank and «path compression»
 m03-l01  WP      g-sum-of-pauses              The «sum of pauses» is the total amount of time that the applicat…
 m03-l01  WP      g-jdk-mission-control        …ve set can be monitored by using JConsole and «JDK Mission Control», and the memory usage information can also be…
+m03-l01  W       g-monitor                    …ans that the thread is blocked, waiting for a «monitor» lock (
+m03-l02  W       g-monitor                    An unlock action on a «monitor» synchronizes-with all subsequent lock actions…
 m03-l02  W       g-work-stealing              mainly by virtue of employing «work-stealing» (
 m03-l02  W       g-common-pool                The «common pool» is used by any
 m03-l02  W       g-iterator                   The «iterators» of a
@@ -52,6 +57,7 @@ m03-l03  W       g-work-stealing              The JDK's virtual thread scheduler
 m03-l03  W       g-common-pool                …scheduler's ForkJoinPool is distinct from the «common pool», which operates in LIFO mode (
 m03-l03  WP      g-flight-recorder            JDK «Flight Recorder» can associate events from application code, s…
 m03-l03  W       g-thread-dump                The JDK's traditional «thread dump», obtained with
+m03-l03  W       g-monitor                    …nvokes a synchronized instance method and the «monitor» is held by another thread, the virtual thread…
 m03-l03  W       g-observability              …llation, improving reliability, and enhancing «observability» (
 m04-l02  W       g-record-pattern             …0 enhances the Java programming language with «record patterns» to deconstruct record values (
 m04-l02  W       g-pattern-matching           Extending «pattern matching» to
@@ -81,6 +87,7 @@ m05-l06  W       g-aop-proxy                  …ccessDeniedException is thrown.
 m05-l07  WP      g-optimistic-locking         «Optimistic locking» detects conflicting updates to the same entit…
 m05-l08  W       g-auto-configuration         are secured by Spring Boot «auto-configuration» (
 m05-l08  W       g-observability              …gs let a meter be drilled down dimensionally. «Observability» consists of logging, metrics and traces, and …
+m05-l09  W       g-virtual-thread             «Virtual threads», the other answer to blocking, are taught in …
 m06-l01  WP      g-partitioned-table          Autovacuum does not process «partitioned tables» directly, but it does process their partition…
 m06-l01  WP      g-nonrepeatable-read         «Nonrepeatable read»
 m06-l01  WP      g-serialization-anomaly      «Serialization anomaly»
@@ -91,10 +98,16 @@ m06-l03  W       g-partitioned-table          The «partitioned table» itself i
 m06-l03  W       g-persistence-context        …n-level cache, so they are all managed by the «persistence context» when the transaction ends (
 m06-l04  W       g-partial-index              Concurrent builds of expression indexes and «partial indexes» are supported (
 m06-l04  W       g-partitioned-table          Concurrent index builds on «partitioned tables» are currently not supported (
+m06-l05  W       g-partitioned-table          The autovacuum daemon does not process «partitioned tables», so a manual
+m06-l06  W       g-persistence-context        … time code touches it, and that needs an open «persistence context». When the context has closed, touching the as…
+m06-l06  W       g-detached-entity            The Jakarta Persistence specification says a «detached entity»'s available state includes any persistent fie…
+m06-l06  W       g-flushing                   , by persisting and «flushing» first, works, but the guide calls that often …
+m06-l06  W       g-unique-constraint          If only the entity identifier provides a «unique constraint», it can be used for equality with a workaroun…
 m07-l01  WP      g-http-pipelining            HTTP/1.1 added request «pipelining», but this only partially addressed request co…
 m07-l02  W       g-congestion-window          …ary network traffic and makes the initial TCP «congestion window» fill quickly (
 m07-l02  WP      g-safe-method                …pelined requests in parallel if they all have «safe methods», but it must send the corresponding responses…
 m07-l02  WP      g-idempotent-method          «Idempotent methods» are significant to pipelining because they ca…
+m07-l02  W       g-exponential-backoff        …ttempt failed, user agents might introduce an «exponential backoff» delay to avoid overloading a potentially alre…
 m07-l03  WP      g-consistent-hashing         …ocumentation, a ring hash balancer implements «consistent hashing»: each host is mapped onto a circle by hashing…
 m07-l03  WP      g-readiness-probe            Kubernetes provides «readiness probes» to detect and mitigate these situations (
 m07-l04  WP      g-lost-update-problem        …thods, such as PUT and DELETE, to prevent the «lost update problem»: one client accidentally overwriting the work…
@@ -102,14 +115,17 @@ m07-l05  W       g-idempotent-method          «Idempotent methods» are disting
 m07-l05  W       g-entity-tag                 field in a response provides the current «entity tag» for the selected representation (
 m07-l05  W       g-strong-validator           An entity tag can be either a weak or a «strong validator», with strong being the default (
 m07-l05  W       g-conditional-request        …alse, the origin server MAY indicate that the «conditional request» failed by responding with a
+m07-l05  W       g-exponential-backoff        …retry schedule spanning multiple days with an «exponential backoff» and some random jitter. A delivery is success…
 m07-l05  WP      g-quota-policy               , a «quota policy» defined by the server that client requests wi…
 m07-l06  WP      g-deadline-propagation-grpc  In some languages «deadline propagation» needs to be explicitly enabled, for example i…
 m07-l06  WP      g-wire-safe-change           «Wire-safe changes» are ones where it is fully safe to evolve the…
 m07-l07  W       g-problem-details            Clients consuming «problem details» MUST ignore any extension members that they d…
 m07-l07  WP      g-deprecation                …oper where to find more information about the «deprecation» (
 m08-l01  W       g-sequential-consistency     Reads in ZooKeeper are «sequentially consistent», because read operations will appear to take …
+m08-l02  W       g-exponential-backoff        With an «exponential backoff» of 1000ms, a multiplier of 2 and 4 max attemp…
 m08-l03  WP      g-saga                       According to Chris Richardson, a «saga» is a reliably coordinated sequence of local t…
 m08-l03  W       g-idempotency-key            …etry can repeat an external call, so a stable «idempotency key» is used when that call must tolerate repetiti…
+m08-l04  W       g-exponential-backoff        …0000 milliseconds for six retries of a capped «exponential backoff» with an initial wait of 1000 ms, a multiplier…
 m08-l04  W       g-token-bucket               …the data shapes needed for sliding window and «token bucket» algorithms (
 m08-l04  W       g-sliding-window-log         On each new attempt, a Redis «sliding window log» removes the entries older than the window, co…
 m08-l04  W       g-quota-policy               header field of the IETF HTTP API draft is a «quota policy», defined by the server, that client HTTP requ…
@@ -123,6 +139,7 @@ m08-l07  W       g-back-pressure              A «back pressure» warning for a 
 m09-l01  WP      g-quantile                   The «φ-quantile» is the observation value that ranks at number…
 m09-l01  WP      g-lsm-tree                   The O'Neil paper that introduces the «LSM-tree» sizes an index this way: entries are generate…
 m09-l01  W       g-idempotency-key            An «idempotency key» is a unique value generated by the client whi…
+m09-l02  W       g-hot-standby                On a «hot standby», the WAL-logged action already occurred on th…
 m09-l04  W       g-token-bucket               …the data shapes needed for sliding window and «token bucket» algorithms (
 m09-l04  W       g-predicate-locking          …uarantee true serializability PostgreSQL uses «predicate locking» (
 m09-l04  W       g-safety-property            The «safety property» of the Redis distributed lock design is mutua…
@@ -149,6 +166,7 @@ m10-l06  W       g-proxy-class                …ndles strings separately and re
 m10-l06  W       g-span                       Internal trace IDs, «span» IDs, or baggage items might reveal sensitive …
 m10-l06  W       g-threat-modeling            STRIDE is a mature and popular «threat modeling» technique and mnemonic originally developed b…
 m11-l02  W       g-happens-before             …by another thread only if the write operation «happens-before» the read operation (
+m11-l02  W       g-monitor                    An unlock of a «monitor» happens-before every subsequent lock of that …
 m11-l02  W       g-data-race                  …pens-before relationship is said to contain a «data race» (
 m11-l02  W       g-correctly-synchronized     A program is «correctly synchronized» if and only if all sequentially consistent ex…
 m11-l02  W       g-sequential-consistency     … is correctly synchronized if and only if all «sequentially consistent» executions are free of data races (
@@ -194,9 +212,12 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-changelog-topic
 #   g-changeset
 #   g-chaos-engineering
+#   g-check-constraint
 #   g-circular-dependency
 #   g-closed-model
 #   g-closed-world-assumption
+#   g-cold-publisher
+#   g-cold-start
 #   g-common-pool
 #   g-compact-constructor
 #   g-condition-evaluation-report
@@ -213,16 +234,19 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-data-class
 #   g-data-race
 #   g-dead-code-elimination
+#   g-dead-letter-queue
 #   g-deadline
 #   g-declaration-site-variance
 #   g-default-deny-policy
 #   g-default-profile
+#   g-degenerate-state
 #   g-delegating-filter-proxy
 #   g-depth-first-search
 #   g-design-doc
 #   g-detached-entity
 #   g-dirty-checking
 #   g-dirty-read
+#   g-discriminator-column
 #   g-disjoint-set-data-structure
 #   g-dispatcher-servlet
 #   g-dynamic-consistency-boundary
@@ -232,10 +256,13 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-entity-tag
 #   g-equivalent-mutation
 #   g-event-time
+#   g-exponential-backoff
+#   g-extended-statistics
 #   g-fail-fast-iterator
 #   g-fencing-token
 #   g-filter-chain-proxy
 #   g-flushing
+#   g-foreign-key-constraint
 #   g-fresh-response
 #   g-gatherer
 #   g-gauge
@@ -258,10 +285,13 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-hexagonal-architecture
 #   g-hopping-window
 #   g-hot-flow
+#   g-hot-publisher
+#   g-hot-standby
 #   g-hpack
 #   g-http-message-converter
 #   g-id-token
 #   g-idempotency-key
+#   g-in-flight-message
 #   g-index-only-scan
 #   g-ingress
 #   g-inline-class
@@ -271,6 +301,7 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-invocation-handler
 #   g-join-point
 #   g-joint-consensus
+#   g-jsonb-containment
 #   g-last-stable-offset
 #   g-linearizability
 #   g-lite-mode
@@ -287,6 +318,7 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-memtable
 #   g-metaspace
 #   g-migrations
+#   g-monitor
 #   g-mutable-reduction
 #   g-mutant
 #   g-mvcc
@@ -304,6 +336,8 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-platform-thread
 #   g-platform-type
 #   g-pod-disruption-budget
+#   g-point-in-time-recovery
+#   g-polymorphic-query
 #   g-predicate-locking
 #   g-proactive-negotiation
 #   g-processing-time
@@ -318,6 +352,7 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-proxy-class
 #   g-qos-class
 #   g-quality-of-service-class
+#   g-query-cache
 #   g-readiness-state
 #   g-record-class
 #   g-record-pattern
@@ -335,6 +370,7 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-row-security-policy
 #   g-safety-property
 #   g-scoped-value
+#   g-second-level-cache
 #   g-security-context-holder
 #   g-security-filter-chain
 #   g-security-token-service
@@ -360,6 +396,7 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-starter
 #   g-startup-probe
 #   g-stateful-lambda
+#   g-stonith
 #   g-stratum
 #   g-strong-validator
 #   g-structural-modification
@@ -368,12 +405,14 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-supervisor-job
 #   g-svid
 #   g-tail-sampling
+#   g-terminal-state
 #   g-test-coroutine-scheduler
 #   g-thread-dump
 #   g-thread-local-variable
 #   g-threat-modeling
 #   g-three-way-handshake
 #   g-time-wait
+#   g-timeline
 #   g-tlab
 #   g-toil
 #   g-token-bucket
@@ -385,12 +424,15 @@ m12-l04  WP      g-technical-debt             …g reliability problems, includi
 #   g-translog
 #   g-tumbling-window
 #   g-type-erasure
+#   g-unique-constraint
 #   g-unknown-fields
 #   g-uuidv7
 #   g-virtual-node
 #   g-virtual-thread
+#   g-warm-standby
 #   g-watermark
 #   g-weak-validator
+#   g-witness-server
 #   g-work-stealing
 #   g-wrapped-exception
 #   g-write-ahead-logging

@@ -1,6 +1,6 @@
 # Backend Engineering in Depth — course requirements
 
-Version 1.1 · 2026-11-12, amended to v1.4 (amendment 17) on 2026-11-27 · slug `backend-in-depth` · language: English only
+Version 1.1 · 2026-11-12, amended to v1.5 (amendment 18) on 2026-12-11 · slug `backend-in-depth` · language: English only
 
 This document is a **delta**. The base is `docs/age-administrativo-course-requirements.md`; the provenance and generator rules come from `docs/age-auxiliar-course-requirements.md`; the staged build comes from `docs/aeat-agentes-course-requirements.md`. Where this document is silent, the base applies. Where it conflicts, this document wins. `CLAUDE.md` and `docs/prose-voice.md` apply unchanged.
 
@@ -225,6 +225,11 @@ This is the programme the scope and coverage audits use. S0 copies it literally 
   - Review checklist for assistant-generated code: unnecessary dependencies, broken encapsulation, leaky abstractions, hidden debt. (J)
   - Subtle failures typical of generated Java/Spring code: `@Transactional` on self-invocation, blocking `ForkJoinPool.commonPool()` from `CompletableFuture`, broken interrupt handling.
   - Explaining and defending each design decision in a take-home review. (J)
+- **1.5 Object-oriented design of a small system**
+  - From requirements to classes: entities, responsibilities, invariants and where each invariant is enforced.
+  - Explicit lifecycles: states and transitions modelled as a state machine (State pattern, sealed types) instead of flags.
+  - Extension points: judging which design absorbs a new requirement without changing existing code. (J)
+  - Concurrency in the model: which invariants an object guards in memory and which the database must guard (constraints, locks; see 6.2).
 
 ### Module 02 — Algorithms and data structures
 
@@ -342,6 +347,13 @@ This is the programme the scope and coverage audits use. S0 copies it literally 
   - Actuator: health groups, metrics, management endpoints.
   - Start-up and shutdown events; graceful shutdown.
   - Test slices (`@WebMvcTest`, `@DataJpaTest`), `@SpringBootTest`, test-context caching, `@ServiceConnection` with Testcontainers.
+- **5.9 Reactive programming with Project Reactor**
+  - The Reactive Streams contract: `Publisher`, `Subscriber`, `Subscription`, demand and backpressure.
+  - `Mono` and `Flux`: assembly versus subscription, cold and hot publishers.
+  - Schedulers: `publishOn` versus `subscribeOn`; blocking calls inside a reactive chain and how to detect them.
+  - Errors, retries and timeouts: `onErrorResume`, `onErrorMap`, `retryWhen` with backoff, `timeout`.
+  - Context propagation: the Reactor `Context`, tracing and logging context across operators and threads.
+  - Debugging and testing: assembly tracing, `checkpoint`, `StepVerifier` with virtual time.
 
 ### Module 06 — Relational persistence, transactions and SQL optimisation
 
@@ -360,6 +372,19 @@ This is the programme the scope and coverage audits use. S0 copies it literally 
   - ORM anti-patterns: N+1, fetch joins, DTO projections, session management, write batching.
 - **6.4 Zero-downtime schema evolution**
   - Expand and contract with Flyway or Liquibase, `CREATE INDEX CONCURRENTLY`, batched backfill, backward compatibility.
+- **6.5 Operating a relational database in production**
+  - Backup and recovery: base backups and write-ahead log archiving, point-in-time recovery, RPO and RTO.
+  - High availability: synchronous versus asynchronous standbys, failover and promotion, split brain and fencing, data lost on failover (see 8.5 and 9.2).
+  - Finding slow queries in production: per-statement statistics (`pg_stat_statements`), stale planner statistics and `ANALYZE`, plan regressions.
+  - Lock levels taken by DDL, the lock queue behind a waiting `ALTER TABLE`, and bounding it with `lock_timeout` (see 6.4).
+  - Semi-structured columns with `jsonb`: operators, GIN indexing, and what it gives up in constraints and planner statistics.
+  - Choosing between a `jsonb` column and a relational schema. (J)
+- **6.6 ORM mapping decisions**
+  - Lazy loading outside the persistence context: `LazyInitializationException` and how `open-in-view` hides it (see 5.7).
+  - Entity identity and equality: `equals` and `hashCode` before and after persisting, in sets and across persistence contexts.
+  - Identifier generation (`IDENTITY`, `SEQUENCE` with pooled optimisers, UUID) and its effect on insert batching.
+  - Inheritance mapping: single table, joined, table per class, and the queries each produces.
+  - Second-level and query caches: what they store, how they are invalidated, when they help.
 
 ### Module 07 — Networking and API design
 
@@ -470,6 +495,11 @@ This is the programme the scope and coverage audits use. S0 copies it literally 
   - Redis internals: data structures, single-threaded execution, RDB and AOF persistence, eviction policies, Sentinel and Cluster.
   - Elasticsearch internals: inverted index, segments and merges, refresh, shards and replicas, analysers, BM25, deep pagination.
   - Choosing between document, key-value, wide-column and time-series stores. (J)
+- **9.6 Managed cloud services in system design**
+  - The building blocks of this module as managed services of one cloud provider (AWS as the reference): queues and topics, event logs, key-value and document stores, object storage, functions.
+  - Limits and semantics that change a design: delivery guarantees, ordering, visibility timeouts, item size and partition throughput limits, cold starts.
+  - Managed service versus self-operated: operating cost, lock-in, limits. (J)
+  - The notification platform (9.4.c) and the ingestion pipeline (9.4.d) built on managed services.
 
 ### Module 10 — Platform, observability, security and AI integration
 
@@ -626,3 +656,12 @@ Built only from public material (Tier C). Everything is class J and attributed.
        not mention is not allowed.
     e. The explanation reports what the source states, with an extract where the licence allows one. The question never
        presents the judgement as a fact of the field.
+18. 2026-12-11. Programme extension. Section 9 and `programme.md` gain subsections 1.5 (object-oriented design of a
+    small system), 5.9 (Project Reactor), 6.5 (operating a relational database in production), 6.6 (ORM mapping
+    decisions) and 9.6 (managed cloud services): 25 new bullets with new ids, none renumbered. Section 5 becomes 73
+    lessons. The ORM bullets form their own subsection instead of extending 5.7, so the written lesson m05-l07 stays
+    covered. The five lessons are pending until written: they enter `course.yaml` only when written, the coverage
+    audit counts their bullets as pending, and each bullet gets a row in the source coverage report before writing,
+    under the rules of section 3.3 and amendments 5 and 11. Section 6.4 is extended: lesson m01-l05 also gets `case`
+    exercises (a given class design and a changed requirement, keyed questions, no free text), and bullet 9.6.d gets
+    one case per blueprint it rebuilds.

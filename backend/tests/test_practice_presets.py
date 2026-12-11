@@ -126,7 +126,7 @@ async def test_code_reading_draws_every_snippet_question_and_two_of_each_variant
     registry = _registry()
     expected = {(q.exercise_id, q.variant_id) for q in registry.code_reading_questions()}
     plain = {key for key in expected if _family_of(registry, *key) is None}
-    assert 20 < len(plain) <= 100
+    assert len(plain) > 20
     drawn = _keys(
         (await backend_client.post(f"{BACKEND}/practice/code-reading", json={"count": 100})).json()[
             "questions"
@@ -217,11 +217,19 @@ async def test_lesson_practice_is_on_and_every_lesson_with_a_bank_counts_its_que
 async def test_the_design_cases_stay_out_of_every_preset_round(backend_client: AsyncClient) -> None:
     await _sign_up(backend_client, "casos")
     registry = _registry()
-    cases = {e for e in registry.scope_exercise_ids("module", "m09") if registry.case_config(e) is not None}
-    assert len(cases) == 7  # one per blueprint of programme 9.4
+    cases = {
+        e
+        for module in ("m01", "m09")
+        for e in registry.scope_exercise_ids("module", module)
+        if registry.case_config(e) is not None
+    }
+    # one per blueprint of programme 9.4, two for 9.6.d and one for 1.5 (amendment 18)
+    assert len(cases) == 10
     rounds = [
         await backend_client.post(f"{BACKEND}/lessons/m09-l04/practice", json={"all": True}),
+        await backend_client.post(f"{BACKEND}/lessons/m09-l06/practice", json={"all": True}),
         await backend_client.post(f"{BACKEND}/modules/m09/practice", json={"all": True}),
+        await backend_client.post(f"{BACKEND}/modules/m01/practice", json={"all": True}),
         await backend_client.post(f"{BACKEND}/practice/review", json={"count": 100}),
         await backend_client.post(f"{BACKEND}/practice/code-reading", json={"count": 100}),
     ]

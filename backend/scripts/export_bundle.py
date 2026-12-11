@@ -216,9 +216,8 @@ def inventory_violations(
                 fail(path, f"reference mark kind {node.get('refKind')!r} is neither module nor lesson")
             if not node.get("refId"):
                 fail(path, "reference mark carries no refId")
-        elif kind in ("text", "inlineCode"):
-            if not isinstance(node.get("value"), str):
-                fail(path, f"{kind} carries no string value")
+        elif kind in ("text", "inlineCode") and not isinstance(node.get("value"), str):
+            fail(path, f"{kind} carries no string value")
         # `data.hName` is `remarkDirectiveToHast`'s work: its presence means the export tapped the
         # pipeline one plugin too late and is shipping instructions for a DOM the app does not have.
         if "hName" in (node.get("data") or {}) and kind in ("containerDirective", "leafDirective"):

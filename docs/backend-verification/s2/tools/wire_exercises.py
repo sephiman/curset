@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Declare each built exercise file (`exercises/<lesson>-ex-<name>.yaml`, `exercises/m09-case-*.yaml`) under its lesson in
+"""Declare each built exercise file (`exercises/<lesson>-ex-<name>.yaml`, `exercises/m*-case-*.yaml`) under its lesson in
 course.yaml; the registry only loads exercises a lesson declares. Idempotent.
 
     python wire_exercises.py [--course-dir content/backend-in-depth] [--case m09-l04=case-rate-limiter ...]
@@ -12,8 +12,9 @@ import re
 from pathlib import Path
 
 _LESSON = re.compile(r"^    - id: (m\d{2}-l\d{2})$")
-# requirements 6.4: one case per blueprint of programme section 9.4, so every built case belongs to lesson 9.4
+# requirements 6.4: one case per blueprint of programme section 9.4 belongs to lesson 9.4; amendment 18 adds the cases below
 CASE_LESSON = "m09-l04"
+CASE_LESSONS = {"m09-case-h": "m09-l06", "m09-case-i": "m09-l06", "m01-case-a": "m01-l05"}
 
 
 def declared_block(exercises: list[tuple[str, str]]) -> list[str]:
@@ -59,8 +60,8 @@ def main() -> None:
     for path in sorted((args.course_dir / "exercises").glob("m*-l*-ex-*.yaml")):
         lesson = path.name.split("-ex-", 1)[0]
         wanted.setdefault(lesson, []).append((path.stem, "quiz"))
-    for path in sorted((args.course_dir / "exercises").glob("m09-case-*.yaml")):
-        wanted.setdefault(CASE_LESSON, []).append((path.stem, "case"))
+    for path in sorted((args.course_dir / "exercises").glob("m*-case-*.yaml")):
+        wanted.setdefault(CASE_LESSONS.get(path.stem, CASE_LESSON), []).append((path.stem, "case"))
     for pair in args.case:
         lesson, case = pair.split("=", 1)
         wanted.setdefault(lesson, []).append((case, "case"))

@@ -1191,7 +1191,7 @@ terms:
 - id: g-replay
   en: replay
   origin: m08-l06
-  link_except: [m04-l03, m07-l05, m08-l03, m08-l07, m09-l05, m10-l02]  # there the word means SharedFlow cache, webhook replay attacks, workflow, Flink, Redis AOF or token replay, not Axon event replay
+  link_except: [m04-l03, m05-l09, m06-l05, m07-l05, m08-l03, m08-l07, m09-l05, m10-l02]  # there the word means SharedFlow cache, Reactor replay to late subscribers, WAL replay in recovery, webhook replay attacks, workflow, Flink, Redis AOF or token replay, not Axon event replay
   definition:
     en: Handling events again by adjusting the position on the stream. It is a feature supported by the streaming
       event processor.
@@ -1326,7 +1326,7 @@ terms:
 - id: g-propagation
   en: propagation
   origin: m10-l01
-  link_except: [m05-l04, m08-l06]  # there the word means transaction or event propagation, not context propagation
+  link_except: [m05-l04, m05-l09, m08-l06]  # there the word means transaction or event propagation, or Reactor context propagation across operators, not between services
   definition:
     en: The mechanism that moves context between services and processes. It serializes or deserializes the context
       object and provides the relevant information to be propagated from one service to another.
@@ -2142,3 +2142,187 @@ terms:
   origin: m12-l03
   definition:
     en: A statement that some capability presumed to be needed in the future should not be built now.
+
+# jls-17#jls-17.1
+- id: g-monitor
+  en: monitor
+  origin: m01-l05
+  link_except: [m03-l04, m06-l01, m07-l01, m07-l05, m10-l01, m10-l03, m10-l05, m10-l06]  # there the word is the verb or a status monitor, not the Java object monitor
+  definition:
+    en: What each object in Java is associated with, and which a thread can lock or unlock. Only one thread at a time may hold a lock on a monitor.
+
+# pg-ddl-constraints#DDL-CONSTRAINTS-CHECK-CONSTRAINTS
+- id: g-check-constraint
+  en: check constraint
+  origin: m01-l05
+  definition:
+    en: A constraint that specifies that the value in a certain column must satisfy a Boolean expression.
+
+# pg-ddl-constraints#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS
+- id: g-unique-constraint
+  en: unique constraint
+  origin: m01-l05
+  definition:
+    en: A constraint that ensures that the data contained in a column, or a group of columns, is unique among all the rows in the table.
+
+# pg-ddl-constraints#DDL-CONSTRAINTS-FK
+- id: g-foreign-key-constraint
+  en: foreign key constraint
+  origin: m01-l05
+  definition:
+    en: A constraint that specifies that the values in a column, or a group of columns, must match the values appearing in some row of another table.
+
+# reactive-streams-jvm-spec#glossary
+- id: g-terminal-state
+  en: terminal state
+  origin: m05-l09
+  definition:
+    en: 'For a Publisher: when onComplete or onError has been signalled. For a Subscriber: when an onComplete or onError
+      has been received.'
+
+# reactor-ref-hot-cold#page-title
+- id: g-cold-publisher
+  en: cold publisher
+  origin: m05-l09
+  definition:
+    en: A cold publisher generates data anew for each subscription. If no subscription is created, data never gets
+      generated.
+
+# reactor-ref-faq#faq.exponentialBackoff
+- id: g-exponential-backoff
+  en: exponential backoff
+  origin: m05-l09
+  definition:
+    en: Exponential backoff produces retry attempts with a growing delay between each of the attempts, so as not to
+      overload the source systems and risk an all-out crash.
+
+# reactor-ref-hot-cold#page-title
+- id: g-hot-publisher
+  en: hot publisher
+  origin: m05-l09
+  definition:
+    en: Hot publishers do not depend on any number of subscribers. A subscriber that comes in later sees only the new
+      elements emitted after it subscribed, and just is one of the few hot operators in Reactor, because it directly
+      captures the value at assembly time and replays it to anybody subscribing later.
+
+# pg-continuous-archiving#CONTINUOUS-ARCHIVING
+- id: g-point-in-time-recovery
+  en: point-in-time recovery
+  origin: m06-l05
+  definition:
+    en: Replay of the WAL need not run to the end; it can stop at any point and leave a consistent snapshot of the
+      database as it was at that time, so it is possible to restore the database to its state at any time since the
+      base backup was taken.
+
+# pg-continuous-archiving#BACKUP-TIMELINES
+- id: g-timeline
+  en: timeline
+  origin: m06-l05
+  definition:
+    en: Whenever an archive recovery completes, a new timeline is created to identify the series of WAL records
+      generated after that recovery.
+
+# pg-high-availability#HIGH-AVAILABILITY
+- id: g-warm-standby
+  en: warm standby
+  origin: m06-l05
+  definition:
+    en: A standby server that cannot be connected to until it is promoted to a primary server.
+
+# pg-high-availability#HIGH-AVAILABILITY
+- id: g-hot-standby
+  en: hot standby
+  origin: m06-l05
+  definition:
+    en: A standby server that can accept connections and serves read-only queries.
+
+# pg-failover#WARM-STANDBY-FAILOVER
+- id: g-stonith
+  en: STONITH
+  origin: m06-l05
+  definition:
+    en: Shoot The Other Node In The Head, a mechanism for informing the old primary that it is no longer the primary,
+      which is necessary to avoid situations where both systems think they are the primary, leading to confusion and
+      ultimately data loss.
+
+# pg-failover#WARM-STANDBY-FAILOVER
+- id: g-witness-server
+  en: witness server
+  origin: m06-l05
+  definition:
+    en: A third system, used in addition to the primary and the standby, that can prevent some cases of inappropriate
+      failover.
+
+# pg-failover#WARM-STANDBY-FAILOVER
+- id: g-degenerate-state
+  en: degenerate state
+  origin: m06-l05
+  definition:
+    en: The state after failover to the standby in which there is only a single server in operation.
+
+# pg-planner-stats#PLANNER-STATS-EXTENDED
+- id: g-extended-statistics
+  en: extended statistics
+  origin: m06-l05
+  definition:
+    en: Statistics objects, created to instruct the server to obtain statistics across interesting sets of columns.
+
+# pg-datatype-json#JSON-CONTAINMENT
+- id: g-jsonb-containment
+  en: containment
+  origin: m06-l05
+  definition:
+    en: A jsonb test of whether one jsonb document has contained within it another one.
+
+# hibernate-user-guide#entity-inheritance-discriminator
+- id: g-discriminator-column
+  en: discriminator
+  origin: m06-l06
+  definition:
+    en: A column that contains marker values that tell the persistence layer what subclass to instantiate for a
+      particular row.
+
+# jakarta-persistence-spec#polymorphic-queries
+- id: g-polymorphic-query
+  en: polymorphic query
+  origin: m06-l06
+  definition:
+    en: A query whose FROM clause designates not only instances of the specific entity class or classes to which it
+      explicitly refers, but subclasses as well.
+
+# jakarta-persistence-spec#a3061
+- id: g-second-level-cache
+  en: second-level cache
+  origin: m06-l06
+  definition:
+    en: A way to store data read in one persistence context for use in subsequent persistence contexts.
+
+# hibernate-user-guide#caching-query
+- id: g-query-cache
+  en: query cache
+  origin: m06-l06
+  definition:
+    en: A cache of query results, which Hibernate offers aside from caching entities and collections, useful for
+      frequently executed queries with fixed parameter values.
+
+# aws-sqs-visibility-timeout#inflight-messages
+- id: g-in-flight-message
+  en: in-flight message
+  origin: m09-l06
+  definition:
+    en: A message that has been received by a consumer but not yet deleted.
+
+# aws-sqs-dead-letter-queues#sqs-dead-letter-queues
+- id: g-dead-letter-queue
+  en: dead-letter queue
+  origin: m09-l06
+  link_except: [m08-l02]  # there it is the Axon dead-letter queue for events, not an Amazon SQS queue
+  definition:
+    en: A queue that source queues can target for messages that are not processed successfully.
+
+# aws-lambda-runtime-environment#cold-start-latency
+- id: g-cold-start
+  en: cold start
+  origin: m09-l06
+  definition:
+    en: The downloading of the code and the setting up of the environment when Lambda first prepares an execution environment, which adds latency to the invocation duration.
