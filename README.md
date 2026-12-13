@@ -581,6 +581,8 @@ exercise (`Q<n>` tags); the key stays hidden until the reader asks. Questions th
 `anulada` or `norma modificada` are not in the exercise, so the cell says how many are missing and
 why. Loading the course fails if a question the file lists as shown has no counterpart in the exercise.
 
+Decisions and known limits: `docs/aeat-exam-history-decisions.md`.
+
 ### The glossary
 
 ```
