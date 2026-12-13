@@ -76,6 +76,8 @@ export interface CourseMeta {
   practiceScheduler?: "spaced";
   /** The practice presets the course page offers, in order; absent: it offers none. */
   practicePresets?: PracticePresetId[];
+  /** The course keeps a questions-per-tema table of its official exams; absent: no such page. */
+  examHistory?: boolean;
 }
 
 export type PracticePresetId = "lesson" | "module" | "review" | "code-reading" | "generators";
@@ -256,6 +258,65 @@ export interface Glossary {
 
 export async function getGlossary(scope: CourseScope): Promise<Glossary> {
   const { data } = await apiClient.get<Glossary>(courseUrl(scope, "/glossary"), inReadingLanguage(scope));
+  return data;
+}
+
+export interface ExamHistoryExam {
+  id: string;
+  label: string;
+  /** ISO date the exam was sat. */
+  date: string;
+  questions: number;
+  /** Whether its questions add into the total column. */
+  counted: boolean;
+}
+
+export interface ExamHistoryTheme {
+  lessonId: string;
+  /** The programme's code for the tema, «III.4». */
+  tema: string;
+  title: string;
+  /** Questions per exam id. */
+  counts: Record<string, number>;
+  countedTotal: number;
+}
+
+export interface ExamHistory {
+  exams: ExamHistoryExam[];
+  themes: ExamHistoryTheme[];
+  /** Questions on matters the 2025 programme no longer has, per exam id. */
+  outOfProgramme: Record<string, number>;
+}
+
+export interface OfficialQuestion {
+  /** The number the questionnaire printed. */
+  n: number;
+  prompt: string;
+  options: { id: string; text: string; correct: boolean }[];
+  /** The note on a disputed key; absent on the rest. */
+  note: string | null;
+}
+
+export interface ExamHistoryCell {
+  exam: { id: string; label: string; date: string };
+  lessonId: string;
+  tema: string;
+  title: string;
+  questions: OfficialQuestion[];
+  /** Questions the exam asked on the tema that the course does not show, with the ledger's status. */
+  withheld: { n: number; status: string }[];
+}
+
+export async function getExamHistoryCell(scope: CourseScope, examId: string, lessonId: string): Promise<ExamHistoryCell> {
+  const { data } = await apiClient.get<ExamHistoryCell>(
+    courseUrl(scope, `/exam-history/${examId}/${lessonId}`),
+    inReadingLanguage(scope),
+  );
+  return data;
+}
+
+export async function getExamHistory(scope: CourseScope): Promise<ExamHistory> {
+  const { data } = await apiClient.get<ExamHistory>(courseUrl(scope, "/exam-history"), inReadingLanguage(scope));
   return data;
 }
 

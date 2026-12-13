@@ -26,6 +26,7 @@ from tradeschool.citations.sources import SourceIndex
 from tradeschool.citations.tech import TechSourceIndex
 from tradeschool.citations.tech_solution import question_problems, tech_solution
 from tradeschool.content import diagram
+from tradeschool.content.exam_history import ExamHistory, load_exam_history
 from tradeschool.content.glossary import Glossary, GlossaryTerm, load_glossary
 from tradeschool.content.judgement import judgement_problems
 from tradeschool.content.reading import estimate_seconds
@@ -126,6 +127,8 @@ class CourseRegistry:
     figures: dict[str, FigureSpec] = field(default_factory=dict)
     # The glossary, loaded once; sorted per locale on the way out.
     glossary: Glossary = field(default_factory=lambda: Glossary(terms=[]))
+    # Questions per tema in the official exams (`exam-history.yaml`); None: the course has no such page.
+    exam_history: ExamHistory | None = None
     # The folder holding the served `normativa/` and `otros/`; None: the course serves no sources.
     source_root: Path | None = None
     # Citations, anchors and source links (empty for a course without sources/normativa.yaml).
@@ -531,6 +534,7 @@ class CourseRegistry:
             **({"pdfExercises": False} if not course.pdf_exercises else {}),
             **({"practiceScheduler": course.practice_scheduler} if course.practice_scheduler else {}),
             **({"practicePresets": course.practice_presets} if course.practice_presets else {}),
+            **({"examHistory": True} if self.exam_history else {}),
             # A course with nothing to practise drops these defaults once it declares exercises or exams.
             **({"theoryOnly": True} if self.theory_only else {}),
             **(
@@ -692,6 +696,68 @@ class CourseRegistry:
                 scope,
             ),
             "glossary": {loc: self.glossary_entries(loc) for loc in languages},
+        }
+
+    def exam_history_payload(self, locale: str) -> dict[str, object] | None:
+        """The exam-history table: one row per tema, its lesson's title, the questions per exam."""
+        history = self.exam_history
+        if history is None:
+            return None
+        titles = {lesson.id: lesson.title.get(locale) for _, lesson in self.manifest.iter_lessons()}
+        counted = [exam.id for exam in history.exams if exam.counted]
+        return {
+            "exams": [
+                {
+                    "id": e.id,
+                    "label": e.label,
+                    "date": e.date.isoformat(),
+                    "questions": e.questions,
+                    "counted": e.counted,
+                }
+                for e in history.exams
+            ],
+            "themes": [
+                {
+                    "lessonId": theme.lesson,
+                    "tema": theme.tema,
+                    "title": titles[theme.lesson],
+                    "counts": theme.counts,
+                    "countedTotal": sum(theme.counts[exam_id] for exam_id in counted),
+                }
+                for theme in history.themes
+            ],
+            "outOfProgramme": history.outOfProgramme,
+        }
+
+    def _official_variants(self, exercise_id: str) -> dict[int, QuizVariant]:
+        """An official exercise's questions by the number the questionnaire printed (the `Q<n>` tag)."""
+        config = self.exercise_configs.get(exercise_id, (None, None))[1]
+        if not isinstance(config, QuizConfig):
+            return {}
+        return {
+            int(tag[1:]): variant
+            for variant in config.variants
+            for tag in variant.tags
+            if tag[0] == "Q" and tag[1:].isdigit()
+        }
+
+    def exam_history_questions(self, exam_id: str, lesson_id: str, locale: str) -> dict[str, object] | None:
+        """The questions one exam asked on one tema, with their keys, and the ones the course withholds."""
+        history = self.exam_history
+        exam = next((e for e in history.exams if e.id == exam_id), None) if history else None
+        theme = next((t for t in history.themes if t.lesson == lesson_id), None) if history else None
+        if exam is None or theme is None:
+            return None
+        variants = self._official_variants(exam.exercise)
+        listed = theme.questions.get(exam.id, [])
+        titles = {lesson.id: lesson.title.get(locale) for _, lesson in self.manifest.iter_lessons()}
+        return {
+            "exam": {"id": exam.id, "label": exam.label, "date": exam.date.isoformat()},
+            "lessonId": theme.lesson,
+            "tema": theme.tema,
+            "title": titles[theme.lesson],
+            "questions": [_official_question(q.n, variants[q.n], locale) for q in listed if q.shown],
+            "withheld": [{"n": q.n, "status": q.status} for q in listed if not q.shown],
         }
 
     # --- glossary ---
@@ -899,6 +965,10 @@ def load_registry(content_dir: Path, *, check_excerpts: bool = True) -> CourseRe
         | {spec.key for spec in figures.values()}
     )
     glossary = load_glossary(content_dir, lesson_keys, taken_ids)
+    try:
+        exam_history = load_exam_history(content_dir, {lesson.id for _, lesson in manifest.iter_lessons()})
+    except ValueError as exc:
+        raise ContentError(str(exc)) from exc
     _check_languages(manifest, exercise_configs, figures, glossary)
     _check_glossary_never_coins(glossary, markdown)
     _check_summaries_never_coin(manifest, glossary, markdown)
@@ -923,16 +993,45 @@ def load_registry(content_dir: Path, *, check_excerpts: bool = True) -> CourseRe
         exercise_configs=exercise_configs,
         figures=figures,
         glossary=glossary,
+        exam_history=exam_history,
         citations=citations,
         excerpts=excerpts,
         tech=tech,
         source_root=content_dir / "sources" if citations.links else None,
         glyph_svg=glyph_svg,
     )
+    history_problems = _exam_history_problems(registry)
+    if history_problems:
+        raise ContentError("exam history the exercises cannot back: " + "; ".join(history_problems))
     exam_problems = check_presets(registry)
     if exam_problems:
         raise ContentError("exam presets the course cannot supply: " + "; ".join(exam_problems))
     return registry
+
+
+def _official_question(number: int, variant: QuizVariant, locale: str) -> dict[str, object]:
+    return {
+        "n": number,
+        "prompt": variant.prompt.get(locale),
+        "options": [{"id": o.id, "text": o.text.get(locale), "correct": o.correct} for o in variant.options],
+        "note": variant.explanation.get(locale) if variant.explanation else None,
+    }
+
+
+def _exam_history_problems(registry: CourseRegistry) -> list[str]:
+    history = registry.exam_history
+    if history is None:
+        return []
+    problems: list[str] = []
+    for exam in history.exams:
+        variants = registry._official_variants(exam.exercise)
+        for theme in history.themes:
+            problems += [
+                f"{exam.id} Q{q.n} ({theme.tema}) has no question in {exam.exercise}"
+                for q in theme.questions.get(exam.id, [])
+                if q.shown and q.n not in variants
+            ]
+    return problems
 
 
 def _check_tech_content(

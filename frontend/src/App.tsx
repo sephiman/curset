@@ -18,6 +18,8 @@ import { CoursePracticePage } from "@/features/practice/CoursePracticePage";
 import { PsicotecnicoPracticePage } from "@/features/practice/PsicotecnicoPracticePage";
 import { CourseRoutes } from "@/features/courses/CourseRoute";
 import { SelectedCourseRedirect } from "@/features/courses/SelectedCourseRedirect";
+import { ExamHistoryPage } from "@/features/examHistory/ExamHistoryPage";
+import { ExamHistoryQuestionsPage } from "@/features/examHistory/ExamHistoryQuestionsPage";
 import { GlossaryPage } from "@/features/glossary/GlossaryPage";
 import { StatsPage } from "@/features/stats/StatsPage";
 import { ExamPage } from "@/features/exams/ExamPage";
@@ -40,6 +42,8 @@ const COURSE_PAGES = [
   { path: "practice/review", element: <CoursePracticePage preset="review" /> },
   { path: "practice/code-reading", element: <CoursePracticePage preset="code-reading" /> },
   { path: "glossary", element: <GlossaryPage /> },
+  { path: "exam-history", element: <ExamHistoryPage /> },
+  { path: "exam-history/:examId/:lessonId", element: <ExamHistoryQuestionsPage /> },
   { path: "stats", element: <StatsPage /> },
   { path: "exams", element: <ExamPage /> },
   { path: "exams/:examId", element: <ExamRunner /> },

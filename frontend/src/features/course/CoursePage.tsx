@@ -287,6 +287,17 @@ export function CoursePage() {
         </Link>
       )}
       <PracticePresets course={course} />
+      {course.course.examHistory && (
+        <Link to={path("/exam-history")} className="block">
+          <Card className="flex items-center justify-between gap-3 p-4 transition-colors hover:border-primary">
+            <div>
+              <h2 className="font-semibold">{t("examHistory.entry")}</h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{t("examHistory.entryHint")}</p>
+            </div>
+            <span aria-hidden className="text-primary">→</span>
+          </Card>
+        </Link>
+      )}
       {/* A course with presets reaches its generators from them; the others keep the card they had. */}
       {!course.course.practicePresets && course.course.psicotecnicos && course.course.psicotecnicos.length > 0 && (
         <Link to={path("/practice/psicotecnicos")} className="block">

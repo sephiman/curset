@@ -139,6 +139,38 @@ async def get_glossary(
     return {"locale": locale, "terms": registry.glossary_entries(locale)}
 
 
+@router.get("/exam-history")
+async def get_exam_history(
+    user: Annotated[User, Depends(current_active_user)],
+    registry: Annotated[CourseRegistry, Depends(get_registry)],
+    locale: ReadingLocale,
+) -> dict[str, object]:
+    """Official-exam questions per tema, for a course that keeps that history."""
+    payload = registry.exam_history_payload(locale)
+    if payload is None:
+        raise AppError("EXAM_HISTORY_NOT_FOUND", f"{registry.slug!r} keeps no exam history.", status_code=404)
+    return payload
+
+
+@router.get("/exam-history/{exam_id}/{lesson_id}")
+async def get_exam_history_questions(
+    exam_id: str,
+    lesson_id: str,
+    user: Annotated[User, Depends(current_active_user)],
+    registry: Annotated[CourseRegistry, Depends(get_registry)],
+    locale: ReadingLocale,
+) -> dict[str, object]:
+    """The questions one official exam asked on one tema; the options carry their keys."""
+    payload = registry.exam_history_questions(exam_id, lesson_id, locale)
+    if payload is None:
+        raise AppError(
+            "EXAM_HISTORY_NOT_FOUND",
+            f"{registry.slug!r} has no exam history for {exam_id!r} and {lesson_id!r}.",
+            status_code=404,
+        )
+    return payload
+
+
 @course_router.get("/export")
 async def export_course(
     user: Annotated[User, Depends(current_active_user)],
