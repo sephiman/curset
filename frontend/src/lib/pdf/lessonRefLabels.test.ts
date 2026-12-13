@@ -109,13 +109,12 @@ describe("age-administrativo-c1: m01-l03 cites m01-l05 (its bloque) and m03-l01 
   });
 });
 
-describe("aeat-agentes-hacienda: m02-l02 cites m02-l01 (its bloque) and m01-l05 (another)", () => {
+describe("aeat-agentes-hacienda: m02-l02 cites m01-l05 (another bloque)", () => {
   const AEAT = "aeat-agentes-hacienda";
 
-  it("links the sibling and prints the other bloque's tema as text, both by label", () => {
+  it("prints the other bloque's tema as text, by label", () => {
     const lesson = section(build(AEAT, "es", { kind: "module", id: "m02", title: "M02" }), "m02-l02");
-    expect(label(AEAT, "es", "m02-l01")).toMatch(/^tema II\.1 · \S/);
-    expect(linkedText(lesson, "m02-l01").join("")).toBe(label(AEAT, "es", "m02-l01"));
+    expect(label(AEAT, "es", "m01-l05")).toMatch(/^tema I\.5 · \S/);
     expect(linkedText(lesson, "m01-l05")).toEqual([]);
     expect(textOf(lesson)).toContain(label(AEAT, "es", "m01-l05"));
   });

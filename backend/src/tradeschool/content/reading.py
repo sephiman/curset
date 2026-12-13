@@ -28,6 +28,9 @@ _FRONT_MATTER = re.compile(r"\A---\n.*?\n---[ \t]*\n", re.DOTALL)
 # goes. Inline code is the opposite case — `Decimal` inside a sentence is a word you read — and is
 # handled further down by dropping the backticks and keeping the token.
 _FENCED_CODE = re.compile(r"^```[^\n]*\n.*?^```[ \t]*$", re.DOTALL | re.MULTILINE)
+# `:::norma{title="…"}` … `:::` holds a norm's literal text, read on demand beside its summary: the
+# whole block goes, fences and body, unlike every other container.
+_NORMA_BLOCK = re.compile(r"^:::norma(\{[^}\n]*\})?[ \t]*\n.*?^:::[ \t]*$", re.DOTALL | re.MULTILINE)
 # `:::note{type=warning}` … `:::` — the FENCE lines go, the callout prose inside them stays: a
 # warning is text the learner reads like any other paragraph.
 _CONTAINER_FENCE = re.compile(r"^:::[a-z]*(\{[^}\n]*\})?[ \t]*$", re.MULTILINE)
@@ -50,10 +53,11 @@ _ESCAPE = re.compile(r"\\(.)")
 
 
 def prose_text(markdown: str) -> str:
-    """The lesson stripped to what a reader actually reads; callout text kept."""
+    """The lesson stripped to what a reader actually reads; callout text kept, norm text dropped."""
     text = _FRONT_MATTER.sub("", markdown)
     text = _HTML_COMMENT.sub("", text)
     text = _FENCED_CODE.sub("", text)
+    text = _NORMA_BLOCK.sub("", text)
     text = _CONTAINER_FENCE.sub("", text)
     text = _LEAF_DIRECTIVE.sub("", text)
     text = _IMAGE.sub("", text)

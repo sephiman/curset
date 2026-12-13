@@ -90,6 +90,21 @@ def test_directives_and_markup_are_stripped_and_callout_prose_is_kept() -> None:
     assert estimate_seconds(FIXTURE) == round(FIXTURE_WORDS / READING_WPM * 60) + FIGURE_SECONDS
 
 
+def test_a_norma_block_is_reference_text_and_costs_no_reading_time() -> None:
+    """The literal text of a norm is read on demand; the summary around it, and a note, still count."""
+    lesson = (
+        "Two words.\n\n"
+        ':::norma{title="Art. 48 TREBEP"}\n'
+        "Los funcionarios tendrán los siguientes permisos (art. 48 TREBEP):\n\n"
+        "- Por traslado de domicilio, un día.\n\n"
+        "| Permiso | Días |\n|---|---|\n| Matrimonio | Quince |\n"
+        ":::\n\n"
+        ":::note{type=info}\nStill counted here.\n:::\n"
+    )
+    assert prose_word_count(lesson) == 2 + 3
+    assert "traslado" not in prose_text(lesson) and "Matrimonio" not in prose_text(lesson)
+
+
 def test_a_lesson_with_no_prose_at_all_still_costs_its_figures() -> None:
     """Zero words is zero seconds, but a lesson that is one chart is not free to read."""
     assert estimate_seconds("::exercise{id=m01-ex-1}\n") == 0

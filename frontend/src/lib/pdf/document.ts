@@ -62,6 +62,8 @@ export interface PdfLabels extends ExerciseLabels, GlossaryLabels, Questionnaire
   consolidated: (date: string) => string;
   /** The label above a `:::judgement` callout: who the judgement is attributed to. */
   judgement: (source: string) => string;
+  /** The heading over a lesson's trailing `:::norma` texts. */
+  norma: string;
 }
 
 /** One module (bloque) or lesson (tema) printed on its own; its title already carries the id. */
@@ -252,6 +254,7 @@ function renderers(
     },
     esquemaColumns: labels.esquemaColumns,
     judgement: labels.judgement,
+    norma: labels.norma,
   };
 }
 

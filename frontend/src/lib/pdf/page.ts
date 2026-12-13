@@ -84,6 +84,9 @@ export const PRINT_STYLES: StyleDictionary = {
   p: { margin: [0, 0, 0, 7] },
   list: { margin: [10, 0, 0, 8] },
   note: { fontSize: 10 },
+  // A norm's literal text, printed after its lesson: reference, set a size down from the prose.
+  normaTitle: { fontSize: 9.5, bold: true, color: PRINT.heading, margin: [0, 8, 0, 3] },
+  norma: { fontSize: 9.5 },
   quote: { italics: true, color: PRINT.muted },
   // Indentation is the code's structure, so leading spaces survive; 8 pt fits ~98 columns on the A4 line.
   codeBlock: { font: CODE_FONT, fontSize: 8, lineHeight: 1.25, color: PRINT.codeText, preserveLeadingSpaces: true },

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Content } from "pdfmake/interfaces";
 import { readFileSync } from "node:fs";
 import { figureIds, lessonToContent } from "@/lib/pdf/markdown";
-import { CODE_FONT, PRINT_STYLES, SYMBOL_FONT } from "@/lib/pdf/page";
+import { CODE_FONT, DEFAULT_STYLE, PRINT_STYLES, SYMBOL_FONT } from "@/lib/pdf/page";
 import { CONTENT_ROOT } from "@/test/courseContent";
 
 /** The print half of the dialect, over the same mdast the app renders. */
@@ -130,6 +130,86 @@ describe("lessonToContent: technical content", () => {
     expect(printed).toBe("Judgement from FowlerPrefer composition.");
   });
 });
+
+describe("lessonToContent: norma blocks", () => {
+  const normaRenderers = { ...renderers, norma: "Detalle de la norma" };
+  const LESSON = [
+    "# Permisos",
+    "",
+    "## Los permisos",
+    "",
+    "Un día por traslado (art. 48 TREBEP).",
+    "",
+    ':::norma{title="Art. 48 TREBEP"}',
+    "Los funcionarios tendrán permisos (art. 48 TREBEP):",
+    "",
+    "- Por traslado de domicilio, un día.",
+    ":::",
+    "",
+    "## Las vacaciones",
+    "",
+    "Veintidós días hábiles.",
+    "",
+    ':::norma{title="Art. 50 TREBEP"}',
+    "| Vacaciones | Días |",
+    "|---|---|",
+    "| Anuales | Veintidós |",
+    ":::",
+    "",
+    "## Normativa",
+    "",
+    "- TREBEP: arts. 48 y 50.",
+    "",
+  ].join("\n");
+
+  it("prints no norm's text in place, and all of them after the body, before «Normativa»", () => {
+    const printed = printedText(lessonToContent(LESSON, normaRenderers, "m03-l02"));
+    expect(printed).toBe(
+      "PermisosLos permisosUn día por traslado (art. 48 TREBEP).Las vacacionesVeintidós días hábiles." +
+        "Detalle de la normaArt. 48 TREBEPLos funcionarios tendrán permisos (art. 48 TREBEP):Por traslado de domicilio, un día." +
+        "Art. 50 TREBEPVacacionesDíasAnualesVeintidós" +
+        "NormativaTREBEP: arts. 48 y 50.",
+    );
+  });
+
+  it("sets each norm's title in bold, smaller than the prose, and keeps it with its text", () => {
+    const content = lessonToContent(LESSON, normaRenderers, "m03-l02");
+    const titles = collectWhere(content, (node) => node.text === "Art. 48 TREBEP" || node.text === "Art. 50 TREBEP");
+    expect(titles).toHaveLength(2);
+    for (const title of titles) {
+      expect(title).toMatchObject({ style: "normaTitle", headlineLevel: 4 });
+      expect(PRINT_STYLES.normaTitle).toMatchObject({ bold: true });
+      expect((PRINT_STYLES.normaTitle as { fontSize: number }).fontSize).toBeLessThan(DEFAULT_STYLE.fontSize as number);
+    }
+  });
+
+  it("puts the part at the very end of a lesson that has no «Normativa»", () => {
+    const lesson = ':::norma{title="Art. 1 CE"}\nEspaña se constituye en un Estado social.\n:::\n\nResumen.\n';
+    const printed = printedText(lessonToContent(lesson, normaRenderers, "m01-l01"));
+    expect(printed).toBe("Resumen.Detalle de la normaArt. 1 CEEspaña se constituye en un Estado social.");
+  });
+
+  it("keeps every block id unique when a norm's text and the body both hold callouts", () => {
+    const lesson = ':::note{type=info}\nUna nota.\n:::\n\n:::norma{title="Art. 2"}\nTexto.\n:::\n\n:::note{type=tip}\nOtra.\n:::\n';
+    const ids = valuesOf(lessonToContent(lesson, normaRenderers, "m01-l01"), "id");
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("prints nothing extra for a lesson without norma blocks", () => {
+    const printed = printedText(lessonToContent("## Normativa\n\n- CE: art. 1.\n", normaRenderers, "m01-l01"));
+    expect(printed).toBe("NormativaCE: art. 1.");
+  });
+});
+
+function collectWhere(node: unknown, match: (node: Record<string, unknown>) => boolean, found: Record<string, unknown>[] = []) {
+  if (Array.isArray(node)) node.forEach((child) => collectWhere(child, match, found));
+  else if (typeof node === "object" && node !== null) {
+    const record = node as Record<string, unknown>;
+    if (match(record)) found.push(record);
+    Object.values(record).forEach((child) => collectWhere(child, match, found));
+  }
+  return found;
+}
 
 function valuesOf(node: unknown, key: string, found: unknown[] = []): unknown[] {
   if (Array.isArray(node)) node.forEach((child) => valuesOf(child, key, found));

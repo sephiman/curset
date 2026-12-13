@@ -106,7 +106,12 @@ export function LessonPage() {
   const highlightedExerciseId = hash.startsWith("#ex-") ? hash.slice("#ex-".length) : null;
   useEffect(() => {
     if (!lesson || !hash) return;
-    const scroll = () => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+    const scroll = () => {
+      const target = document.getElementById(hash.slice(1));
+      const closed = target?.closest("details");
+      if (closed) closed.open = true; // an anchor inside a norm's text opens it
+      target?.scrollIntoView({ block: "start" });
+    };
     scroll();
     const settle = window.setTimeout(scroll, 700);
     return () => window.clearTimeout(settle);

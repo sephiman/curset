@@ -2,7 +2,7 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import type { Content, ContentStack, ContentText, TableCell } from "pdfmake/interfaces";
-import type { Paragraph, PhrasingContent, Root, RootContent, TableContent } from "mdast";
+import type { Paragraph, Parent, PhrasingContent, Root, RootContent, TableContent } from "mdast";
 // Type-only import: this is what teaches mdast about `containerDirective` / `leafDirective` nodes.
 import type {} from "mdast-util-directive";
 import type { CourseExportNorm } from "@/api/course";
@@ -33,6 +33,8 @@ export interface MarkdownRenderers {
   esquemaColumns?: Record<ListEsquemaKind, string[]>;
   /** The bold line that opens a judgement box; absent, the box prints without one. */
   judgement?: (source: string) => string;
+  /** The heading over a lesson's trailing norm texts («Detalle de la norma»); absent, they print without one. */
+  norma?: string;
 }
 
 interface Marks {
@@ -349,6 +351,39 @@ function blocks(nodes: RootContent[], r: MarkdownRenderers, ids: Ids): Content[]
   return out;
 }
 
+type ContainerNode = Extract<RootContent, { type: "containerDirective" }>;
+
+/** Takes every `:::norma` out of the tree, in reading order: the book prints a norm's text after its lesson. */
+function liftNormas(parent: Parent): ContainerNode[] {
+  const lifted: ContainerNode[] = [];
+  parent.children = parent.children.filter((child) => {
+    if (child.type === "containerDirective" && child.name === "norma") {
+      lifted.push(child);
+      return false;
+    }
+    if ("children" in child) lifted.push(...liftNormas(child as Parent));
+    return true;
+  });
+  return lifted;
+}
+
+/** «Detalle de la norma», then each norm's title in small bold over its text, ids drawn from the lesson's. */
+function normaPart(normas: ContainerNode[], r: MarkdownRenderers, ids: Ids): Content[] {
+  if (normas.length === 0) return [];
+  const heading: Content[] = r.norma ? [{ text: r.norma, style: "h2", headlineLevel: 2 }] : [];
+  return [
+    ...heading,
+    ...normas.flatMap((node): Content[] => [
+      { text: node.attributes?.title ?? "", style: "normaTitle", headlineLevel: 4 },
+      { stack: blocks(node.children, r, ids), style: "norma" },
+    ]),
+  ];
+}
+
+function isNormativaHeading(node: RootContent): boolean {
+  return node.type === "heading" && node.depth === 2 && plainText(node).trim() === "Normativa";
+}
+
 function parseLesson(markdown: string): Root {
   const tree = processor.parse(markdown);
   transformEsquemas(tree);
@@ -366,9 +401,7 @@ function plainText(node: { children?: unknown[]; value?: unknown }): string {
  */
 export function appendNormativa(tree: Root, norms: CourseExportNorm[], consolidated: (date: string) => string): void {
   if (norms.length === 0) return;
-  const at = tree.children.findIndex(
-    (node) => node.type === "heading" && node.depth === 2 && plainText(node).trim() === "Normativa",
-  );
+  const at = tree.children.findIndex(isNormativaHeading);
   const list = tree.children.slice(at + 1).find((node) => node.type === "list");
   if (at < 0 || !list || list.type !== "list") return;
   for (const item of list.children) {
@@ -399,6 +432,8 @@ export function figureIds(markdown: string): string[] {
 /**
  * `source` (a lesson or exercise id) only feeds the block ids, which must be document-unique.
  *
+ * A `:::norma` block prints after the body, before «Normativa» when the lesson has one.
+ *
  * `annotate` gets the parsed tree before it is rendered — that is where glossary term links are
  * planted, by the same function the app calls. An exercise prompt passes none: the book links terms
  * where the course teaches, not inside its questions.
@@ -411,5 +446,13 @@ export function lessonToContent(
 ): Content[] {
   const tree = parseLesson(markdown);
   annotate?.(tree);
-  return blocks(tree.children, r, new Ids(source));
+  const normas = liftNormas(tree);
+  const ids = new Ids(source);
+  const normativa = tree.children.findIndex(isNormativaHeading);
+  const at = normativa < 0 ? tree.children.length : normativa;
+  return [
+    ...blocks(tree.children.slice(0, at), r, ids),
+    ...normaPart(normas, r, ids),
+    ...blocks(tree.children.slice(at), r, ids),
+  ];
 }

@@ -48,6 +48,9 @@ function transform(node: DirectiveNode): void {
     } else if (node.name === "judgement") {
       data.hName = "div";
       data.hProperties = { "data-judgement-source": attrs.source ?? "", "data-judgement-ref": attrs.ref ?? "" };
+    } else if (node.name === "norma") {
+      data.hName = "div";
+      data.hProperties = { "data-norma-title": attrs.title ?? "" };
     } else if (node.name === "exercise") {
       data.hName = "div";
       data.hProperties = { "data-exercise-id": attrs.id ?? "" };
@@ -101,6 +104,22 @@ function Judgement({ source, reference, children }: { source: string; reference:
       </p>
       {children}
     </aside>
+  );
+}
+
+/** The literal text of a norm, closed under the summary that uses it: read on demand, not studied. */
+function Norma({ title, children }: { title: string; children: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <details
+      data-norma=""
+      className="group my-4 rounded-md border border-border text-sm dark:border-gray-800 oled:border-oled-line"
+    >
+      <summary className="cursor-pointer px-3 py-2 text-xs font-medium text-gray-600 select-none hover:text-gray-900 group-open:border-b group-open:border-border dark:text-gray-400 dark:hover:text-gray-100 dark:group-open:border-gray-800 oled:group-open:border-oled-line">
+        {t("markdown.normaText", { title })}
+      </summary>
+      <div className="px-3 py-1">{children}</div>
+    </details>
   );
 }
 
@@ -217,6 +236,8 @@ function buildComponents(
           </Judgement>
         );
       }
+      const normaTitle = attrs["data-norma-title"];
+      if (typeof normaTitle === "string") return <Norma title={normaTitle}>{attrs.children}</Norma>;
       const noteType = attrs["data-note-type"];
       if (typeof noteType === "string") return <Callout tone={noteType}>{attrs.children}</Callout>;
       const esquemaKind = attrs["data-esquema-kind"];

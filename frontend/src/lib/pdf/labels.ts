@@ -54,5 +54,6 @@ export function pdfLabels(t: Translate, generated: string): PdfLabels {
     },
     consolidated: (date) => t("course.pdfConsolidated", { date }),
     judgement: (source) => t("markdown.judgementFrom", { source }),
+    norma: t("markdown.normaHeading"),
   };
 }

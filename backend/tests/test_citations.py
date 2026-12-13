@@ -556,6 +556,57 @@ def test_an_esquema_row_citing_what_the_prose_does_not_fails_the_load_naming_the
         load_registry(course)
 
 
+def test_a_citation_inside_a_norma_block_is_anchored_like_prose(tmp_path: Path) -> None:
+    normativa = tmp_path / "normativa.yaml"
+    normativa.write_text(
+        yaml.safe_dump(
+            [
+                {
+                    "short": "LGT",
+                    "aliases": ["LGT"],
+                    "title": "Ley 58/2003",
+                    "boe_id": "BOE-A-2003-23186",
+                    "file": "sources/normativa/lgt.pdf",
+                }
+            ],
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+    lesson = (
+        "# Tema\n\n## Pago\n\nEl pago se hace en plazo (art. 62.2 LGT).\n\n"
+        ':::norma{title="Art. 62 LGT"}\n'
+        "1. Las deudas se pagan en plazo (art. 62.2 LGT).\n"
+        "2. Las autoliquidaciones, en el plazo de cada tributo (art. 62.1 LGT).\n\n"
+        "| Notificación | Plazo |\n|---|---|\n| Primera quincena | art. 62.2 LGT |\n"
+        ":::\n"
+    )
+    scanned = scan_lesson("l", lesson, NormIndex.load(normativa, [lesson]))
+    assert [(c.section, c.line, c.anchors) for c in scanned.items] == [
+        ("prose", 5, ("boe-a-2003-23186-art-62",)),
+        ("prose", 8, ("boe-a-2003-23186-art-62",)),
+        ("prose", 9, ("boe-a-2003-23186-art-62",)),
+        ("prose", 13, ("boe-a-2003-23186-art-62",)),
+    ]
+    # The summary cites first, so the anchor opens there; the norm's text never takes it away.
+    assert scanned.first_ids()[0] == ("boe-a-2003-23186-art-62",)
+
+
+def test_an_esquema_row_may_rest_on_a_citation_inside_a_norma_block(tmp_path: Path) -> None:
+    course = _copy(tmp_path)
+    lesson = course / "es" / "lessons" / "m02-l1.md"
+    text = lesson.read_text(encoding="utf-8").replace(
+        "2. Resolución — tres meses (art. 122.2 LPAC)", "2. Resolución — tres meses (art. 125.2 LPAC)"
+    )
+    norma = (
+        ':::norma{title="Art. 125 LPAC"}\n'
+        "El recurso extraordinario se resuelve en tres meses (art. 125.2 LPAC).\n:::\n\n"
+    )
+    lesson.write_text(text.replace("## Normativa", norma + "## Normativa"), encoding="utf-8")
+    registry = load_registry(course, check_excerpts=False)
+    assert ":::norma" in registry.markdown["es"]["m02-l1"]
+
+
 def test_an_esquema_row_without_a_citation_fails_the_load(tmp_path: Path) -> None:
     course = _copy(tmp_path)
     lesson = course / "es" / "lessons" / "m02-l1.md"

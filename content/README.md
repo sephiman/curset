@@ -41,9 +41,9 @@ excerpts.json         GENERATED (scripts/extract_excerpts.py): per question, the
 
 ## Lesson markdown
 
-GFM plus exactly four **block** directives: `:::note{type=info|warning|tip}` … `:::` for a callout,
-`:::esquema{kind=… title="…"}` … `:::` (below), and `::figure{id=…}` and `::exercise{id=…}` on their
-own line. Many lessons carry no figure; exactly one
+GFM plus **block** directives only: `:::note{type=info|warning|tip}` … `:::` for a callout,
+`:::esquema{kind=… title="…"}` … `:::` and `:::norma{title="…"}` … `:::` (both below), and
+`::figure{id=…}` and `::exercise{id=…}` on their own line. Many lessons carry no figure; exactly one
 carries no `::exercise` either — `m35-l1`, the epilogue — and that absence is declared in the lesson's
 own prose and in the manifest rather than left to be noticed. There is no inline `:name` dialect — it is
 deleted in `frontend/src/lib/directives.ts` — so prose may write a colon followed by anything (`03:00`,
@@ -482,3 +482,17 @@ same lesson's prose; the load fails otherwise, naming the row. Glossary marks, l
 and reading time see esquema text as lesson text. The web draws a table, a timeline, a tree or a stepper;
 the PDF prints every kind as a table.
 
+## Norm detail
+
+`:::norma{title="Art. 48 TREBEP"}` … `:::` holds the detail of a norm (its text, or the full rule) under the section whose
+summary uses it. `title` is the only attribute. The body is ordinary lesson markdown: paragraphs, bullet
+and numbered lists and GFM tables, with citations in parentheses like the prose around it. No heading and
+no other directive inside it. The reader studies the summary; the full rule is there on demand.
+
+The web renders it as a closed `<details>` whose summary reads «Detalle de la norma · {title}», and opens it
+when a link lands on an anchor inside. The PDF does not print it in place: it collects a lesson's norma
+blocks and prints them after the body, before «Normativa» (at the end of the lesson when it has none),
+under «Detalle de la norma», each block under its title in small bold type. Its text counts for nothing in
+reading time and adds no entry to the lesson index. Citations inside it are read and anchored like prose
+citations, so an esquema row may rest on one; glossary marks, list shape and never-coins see it as lesson
+text.

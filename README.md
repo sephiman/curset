@@ -881,8 +881,8 @@ frontend/src/lib/pdf/
   runtime.ts         loads the ~1 MB PDF engine on first use, never in the app's initial chunk
 ```
 
-**The directive dialect is block-only, and that is not cosmetic either.** The course writes three
-directives — `:::note`, `::figure`, `::exercise` — all of them block-level, so `lib/directives.ts`
+**The directive dialect is block-only, and that is not cosmetic either.** The course writes only
+block directives (`:::note`, `:::norma`, `::figure`, `::exercise` and the rest), so `lib/directives.ts`
 installs the micromark extension with its **inline** `:name` construct deleted and every parser in the
 codebase (app, print, and both golden reports) shares that one plugin. With the inline dialect on,
 `03:00` parses as a childless `:00` directive: the prose said "a las 03:00 de un domingo" and both
@@ -1200,7 +1200,10 @@ opens the consolidated text at the article (HTML) or page (PDF), served from the
 a sandbox policy). An answered question links to its lesson at the paragraph that cites its article, and
 a question citing what its lesson never cites stops the course from loading. **Esquemas**
 (`:::esquema`) lay out a rule as a table, a timeline, a tree or a stepper on screen and as a table in the
-PDF, every row with its citation. Authoring rules for all four: `content/README.md`.
+PDF, every row with its citation. **Norm detail** (`:::norma{title="…"}`) holds the full rule
+under the section that summarises it: a closed `<details>` on the web («Detalle de la norma · …»), collected
+after the lesson body in the PDF (before «Normativa»), and left out of reading time and the lesson index.
+Authoring rules for all of them: `content/README.md`.
 
 **Active and selected courses.** At sign-up, after email and password, the learner ticks the
 courses that interest them. None is ticked by default, and continuing with none is fine. Account →

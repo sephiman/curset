@@ -33,6 +33,10 @@ function isEsquema(node: Nodes): node is ContainerDirective {
   return node.type === "containerDirective" && node.name === "esquema";
 }
 
+function isNorma(node: Nodes): boolean {
+  return node.type === "containerDirective" && node.name === "norma";
+}
+
 function withId(node: Heading | ContainerDirective, id: string): void {
   node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id } };
 }
@@ -62,6 +66,8 @@ export function assignOutlineIds(tree: Root): OutlineEntry[] {
         const id = unique(text);
         withId(child, id);
         entries.push({ id, text, kind: "esquema" });
+      } else if (isNorma(child)) {
+        continue; // a norm's literal text sits under the section that uses it, never in the index
       } else if ("children" in child) {
         walk(child as Parent);
       }
