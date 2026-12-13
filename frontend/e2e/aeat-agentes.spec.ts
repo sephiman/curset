@@ -48,13 +48,13 @@ for (const { label, use } of WIDTHS) {
       await expectNothingWiderThanTheScreen(page);
     });
 
-    test("a tax lesson shows its esquemas and a worked example, and offers «Practicar»", async ({ page }) => {
+    test("a tax lesson folds its norm detail, shows a worked example, and offers «Practicar»", async ({ page }) => {
       await signIn(page, AEAT);
       await page.goto(TAX_LESSON);
       await expect(page.getByRole("heading", { level: 1 })).toContainText("Derecho Tributario");
-      await expect(
-        page.getByText("Algunas reglas del artículo 27 LGT sobre los recargos por declaración extemporánea").first(),
-      ).toBeVisible();
+      const detail = page.getByText("Detalle de la norma · Art. 27.4 LGT", { exact: true });
+      await expect(detail).toBeVisible();
+      await expect(page.locator("details", { has: detail })).not.toHaveAttribute("open");
       await expect(page.getByRole("heading", { name: "Ejemplo: recargo con menos de 12 meses de retraso" })).toBeVisible();
       await expect(page.getByRole("button", { name: "Practicar" }).first()).toBeVisible();
       await expectNothingWiderThanTheScreen(page);
