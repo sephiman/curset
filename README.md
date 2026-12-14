@@ -430,7 +430,7 @@ Everything whose data belongs to a course hangs off the course:
 /api/courses/{course}/export               whole-course theory (see below)
 /api/courses/{course}/print/exercises      the printed exercises + answer key
 /api/courses/{course}/glossary             the glossary
-/api/courses/{course}/exam-history         official-exam questions per tema (aeat-agentes-hacienda; 404 elsewhere)
+/api/courses/{course}/exam-history         official-exam questions per tema (courses with an exam-history.yaml; 404 elsewhere)
 /api/courses/{course}/lessons/{id}         …/complete (POST marks, DELETE unmarks), /modules/{id}, /figures/{id}
 /api/courses/{course}/exams                …/open, /{exam_id}, /{exam_id}/submit, …
 /api/courses/{course}/attempts             …/{attempt_id}, /exercises/{id}/attempts
@@ -569,15 +569,16 @@ GET /api/courses/{course}/exam-history/{exam_id}/{lesson_id}   # the questions b
 ```
 
 A course that ships `content/<slug>/exam-history.yaml` gets a page with the questions of each official
-first-exercise exam per tema, reached from the course page (`examHistory: true` in the course meta).
-aeat-agentes-hacienda's file is generated from `docs/aeat-official-exams-ledger.md` by
-`backend/scripts/build_aeat_exam_history.py` — re-run it when the ledger changes; a test fails when
-the file and the ledger disagree. The loader refuses counts that do not add up to each exam's size.
-The total column adds OEP 2022–2025 (the extraordinario of 2022 included); 2020 and 2021 are shown
-and not added, and the questions outside the 2025 programme are reported apart.
+exam per tema, reached from the course page (`examHistory: true` in the course meta). aeat-agentes-hacienda,
+age-administrativo-c1 and age-auxiliar-c2 have one; each is generated from the course's official-exams
+ledger by `backend/scripts/build_exam_history.py` (one entry per course in `COURSES`) — re-run it when a
+ledger changes; a test fails when a file and its ledger disagree. The loader refuses counts that do not
+add up to each exam's size. The total column adds the exams marked `counted` (the older, «programa
+anterior» ones are shown and not added); the questions outside the programme are reported apart, and
+C2's psicotécnicos are one row without a lesson. The file carries its own subtitle and note.
 
 Each non-zero cell opens the questions that exam asked on that tema, read from the course's official
-exercise (`Q<n>` tags); the key stays hidden until the reader asks. Questions the ledger marks
+exercise (each listed question names its variant); the key stays hidden until the reader asks. Questions the ledger marks
 `anulada` or `norma modificada` are not in the exercise, so the cell says how many are missing and
 why. Loading the course fails if a question the file lists as shown has no counterpart in the exercise.
 

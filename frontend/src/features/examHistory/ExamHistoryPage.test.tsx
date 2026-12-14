@@ -9,10 +9,14 @@ import { InCourse } from "@/test/course";
 /** What the exam-history table owes the reader, asserted on the rendered DOM. */
 
 const HISTORY: ExamHistory = {
+  subtitle: "Preguntas de ejemplo, por tema.",
+  note: "Nota de ejemplo sobre qué suma el total.",
+  countedLabel: "2022–2025",
+  unlinked: [{ label: "Psicotécnicos", counts: { conv2021: 30, conv2022: 31, conv2022x: 30 }, countedTotal: 61 }],
   exams: [
-    { id: "conv2021", label: "OEP 2021", date: "2022-05-28", questions: 10, counted: false },
-    { id: "conv2022", label: "OEP 2022", date: "2023-04-22", questions: 10, counted: true },
-    { id: "conv2022x", label: "OEP 2022 extraordinario", date: "2023-07-18", questions: 10, counted: true },
+    { id: "conv2021", label: "OEP 2021", short: "2021", questions: 10, counted: false },
+    { id: "conv2022", label: "OEP 2022", short: "2022", questions: 10, counted: true },
+    { id: "conv2022x", label: "OEP 2022 extraordinario", short: "2022 ext.", questions: 10, counted: true },
   ],
   themes: [
     {
@@ -68,10 +72,47 @@ function mount(node: ReactElement): HTMLDivElement {
   return host;
 }
 
+function order(host: HTMLElement): (string | undefined)[] {
+  return [...host.querySelectorAll("tbody tr")]
+    .filter((row) => row.querySelector("a"))
+    .map((row) => row.querySelector("a")?.textContent?.slice(0, 5));
+}
+
+function sortBy(host: HTMLElement, name: string): void {
+  const button = host.querySelector(`button[aria-label="Ordenar por ${name}"]`) as HTMLButtonElement;
+  act(() => button.click());
+}
+
 describe("ExamHistoryPage", () => {
+  it("sorts by a column, largest first, and reverses on a second click", () => {
+    const host = mount(<ExamHistoryPage />);
+    expect(order(host)).toEqual(["III.4", "I.1La"]);
+    sortBy(host, "OEP 2022");
+    expect(order(host)).toEqual(["III.4", "I.1La"]);
+    sortBy(host, "OEP 2022");
+    expect(order(host)).toEqual(["I.1La", "III.4"]);
+    expect(host.querySelector('th[aria-sort="ascending"]')?.textContent).toContain("2022");
+  });
+
+  it("sorts by the total and goes back to the served order from the tema column", () => {
+    const host = mount(<ExamHistoryPage />);
+    sortBy(host, "Total 2022–2025");
+    sortBy(host, "Total 2022–2025");
+    expect(order(host)).toEqual(["I.1La", "III.4"]);
+    sortBy(host, "Tema");
+    expect(order(host)).toEqual(["III.4", "I.1La"]);
+  });
+
+  it("keeps the rows without a lesson at the bottom whatever the sort", () => {
+    const host = mount(<ExamHistoryPage />);
+    sortBy(host, "OEP 2021");
+    const rows = [...host.querySelectorAll("tbody tr")];
+    expect(rows[rows.length - 1]?.textContent?.startsWith("Psicotécnicos")).toBe(true);
+  });
+
   it("lists a row per tema, in the order served, each linking to its lesson", () => {
     const host = mount(<ExamHistoryPage />);
-    const rows = [...host.querySelectorAll("tbody tr")];
+    const rows = [...host.querySelectorAll("tbody tr")].filter((row) => row.querySelector("a"));
     expect(rows.map((row) => row.querySelector("a")?.textContent)).toEqual([
       "III.4El procedimiento de gestión tributaria",
       "I.1La Constitución Española de 1978",
@@ -93,8 +134,8 @@ describe("ExamHistoryPage", () => {
       text: th.textContent,
       hidden: th.className.includes("hidden"),
     }));
-    expect(headers.find((h) => h.text === "2021")?.hidden).toBe(true);
-    expect(headers.find((h) => h.text === "2022")?.hidden).toBe(false);
+    expect(headers.find((h) => h.text?.startsWith("2021"))?.hidden).toBe(true);
+    expect(headers.find((h) => h.text?.startsWith("2022") && !h.text.includes("ext"))?.hidden).toBe(false);
   });
 
   it("makes every non-zero count a link to the questions of that exam and tema, and leaves zeros plain", () => {
@@ -108,6 +149,20 @@ describe("ExamHistoryPage", () => {
     ]);
     const second = host.querySelectorAll("tbody tr")[1];
     expect(second?.querySelectorAll("td a")).toHaveLength(1);
+  });
+
+  it("takes subtitle, note and the total's years from the course", () => {
+    const host = mount(<ExamHistoryPage />);
+    expect(host.textContent).toContain("Preguntas de ejemplo, por tema.");
+    expect(host.textContent).toContain("Nota de ejemplo sobre qué suma el total.");
+    expect(host.querySelector("thead th:last-child")?.textContent).toContain("Total 2022–2025");
+  });
+
+  it("lists questions that belong to no lesson as a plain row without links", () => {
+    const host = mount(<ExamHistoryPage />);
+    const row = [...host.querySelectorAll("tbody tr")].find((r) => r.textContent?.startsWith("Psicotécnicos"));
+    expect(row?.querySelectorAll("a")).toHaveLength(0);
+    expect(row?.lastElementChild?.textContent).toBe("61");
   });
 
   it("says how many questions fell outside the programme", () => {

@@ -705,12 +705,19 @@ class CourseRegistry:
             return None
         titles = {lesson.id: lesson.title.get(locale) for _, lesson in self.manifest.iter_lessons()}
         counted = [exam.id for exam in history.exams if exam.counted]
+
+        def counted_total(counts: dict[str, int]) -> int:
+            return sum(counts[exam_id] for exam_id in counted)
+
         return {
+            "subtitle": history.subtitle.get(locale),
+            "note": history.note.get(locale),
+            "countedLabel": history.countedLabel,
             "exams": [
                 {
                     "id": e.id,
                     "label": e.label,
-                    "date": e.date.isoformat(),
+                    "short": e.short,
                     "questions": e.questions,
                     "counted": e.counted,
                 }
@@ -722,24 +729,22 @@ class CourseRegistry:
                     "tema": theme.tema,
                     "title": titles[theme.lesson],
                     "counts": theme.counts,
-                    "countedTotal": sum(theme.counts[exam_id] for exam_id in counted),
+                    "countedTotal": counted_total(theme.counts),
                 }
                 for theme in history.themes
+            ],
+            "unlinked": [
+                {"label": row.label, "counts": row.counts, "countedTotal": counted_total(row.counts)}
+                for row in history.unlinked
             ],
             "outOfProgramme": history.outOfProgramme,
         }
 
-    def _official_variants(self, exercise_id: str) -> dict[int, QuizVariant]:
-        """An official exercise's questions by the number the questionnaire printed (the `Q<n>` tag)."""
+    def _official_variants(self, exercise_id: str) -> dict[str, QuizVariant]:
         config = self.exercise_configs.get(exercise_id, (None, None))[1]
         if not isinstance(config, QuizConfig):
             return {}
-        return {
-            int(tag[1:]): variant
-            for variant in config.variants
-            for tag in variant.tags
-            if tag[0] == "Q" and tag[1:].isdigit()
-        }
+        return {variant.id: variant for variant in config.variants}
 
     def exam_history_questions(self, exam_id: str, lesson_id: str, locale: str) -> dict[str, object] | None:
         """The questions one exam asked on one tema, with their keys, and the ones the course withholds."""
@@ -752,11 +757,15 @@ class CourseRegistry:
         listed = theme.questions.get(exam.id, [])
         titles = {lesson.id: lesson.title.get(locale) for _, lesson in self.manifest.iter_lessons()}
         return {
-            "exam": {"id": exam.id, "label": exam.label, "date": exam.date.isoformat()},
+            "exam": {"id": exam.id, "label": exam.label},
             "lessonId": theme.lesson,
             "tema": theme.tema,
             "title": titles[theme.lesson],
-            "questions": [_official_question(q.n, variants[q.n], locale) for q in listed if q.shown],
+            "questions": [
+                _official_question(q.n, q.part, variants[q.variant], locale)
+                for q in listed
+                if q.shown and q.variant
+            ],
             "withheld": [{"n": q.n, "status": q.status} for q in listed if not q.shown],
         }
 
@@ -1009,9 +1018,10 @@ def load_registry(content_dir: Path, *, check_excerpts: bool = True) -> CourseRe
     return registry
 
 
-def _official_question(number: int, variant: QuizVariant, locale: str) -> dict[str, object]:
+def _official_question(number: int, part: str | None, variant: QuizVariant, locale: str) -> dict[str, object]:
     return {
         "n": number,
+        "part": part,
         "prompt": variant.prompt.get(locale),
         "options": [{"id": o.id, "text": o.text.get(locale), "correct": o.correct} for o in variant.options],
         "note": variant.explanation.get(locale) if variant.explanation else None,
@@ -1027,9 +1037,9 @@ def _exam_history_problems(registry: CourseRegistry) -> list[str]:
         variants = registry._official_variants(exam.exercise)
         for theme in history.themes:
             problems += [
-                f"{exam.id} Q{q.n} ({theme.tema}) has no question in {exam.exercise}"
+                f"{exam.id} question {q.n} ({theme.tema}) has no variant {q.variant} in {exam.exercise}"
                 for q in theme.questions.get(exam.id, [])
-                if q.shown and q.n not in variants
+                if q.shown and q.variant not in variants
             ]
     return problems
 

@@ -9,13 +9,14 @@ import { InCourse } from "@/test/course";
 /** What a cell of the table opens: the questions, the key only on request, and why some are missing. */
 
 const CELL: ExamHistoryCell = {
-  exam: { id: "conv2025", label: "OEP 2025", date: "2026-03-21" },
+  exam: { id: "conv2025", label: "OEP 2025" },
   lessonId: "m03-l04",
   tema: "III.4",
   title: "El procedimiento de gestión tributaria",
   questions: [
     {
       n: 2,
+      part: null,
       prompt: "¿Qué ley regula el procedimiento?",
       options: [
         { id: "a", text: "La Ley 58/2003", correct: true },
@@ -25,6 +26,7 @@ const CELL: ExamHistoryCell = {
     },
     {
       n: 20,
+      part: "Supuesto I",
       prompt: "¿Cuánto dura el plazo?",
       options: [
         { id: "a", text: "Seis meses", correct: false },
@@ -88,9 +90,16 @@ describe("ExamHistoryQuestionsPage", () => {
   it("lists the questions with their letters and keeps the key hidden at first", () => {
     const host = mount(<ExamHistoryQuestionsPage />);
     expect(host.querySelector("h1")?.textContent).toBe("OEP 2025 · III.4");
-    expect([...host.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(["Pregunta 2", "Pregunta 20"]);
     expect(host.textContent).toContain("A.La Ley 58/2003");
     expect(host.textContent).not.toContain("Respuesta correcta");
+  });
+
+  it("names the part when the numbers restart in each part", () => {
+    const host = mount(<ExamHistoryQuestionsPage />);
+    expect([...host.querySelectorAll("h2")].map((h) => h.textContent)).toEqual([
+      "Pregunta 2",
+      "Pregunta 20 · Supuesto I",
+    ]);
   });
 
   it("marks the right option, and shows the note on a disputed key, only after asking", () => {
@@ -116,7 +125,7 @@ describe("ExamHistoryQuestionsPage", () => {
     ];
     const host = mount(<ExamHistoryQuestionsPage />);
     expect(host.textContent).toContain(
-      "3 preguntas de este tema en el cuestionario no se muestran: 2 anuladas por el Tribunal; una con la respuesta afectada por una reforma de la norma.",
+      "3 preguntas de este tema en el cuestionario no se muestran: 2 anuladas por el Tribunal y una con la respuesta afectada por una reforma de la norma.",
     );
   });
 

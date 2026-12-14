@@ -16,6 +16,7 @@ function QuestionCard({ question }: { question: OfficialQuestion }) {
     <Card className="p-4">
       <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400">
         {t("examHistory.questionNumber", { n: question.n })}
+        {question.part ? ` · ${question.part}` : ""}
       </h2>
       <p className="mt-1">{question.prompt}</p>
       <ul className="mt-3 grid gap-2">
@@ -46,23 +47,25 @@ function QuestionCard({ question }: { question: OfficialQuestion }) {
   );
 }
 
-type ReasonKey = "Annulled" | "NormChanged" | "Other";
+type ReasonKey = "Annulled" | "NormChanged" | "Retired" | "Other";
 
 function reasonKey(status: string): ReasonKey {
   if (status === "anulada") return "Annulled";
-  return status.startsWith("norma modificada") ? "NormChanged" : "Other";
+  if (status.startsWith("norma modificada")) return "NormChanged";
+  return status === "función retirada" ? "Retired" : "Other";
 }
 
 /** Why the questions the exam asked on this tema are not listed: the ledger's statuses, counted per reason. */
-function withheldReasons(withheld: { status: string }[], t: TFunction): string {
+function withheldReasons(withheld: { status: string }[], t: TFunction, language: string): string {
   const counts = new Map<ReasonKey, number>();
   for (const { status } of withheld) counts.set(reasonKey(status), (counts.get(reasonKey(status)) ?? 0) + 1);
   if (withheld.length === 1) return t(`examHistory.reason${reasonKey(withheld[0]!.status)}Single`);
-  return [...counts].map(([key, count]) => t(`examHistory.reason${key}`, { count })).join("; ");
+  const parts = [...counts].map(([key, count]) => t(`examHistory.reason${key}`, { count }));
+  return new Intl.ListFormat(language, { style: "long", type: "conjunction" }).format(parts);
 }
 
 export function ExamHistoryQuestionsPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { path } = useCourse();
   const { examId = "", lessonId = "" } = useParams();
   const { data, isPending, isError } = useExamHistoryCell(examId, lessonId);
@@ -96,7 +99,7 @@ export function ExamHistoryQuestionsPage() {
       </div>
       {data.withheld.length > 0 && (
         <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-          {t("examHistory.withheld", { count: data.withheld.length, reasons: withheldReasons(data.withheld, t) })}
+          {t("examHistory.withheld", { count: data.withheld.length, reasons: withheldReasons(data.withheld, t, i18n.resolvedLanguage ?? "es") })}
         </p>
       )}
     </div>

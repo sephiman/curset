@@ -264,8 +264,8 @@ export async function getGlossary(scope: CourseScope): Promise<Glossary> {
 export interface ExamHistoryExam {
   id: string;
   label: string;
-  /** ISO date the exam was sat. */
-  date: string;
+  /** The column header. */
+  short: string;
   questions: number;
   /** Whether its questions add into the total column. */
   counted: boolean;
@@ -281,9 +281,21 @@ export interface ExamHistoryTheme {
   countedTotal: number;
 }
 
+/** Questions that belong to no lesson (psicotécnicos): counted, not opened. */
+export interface ExamHistoryUnlinked {
+  label: string;
+  counts: Record<string, number>;
+  countedTotal: number;
+}
+
 export interface ExamHistory {
+  subtitle: string;
+  note: string;
+  /** The years the total column adds, as printed in its header. */
+  countedLabel: string;
   exams: ExamHistoryExam[];
   themes: ExamHistoryTheme[];
+  unlinked: ExamHistoryUnlinked[];
   /** Questions on matters the 2025 programme no longer has, per exam id. */
   outOfProgramme: Record<string, number>;
 }
@@ -291,6 +303,8 @@ export interface ExamHistory {
 export interface OfficialQuestion {
   /** The number the questionnaire printed. */
   n: number;
+  /** The part it belongs to («Supuesto I») when the numbers restart in each part. */
+  part: string | null;
   prompt: string;
   options: { id: string; text: string; correct: boolean }[];
   /** The note on a disputed key; absent on the rest. */
@@ -298,7 +312,7 @@ export interface OfficialQuestion {
 }
 
 export interface ExamHistoryCell {
-  exam: { id: string; label: string; date: string };
+  exam: { id: string; label: string };
   lessonId: string;
   tema: string;
   title: string;

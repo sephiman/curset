@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 import yaml
@@ -108,17 +110,56 @@ def test_a_course_without_the_file_serves_no_history() -> None:
     assert registry.exam_history_payload("es") is None
 
 
-def test_the_file_is_what_the_ledger_generates() -> None:
-    script = ROOT / "backend" / "scripts" / "build_aeat_exam_history.py"
-    spec = importlib.util.spec_from_file_location("build_aeat_exam_history", script)
+def _generator() -> ModuleType:
+    script = ROOT / "backend" / "scripts" / "build_exam_history.py"
+    spec = importlib.util.spec_from_file_location("build_exam_history", script)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    expected = module.build((ROOT / "docs" / "aeat-official-exams-ledger.md").read_text(encoding="utf-8"))
-    committed = yaml.safe_load((CONTENT_DIR / "exam-history.yaml").read_text(encoding="utf-8"))
+    return module
+
+
+@pytest.mark.parametrize("slug", ["aeat-agentes-hacienda", "age-administrativo-c1", "age-auxiliar-c2"])
+def test_the_file_is_what_the_ledger_generates(slug: str) -> None:
+    generator = _generator()
+    course = generator.COURSES[slug]
+    expected = generator.build(course, course.ledger.read_text(encoding="utf-8"))
+    committed = yaml.safe_load((ROOT / "content" / slug / "exam-history.yaml").read_text(encoding="utf-8"))
     assert yaml.safe_load(yaml.safe_dump(expected)) == committed, (
-        "re-run backend/scripts/build_aeat_exam_history.py"
+        "re-run backend/scripts/build_exam_history.py"
     )
+
+
+@pytest.mark.parametrize(
+    ("slug", "themes", "exams"), [("age-administrativo-c1", 45, 8), ("age-auxiliar-c2", 28, 6)]
+)
+def test_the_age_courses_serve_every_tema_and_resolve_their_questions(
+    slug: str, themes: int, exams: int
+) -> None:
+    registry = load_registry(ROOT / "content" / slug, check_excerpts=False)
+    payload = registry.exam_history_payload("es")
+    assert payload is not None
+    assert len(payload["themes"]) == themes and len(payload["exams"]) == exams
+    assert [e["short"] for e in payload["exams"] if not e["counted"]] == ["2020", "2020 ext."]
+
+    some = next(t for t in payload["themes"] if t["countedTotal"] > 0)
+    cell = next(
+        c
+        for e in payload["exams"]
+        if (c := registry.exam_history_questions(e["id"], some["lessonId"], "es")) and c["questions"]
+    )
+    first = cell["questions"][0]
+    assert first["part"] and sum(o["correct"] for o in first["options"]) == 1
+
+
+def test_the_auxiliar_course_counts_psicotecnicos_apart_from_its_temas() -> None:
+    registry = load_registry(ROOT / "content" / "age-auxiliar-c2", check_excerpts=False)
+    payload = registry.exam_history_payload("es")
+    assert payload is not None
+    (row,) = payload["unlinked"]
+    assert row["label"] == "Psicotécnicos" and row["countedTotal"] > 100
+    assert registry.exam_history_questions("conv2025_A", "psicotecnicos", "es") is None
 
 
 def test_a_count_that_does_not_add_up_is_refused(tmp_path: Path) -> None:
