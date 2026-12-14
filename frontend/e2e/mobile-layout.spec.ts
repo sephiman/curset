@@ -4,7 +4,7 @@ import { AGE, AGE_C2, CRYPTO, abandonSitting, overflowingElements, signIn, start
 /** Delta J at real widths: what jsdom cannot measure — fit, scrolling and what is on screen without it. */
 
 const PHONES = [360, 390, 430] as const;
-const ESQUEMA_LESSON = `/courses/${AGE}/lessons/m01-l03`;
+const ESQUEMA_LESSON = `/courses/${AGE}/lessons/m01-l04`;
 // The header tabs (768 px and up) carry the same name; the bottom bar is the one outside the header.
 const tabBar = (page: Page) => page.locator('nav[aria-label="Secciones"]:not(header nav)');
 

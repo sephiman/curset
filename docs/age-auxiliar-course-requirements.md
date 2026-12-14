@@ -1,6 +1,6 @@
 # Requirements — Course "Auxiliar Administrativo del Estado (C2), turno libre, OEP 2026"
 
-Version 1.3 · 14 December 2026 · requirements, not design. Second oposiciones course for Curset, Spanish only. Written as a delta to docs/age-administrativo-course-requirements.md (the C1 course): everything not stated here is as there, with "C1" read as "C2" and the slugs, programme and exam rules below.
+Version 1.4 · 14 December 2026 · requirements, not design. Second oposiciones course for Curset, Spanish only. Written as a delta to docs/age-administrativo-course-requirements.md (the C1 course): everything not stated here is as there, with "C1" read as "C2" and the slugs, programme and exam rules below.
 
 ## 1. Goal
 
@@ -58,7 +58,7 @@ A complete preparation course for the Cuerpo General Auxiliar de la Administraci
 ## 10. Decisions taken
 
 1. Bank size: 5,000 at publication; 15,000 later via variant rounds (also planned for C1).
-2. The lessons follow C1's R4.4 shape since 14 December 2026: visible text went from about 161,000 to 131,000 words, with about 8,000 folded.
+2. The lessons follow C1's R4.4 shape since 14 December 2026: visible text went from about 161,000 to 131,000 words, with about 8,000 folded. The deep round the same day brought visible text to about 111,000 words (about 9 hours at 200 words a minute), with about 29,000 folded, under the same R4.4 rule for what stays visible.
 
 ## 11. Open decisions
 

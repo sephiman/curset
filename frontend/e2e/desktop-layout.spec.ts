@@ -6,7 +6,7 @@ import { AGE, abandonSitting, overflowingElements, signIn, startSitting, submitt
 const WIDTHS = [768, 1024, 1280, 1440] as const;
 const LONG_PATH_ANSWER_SEED = 2;
 const LONG_PATH = "C:\\Documents\\Newsletters\\Summer2018.pdf";
-const ESQUEMA_LESSON = `/courses/${AGE}/lessons/m01-l03`;
+const ESQUEMA_LESSON = `/courses/${AGE}/lessons/m01-l04`;
 const lessonIndex = (page: Page) => page.getByRole("navigation", { name: "En esta lección" });
 const headerTabs = (page: Page) => page.getByRole("banner").getByRole("navigation", { name: "Secciones" });
 

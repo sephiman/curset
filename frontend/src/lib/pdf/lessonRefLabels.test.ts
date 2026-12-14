@@ -78,32 +78,32 @@ function section(doc: TDocumentDefinitions, lessonId: string): unknown {
 const label = (slug: string, locale: Locale, lessonId: string) =>
   lessonReferenceLabel(outlineFromManifest(courseContent(`${CONTENT_ROOT}/${slug}`).manifest(), locale), lessonId);
 
-describe("age-administrativo-c1: m01-l03 cites m01-l05 (its bloque) and m03-l01 (another)", () => {
+describe("age-administrativo-c1: m03-l03 cites m03-l06 (its bloque) and m01-l08 (another)", () => {
   const C1 = "age-administrativo-c1";
 
-  it("labels with the course's noun and the tema number: «tema I.5 · <title>»", () => {
-    expect(label(C1, "es", "m01-l05")).toMatch(/^tema I\.5 · \S/);
-    expect(label(C1, "es", "m03-l01")).toMatch(/^tema III\.1 · \S/);
+  it("labels with the course's noun and the tema number: «tema III.6 · <title>»", () => {
+    expect(label(C1, "es", "m03-l06")).toMatch(/^tema III\.6 · \S/);
+    expect(label(C1, "es", "m01-l08")).toMatch(/^tema I\.8 · \S/);
   });
 
   it("in the bloque, links the sibling under its label and prints the other bloque's tema as text", () => {
-    const lesson = section(build(C1, "es", { kind: "module", id: "m01", title: "M01" }), "m01-l03");
-    expect(linkedText(lesson, "m01-l05").join("")).toBe(label(C1, "es", "m01-l05"));
-    expect(linkedText(lesson, "m03-l01")).toEqual([]);
-    expect(textOf(lesson)).toContain(label(C1, "es", "m03-l01"));
+    const lesson = section(build(C1, "es", { kind: "module", id: "m03", title: "M03" }), "m03-l03");
+    expect(linkedText(lesson, "m03-l06").join("")).toBe(label(C1, "es", "m03-l06"));
+    expect(linkedText(lesson, "m01-l08")).toEqual([]);
+    expect(textOf(lesson)).toContain(label(C1, "es", "m01-l08"));
   });
 
   it("in the tema alone, prints both as text", () => {
-    const lesson = section(build(C1, "es", { kind: "lesson", id: "m01-l03", title: "M01-L03" }), "m01-l03");
-    expect(linkedText(lesson, "m01-l05")).toEqual([]);
-    expect(textOf(lesson)).toContain(label(C1, "es", "m01-l05"));
-    expect(textOf(lesson)).toContain(label(C1, "es", "m03-l01"));
+    const lesson = section(build(C1, "es", { kind: "lesson", id: "m03-l03", title: "M03-L03" }), "m03-l03");
+    expect(linkedText(lesson, "m03-l06")).toEqual([]);
+    expect(textOf(lesson)).toContain(label(C1, "es", "m03-l06"));
+    expect(textOf(lesson)).toContain(label(C1, "es", "m01-l08"));
   });
 
   it("in the whole course, links both under their labels and prints no lesson id anywhere in the prose", () => {
     const doc = build(C1, "es");
-    const lesson = section(doc, "m01-l03");
-    expect(linkedText(lesson, "m03-l01").join("")).toBe(label(C1, "es", "m03-l01"));
+    const lesson = section(doc, "m03-l03");
+    expect(linkedText(lesson, "m01-l08").join("")).toBe(label(C1, "es", "m01-l08"));
     const prose = lessonSections(doc).map(textOf).join("\n");
     expect(prose.match(/\bm\d{2}-l\d{2}\b/g) ?? []).toEqual([]);
   });
