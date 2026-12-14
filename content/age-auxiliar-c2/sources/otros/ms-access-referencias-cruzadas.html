@@ -1,0 +1,1098 @@
+
+
+<!DOCTYPE html>
+<html lang="es-ES" dir=ltr>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Facilitar la lectura de los datos de resumen mediante una consulta de tabla de referencias cruzadas | Microsoft Support</title>
+	
+	<meta name="audience" content="End User" />
+<meta name="author" content="officedocspr5" />
+<meta name="awa-articleGuid" content="8465b89c-2ff2-4cc8-ba60-2cd8484667e8" />
+<meta name="depot_name" content="Learn.EndUser-Access" />
+<meta name="description" content="Las consultas de tabla de referencias cruzadas son útiles para resumir datos, calcular estadísticas y agrupar los resultados obtenidos." />
+<meta name="disable_toc_fallback" content="true" />
+<meta name="feedback_help_link_type" content="" />
+<meta name="feedback_help_link_url" content="" />
+<meta name="feedback_product_url" content="" />
+<meta name="feedback_system" content="Standard" />
+<meta name="git_commit_id" content="662b3e849ec2ab6cef0abb630e01bc762e1c5e9c" />
+<meta name="gitcommit" content="https://github.com/MicrosoftDocs/enduser-access-pr/blob/662b3e849ec2ab6cef0abb630e01bc762e1c5e9c/Access/make-summary-data-easier-to-read-by-using-a-crosstab-query.md" />
+<meta name="loc_file_id" content="Github-1205378308.live.Learn.EndUser-Access.make-summary-data-easier-to-read-by-using-a-crosstab-query.md" />
+<meta name="loc_source_id" content="Github-1205378308#live" />
+<meta name="loc_version" content="2026-09-25T17:33:39.7335649Z" />
+<meta name="locale" content="es-es" />
+<meta name="manager" content="jecon" />
+<meta name="ms.author" content="smccontent" />
+<meta name="ms.collection" content="Queries" />
+<meta name="ms.contentlocale" content="es-es" />
+<meta name="ms.context-sensitive-id" content="acmain11.chm9980" />
+<meta name="ms.date" content="10/06/2025" />
+<meta name="ms.service" content="access" />
+<meta name="ms.topic" content="how-to" />
+<meta name="ms.translationtype" content="MT" />
+<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/enduser-access-pr/blob/live/Access/make-summary-data-easier-to-read-by-using-a-crosstab-query.md" />
+<meta name="page_type" content="conceptual" />
+<meta name="permissioned-type" content="public" />
+<meta name="schema" content="Conceptual" />
+<meta name="search.appverid" content="ZAC160,ZAC190,ZAC900,ZAC210,ZAC240" />
+<meta name="site_name" content="SMC" />
+<meta name="updated_at" content="2026-09-26 10:15 AM" />
+<meta name="word_count" content="4974" />
+
+	
+	<link rel="canonical" href="https://support.microsoft.com/es-es/access/make-summary-data-easier-to-read-by-using-a-crosstab-query" />
+
+	
+
+
+<meta name="awa-env" content="Production" />
+<meta name="awa-market" content="es-ES" />
+<meta name="awa-contentlang" content="es" />
+<meta name="awa-userFlightingId" content="7b4a493d-5bea-4650-a5c0-2a3673178289" />
+<meta name="awa-expid" content="P-R-1753027-1-1;P-D-1087983-1-1;P-E-1830045-2-3;P-E-1693585-C1-3;P-E-1661482-2-3;P-E-1660511-C1-3;P-E-1656596-2-5;P-E-1551018-C1-8;P-E-1585233-C1-3;P-E-1560750-C1-7;P-E-1554013-2-6;P-E-1536917-2-5;P-E-1526785-C1-5;P-E-1260007-C1-3;P-E-1046152-2-3;P-R-1545158-1-4;P-R-1426254-2-6;P-R-1392118-1-2;P-R-1245128-2-4;P-R-1235984-2-3;P-R-1211158-1-4;P-R-1150391-2-8;P-R-1150395-2-8;P-R-1150399-2-8;P-R-1150396-2-8;P-R-1150394-2-8;P-R-1150390-2-8;P-R-1150386-2-8;P-R-1146801-1-11;P-R-1141562-1-2;P-R-1141283-2-9;P-R-1136354-8-9;P-R-1119659-1-16;P-R-1119437-1-17;P-R-1116805-2-18;P-R-1116803-2-20;P-R-1114100-1-2;P-R-1100996-2-14;P-R-1096341-2-6;P-R-1088825-2-10;P-R-1089468-1-2;P-R-1085248-1-2;P-R-1072011-12-8;P-R-1033854-4-6;P-R-1029969-4-4;P-R-1020735-5-10;P-R-1018544-4-7;P-R-1009708-2-9;P-R-1005895-2-11;P-R-113175-4-7;P-R-113174-1-2;P-R-110379-1-7;P-R-107838-1-7;P-R-106524-1-3;P-R-103787-2-5;P-R-101783-1-2;P-R-97577-1-5;P-R-97457-1-10;P-R-94390-1-2;P-R-94360-10-25;P-R-93416-1-3;P-R-90963-2-2;P-R-85265-6-8;P-R-73296-2-15" />
+<meta name="awa-irisId" />
+<meta name="awa-origindatacenter" content="France Central" />
+<meta name="awa-variationid" content="ECS" />
+<meta name="awa-prdct" content="office.com" />
+<meta name="awa-stv" content="4.0.0-cb7e92e0876cd7021704ccf39d6b2f438a11d06b&#x2B;cb7e92e0876cd7021704ccf39d6b2f438a11d06b" />
+
+
+ 
+	<meta name="awa-title" content="Facilitar la lectura de los datos de resumen mediante una consulta de tabla de referencias cruzadas | Microsoft Support" />
+	<meta name="awa-selfHelpExp" content="uhflandingbanner_m365" />
+	<meta name="awa-dataBoundary" content="WW" />
+	
+	
+		<link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css?v=2FMn2Zx6PuH5tdBQDRNwrOo60ts5wWPC9R8jK67b3t4" crossorigin="anonymous" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" />
+	
+	<link rel="stylesheet" href="/css/sitewide/sitewide.css?v=MuqrNC72E8G9Js96VBBbw0VGWXMblTEtdcWprfQUH4Q" />
+	<link rel="stylesheet" href="/css/promotionbanner/promotion-banner.css?v=cAmflE3c6Gw7niTOiMPEie9MY87yDE2mSl3DO7_jZRI" />
+	<link rel="stylesheet" href="/css/glyphs/glyphs.css?v=VOnvhT441Pay0WAKH5gdcXXigXpiuNbaQcI9DgXyoDE" />
+	<link rel="stylesheet" href="/css/fonts/site-fonts.css?v=XWcxZPSEmN3tnHWAVMOFsAlPJq7aug49fUGb8saTNjw" />
+	<link rel="stylesheet" href="/css/MeControlCallout/teaching-callout.css?v=690pjf05o15fVEafEpUwgaF8vqVfOkp5wP1Jl9gE99U" />
+	
+	<link rel="stylesheet" href="/css/Learn/learn.min.css?v=30Z8gU8DdgabkxUwuM0EcPs62zw-5bGJaun3CWc3iew" />
+	<link rel="stylesheet" href="/css/promotionbanner/copilot-banner.css?v=PDcYGcklngroLgP7dtes49N9qqnVkpEYAWdfr_X9Kd8" />
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
+		
+
+	<link rel="stylesheet" href="/lib/uhf-selfhost/dist/uhf.selfhost.css?v=_fVI-7ShdNL_8aory9jzVuGTKM_huhnAU6RLX1eBNng" />
+	
+
+
+	
+</head>
+<body class="article">
+	<div id="bodyWrapper">
+
+
+<uhf-header locale="es-es" partnerId="SMCConvergence" headerId="ContextualHeader-Site" theme="light">
+        <a slot="skip-link" class="uhf-skip-link" href="#supArticleContent">Saltar al contenido principal</a>
+    
+<uhf-brand slot="brand">
+        <a href="https://www.microsoft.com" class="uhf-microsoft-logo" slot="microsoft-logo" aria-label="Microsoft">
+            <img src="https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png" alt="Microsoft" />
+        </a>
+            <a href="https://support.microsoft.com/es-es" class="uhf-site-logo" slot="brand-logo" aria-label="Soporte técnico">
+ <span>Soporte técnico</span>             </a>
+</uhf-brand>
+
+
+<uhf-contextual-nav 
+    slot="contextual-nav" 
+    overflowText="Más" 
+    brand="Soporte técnico" 
+    homeUrl="https://support.microsoft.com/es-es" 
+    homeText="Inicio"
+    data-nav-label="Menú contextual"
+    
+    >
+
+
+    <a class="uhf-nav-item uhf-nav-link" href="https://www.microsoft.com/microsoft-365?ocid=cmmttvzgpuy">Microsoft 365</a>
+
+
+    <a class="uhf-nav-item uhf-nav-link" href="https://www.microsoft.com/microsoft-365/microsoft-office?ocid=cmml7tr0rib">Office</a>
+
+
+
+<uhf-dropdown 
+    text="Productos" 
+        id=""
+>
+    
+
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/microsoft-365/">Microsoft 365</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/outlook/">Outlook</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/teams/">Microsoft Teams</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/onedrive/">OneDrive</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/microsoft-copilot/">Microsoft Copilot</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/onenote/">OneNote</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/windows/">Windows</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/all-products-list">más ...</a>
+
+
+</uhf-dropdown>
+
+
+<uhf-dropdown 
+    text="Dispositivos" 
+        id=""
+>
+    
+
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/surface/">Surface</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/surface/accessories/pc/">Accesorios de PC</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.xbox.com/">Xbox</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.xbox.com/help/games-apps/my-games-apps/all-about-pc-gaming">Juegos en PC</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://docs.microsoft.com/hololens/">HoloLens</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://learn.microsoft.com/surface-hub/">Surface Hub</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/surface/hardware-warranty/">Garantías de hardware</a>
+
+
+</uhf-dropdown>
+
+    <a class="uhf-nav-item uhf-nav-link" href="https://support.microsoft.com/accounts-billing/">Cuenta y facturación</a>
+
+
+
+<uhf-dropdown 
+    text="Recursos" 
+        id=""
+>
+    
+
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://learn.microsoft.com/answers/">Foros de la comunidadForos de la comunidad</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://portal.office.com/AdminPortal#/support">Administradores de Microsoft 365</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://developer.microsoft.com/">Desarrollador</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/education/">Educación</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://www.microsoft.com/reportascam/">Comunicar una estafa de soporte técnico</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/es-es/surface/product-safety-guidelines">Seguridad del producto</a>
+
+
+</uhf-dropdown>            <a
+                class="uhf-nav-item uhf-nav-cta"
+                href="https://go.microsoft.com/fwlink/?linkid=849747"
+                slot="CTA"
+                id="buyInstallButton"
+            >
+                Comprar Microsoft 365
+            </a>
+</uhf-contextual-nav>    <uhf-actions slot="actions">
+        
+
+            <uhf-search 
+                slot="search" 
+                placeholder="Búsqueda de ayuda"
+                search-label="Buscar"
+                cancel-label="Cancelar"
+                suggestions-available-text="{0} suggestions available"
+                searchUrl="/es-es/Search/results"
+                autoSuggestUrl="https://www.microsoft.com/msstoreapiprod/api/autosuggest"
+                queryParameterName="query"
+                            >
+            </uhf-search>
+                <uhf-mecontrol
+                    slot="mecontrol"
+                    sign-in-label="Iniciar sesión">
+                </uhf-mecontrol>
+    </uhf-actions>
+</uhf-header>
+			
+
+<div id="smcTeachingCalloutPopover" class="teachingCalloutHidden teachingCalloutPopover caretArrowUp" data-timeout="8">
+
+	<div class="caretArrow caretArrowPosition"> </div>
+	<div class="popoverMessageWrapper">
+		<div class="calloutDismiss">
+			<a id="teachingCalloutDismiss"
+				href="javascript:void(0)"
+				ms.interactiontype="11"
+				aria-label="Close callout prompt.">
+				<span class="icon-mdl2 icon-cancel"></span>
+			</a>
+		</div>
+
+		<div id="noAccounts" class="signInMessages calloutMessageHidden">
+			<div class="calloutHeading" id="calloutHeading">Iniciar sesión con Microsoft</div>
+			<div class="calloutMessage" id="calloutMessage">Iniciar sesión o crear una cuenta</div>
+		</div>
+		<div id="multipleSignInSuccess" class="signInMessages calloutMessageHidden">
+			<div class="calloutHeading" id="calloutHeading">Hola:</div>
+			<div class="calloutMessage" id="calloutMessage">Seleccione una cuenta diferente.</div>
+		</div>
+		<div id="multipleSignInFail" class="signInMessages calloutMessageHidden">
+			<div class="calloutHeading" id="calloutHeading">Tiene varias cuentas</div>
+			<div class="calloutMessage" id="calloutMessage">Elija la cuenta con la que desea iniciar sesión.</div>
+		</div>
+	</div>
+</div>
+
+		<div id="ocHelp">
+			<div class="container" id="ocArticle">
+				<div class="row">
+					
+                    <main role="main" class="col col-md-9 mx-auto mt-4" id="supMainContent" tabindex="-1">
+						
+
+
+
+
+<h1 id="make-summary-data-easier-to-read-by-using-a-crosstab-query">Facilitar la lectura de los datos de resumen mediante una consulta de tabla de referencias cruzadas</h1>		<section class="supAppliesToSection" ms.cmpgrp="applies_to"
+			aria-label="Productos a los que se aplica este art&#xED;culo"
+			dir="ltr">
+			<div id="supAppliesToTableContainer">
+				<details id="supAppliesToList"><summary class="contentToggle">Se aplica a</summary><div role="list"><span class="appliesToItem" role="listitem">Access para Microsoft 365</span> <span class="appliesToItem" role="listitem">Access&#xA0;2024</span> <span class="appliesToItem" role="listitem">Access 2021</span> <span class="appliesToItem" role="listitem">Access 2019</span> <span class="appliesToItem" role="listitem">Access 2016</span> </div></details>
+			</div>
+		</section>
+		
+
+
+<div class="copilotInlineContainer CopilotInlineBanner copilotgrowth-wave3"
+	id="copilotBanner">
+
+	<div class="copilotBannerHeader">
+		<div class="copilotImageContainer">
+			
+				<img src="/images/copilot-banner-logo.svg?v=c7N671DRofjY-cWMgpLqYectYsldAQJt4-EhpaQ1ZqU" alt="" aria-hidden="true" width="28" height="28" />
+			
+			
+		</div>
+	</div>
+
+	<button id="copilotgrowth-banner-dismiss-button" type="button" class="copilotDismissButton icon-fluent icon-cancel"
+			aria-label="Cerrar banner de notificaci&#xF3;n"></button>
+
+	<div class="copilotBannerContent">
+		<div class="copilotTitle">Obtener ayuda con Copilot</div>
+
+		<div class="copilotCtaContainer">
+			<a id="copilotgrowth-banner-button"
+			   href="https://m365.cloud.microsoft/chat/entity1-d870f6cd-4aa5-4d42-9626-ab690c041429/eyJpZCI6ImI0MWU0ZDI5LWEwNjYtNGE1YS04YzllLTVmNTAxNmNmZGMzYiIsInNjZW5hcmlvIjoidHJ5aW5hcHB0dXJibyIsInJlZmVycmFsIjp7ImNtbWlkIjoiY21tazh3NmlrNTIifSwidmVyc2lvbiI6MS4zLCJjaGF0VHlwZSI6IndvcmsiLCJ0dXJib1Byb21wdElkIjoiYjQxZTRkMjktYTA2Ni00YTVhLThjOWUtNWY1MDE2Y2ZkYzNiIiwidHVyYm9Qcm9tcHRFbnZpcm9ubWVudCI6IlBST0QiLCJjb3JyZWxhdGlvbklkIjoiZGJhYjJmZWMtMjc3My00MTFjLTgxZTEtNTYwNGExYTRhOTY1In0?fromcode=cmmk8w6ik52&amp;cmmid=cmmk8w6ik52&amp;ocid=cmmk8w6ik52"
+			   class="copilotPromptLink"
+			   target="_blank"
+			   rel="noopener noreferrer">
+				&#xBF;C&#xF3;mo puedo crear una consulta de tabla cruzada en vista SQL?
+			</a>
+			<a id="copilotgrowth-banner-button-secondary"
+			   href="https://m365.cloud.microsoft/chat/entity1-d870f6cd-4aa5-4d42-9626-ab690c041429/eyJpZCI6IjBhMzkxMzViLTA4YTYtNDhiMS1hZTI2LTRkNDVmYTU1OWY1NCIsInNjZW5hcmlvIjoidHJ5aW5hcHB0dXJibyIsInJlZmVycmFsIjp7ImNtbWlkIjoiY21tazh3NmlrNTIifSwidmVyc2lvbiI6MS4zLCJjaGF0VHlwZSI6IndvcmsiLCJ0dXJib1Byb21wdElkIjoiMGEzOTEzNWItMDhhNi00OGIxLWFlMjYtNGQ0NWZhNTU5ZjU0IiwidHVyYm9Qcm9tcHRFbnZpcm9ubWVudCI6IlBST0QiLCJjb3JyZWxhdGlvbklkIjoiODQzMWIwNmUtZmI2OC00MTZmLTg3ZTUtNDRiMTk2NjdlMGZlIn0?fromcode=cmmk8w6ik52&amp;cmmid=cmmk8w6ik52&amp;ocid=cmmk8w6ik52"
+			   class="copilotPromptLink"
+			   target="_blank"
+			   rel="noopener noreferrer">
+				Explica c&#xF3;mo especificar criterios.
+			</a>
+			<a id="copilotgrowth-banner-button-tertiary"
+			   href="https://m365.cloud.microsoft/chat/entity1-d870f6cd-4aa5-4d42-9626-ab690c041429/eyJpZCI6IjlkNDVkYTg1LTJkOTItNDdiNy04YjcwLWI1ZDRlNzhiYjAwMiIsInNjZW5hcmlvIjoidHJ5aW5hcHB0dXJibyIsInJlZmVycmFsIjp7ImNtbWlkIjoiY21tazh3NmlrNTIifSwidmVyc2lvbiI6MS4zLCJjaGF0VHlwZSI6IndvcmsiLCJ0dXJib1Byb21wdElkIjoiOWQ0NWRhODUtMmQ5Mi00N2I3LThiNzAtYjVkNGU3OGJiMDAyIiwidHVyYm9Qcm9tcHRFbnZpcm9ubWVudCI6IlBST0QiLCJjb3JyZWxhdGlvbklkIjoiOTJlZmJiMmUtYzY2Zi00MWRiLTgzMDQtNmU1NGU4OGVhYmRiIn0?fromcode=cmmk8w6ik52&amp;cmmid=cmmk8w6ik52&amp;ocid=cmmk8w6ik52"
+			   class="copilotPromptLink"
+			   target="_blank"
+			   rel="noopener noreferrer">
+				&#xBF;C&#xF3;mo puedo hacer que los datos resumidos sean m&#xE1;s f&#xE1;ciles de leer?
+			</a>
+		</div>
+	</div>
+</div>
+
+
+	<div class="learnArticleContent">
+		<p>
+              <a id="bmbacktotop"></a> Para facilitar la lectura y comprensión de los datos de resumen en Access, considere la posibilidad de usar una consulta de tabla de referencias cruzadas. Una consulta de tabla de referencias cruzadas calcula una suma, un promedio u otra función de agregado y, a continuación, agrupa los resultados por dos conjuntos de valores: uno situado en el lateral de la hoja de datos y el otro en la parte superior. En la cinta de opciones, haga clic en <strong>Crear</strong> y, a continuación, en el grupo <strong>Consultas</strong>, haga clic en <strong>Asistente para consultas</strong>. En el cuadro de diálogo <strong>Nueva consulta</strong>, haga doble clic en <strong>Asistente para consultas de referencias cruzadas</strong>.</p>
+<p>Si un conjunto de datos tiene valores de datos, el asistente le ayudará a agrupar los registros por intervalos estándar, como meses o trimestres.</p>
+<h2 id="in-this-article">En este artículo</h2>
+<ul>
+<li>
+              <a href="#bm1" data-linktype="self-bookmark">Información general</a></li>
+<li>
+              <a href="#crosstab_wizard" data-linktype="self-bookmark">Crear una consulta de tabla de referencias cruzadas mediante el Asistente para consultas de referencias cruzadas</a></li>
+<li>
+              <a href="#crosstab_design" data-linktype="self-bookmark">Crear una consulta de tabla de referencias cruzadas en la vista Diseño</a></li>
+<li>
+              <a href="#crosstab_sql" data-linktype="self-bookmark">Crear una consulta de tabla de referencias cruzadas en la vista SQL</a></li>
+<li>
+              <a href="#bm6" data-linktype="self-bookmark">Usar rangos o intervalos para los encabezados</a></li>
+<li>
+              <a href="#bm7" data-linktype="self-bookmark">Solicitar un parámetro para limitar los encabezados de fila</a></li>
+<li>
+              <a href="#bm8" data-linktype="self-bookmark">Reemplazar valores Null por ceros</a></li>
+<li>
+              <a href="#bm5" data-linktype="self-bookmark">Sugerencias para consultas de tabla de referencias cruzadas</a></li>
+</ul>
+<div class="NOTE">
+<p>Nota</p>
+<p>Las consultas de referencias cruzadas no están disponibles en las aplicaciones web de Access y solo se admiten parcialmente en una base de datos web: ningún objeto web puede usarlas.</p>
+</div>
+<p><a id="bm1"></a></p>
+<h2 id="overview">Información general</h2>
+<p>Una consulta de tabla de referencias cruzadas es un tipo de consulta de selección. Cuando ejecuta una consulta de tabla de referencias cruzadas, los resultados se muestran en una hoja de datos con una estructura diferente a la de otros tipos de hojas de datos.</p>
+<p>La estructura de una consulta de tabla de referencias cruzadas le resultará más fácil de leer que una consulta de selección sencilla que muestre los mismos datos, como se muestra en la siguiente ilustración.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/crosstab.gif" alt="Una consulta de selección y una consulta de tabla de referencias cruzadas con los mismos datos" data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+<p>1. Esta consulta seleccionada agrupa los datos de resumen verticalmente por empleado y categoría.</p>
+<p>2. Una consulta de tabla de referencias cruzadas puede mostrar los mismos datos, pero agrupa los datos tanto horizontal como verticalmente para que la hoja de datos sea más compacta y fácil de leer.</p>
+<p>Al crear una consulta de tabla de referencias cruzadas, especifique qué campos contienen encabezados de fila, cuáles contienen encabezados de columna y qué campo contiene valores para resumir. Puede usar solo un campo cada uno cuando especifique encabezados de columna y valores para resumir. Puede usar hasta tres campos al especificar los encabezados de fila.</p>
+<p>Puede usar también una expresión para generar los encabezados de fila, los encabezados de columna y los valores que se van a resumir. Para obtener más información, vea <a href="sql-aggregate-functions" data-linktype="relative-path">Funciones de agregado de SQL</a>.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/xtabdiagram.gif" alt="Diagrama de una consulta de tabla de referencias cruzadas" data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+<p>1. Una, dos o tres columnas de este lado contienen encabezados de fila. Los nombres de los campos que se usan como encabezados de fila aparecen en la fila superior de estas columnas.</p>
+<p>2. Los encabezados de fila aparecen aquí. El número de filas de la hoja de datos de tabla de referencias cruzadas puede aumentar rápidamente si se usan varios campos de encabezado de fila, ya que se muestra cada combinación de encabezados de fila.</p>
+<p>3. Las columnas de este lado contienen encabezados de columna y valores de resumen. Tenga en cuenta que el nombre del campo de encabezado de columna no aparece en la hoja de datos.</p>
+<p>4. Los valores de resumen aparecen aquí.</p>
+<h3 id="methods-for-creating-your-crosstab-query">Métodos para crear la consulta de tabla de referencias cruzadas</h3>
+<p>
+              <strong>Usar el Asistente para consultas de tablas de referencias cruzadas</strong> El Asistente para consultas de tabla de referencias cruzadas suele ser la manera más rápida y sencilla de crear una consulta de tabla de referencias cruzadas. Realiza casi todo el trabajo, pero hay algunas opciones que el asistente no ofrece.</p>
+<p>El asistente ofrece estas ventajas:</p>
+<ul>
+<li><p>Es fácil de usar. Para utilizarlo, inicie al asistente y responda a una serie de preguntas guiadas.</p>
+</li>
+<li><p>Puede agrupar automáticamente fechas en intervalos. Si usa un campo que contiene datos de fecha y hora para los encabezados de columna, el asistente también le permite agrupar las fechas por intervalos, como meses o trimestres.</p>
+<div class="TIP">
+<p>Recomendación</p>
+<p>Si desea usar valores de un campo de fecha y hora para los encabezados de columna, pero desea agrupar las fechas por intervalos que no proporciona el asistente, como el año fiscal o un bienio, no use el asistente para crear la consulta. En su lugar, cree la consulta de tabla de referencias cruzadas en la vista Diseño y use una expresión para crear los intervalos.</p>
+</div>
+</li>
+<li><p>Puede usarse como punto de partida. Puede usar el asistente para crear la consulta básica de tabla de referencias cruzadas que desee y, después, puede ajustar el diseño de la consulta en la vista Diseño.</p>
+</li>
+</ul>
+<p>Sin embargo, al usar el asistente, no podrá:</p>
+<ul>
+<li>Usar más de una tabla o de una consulta como un origen de registros.</li>
+<li>Use una expresión para crear campos.</li>
+<li>Agregar un mensaje de solicitud de parámetros.</li>
+<li>Especificar una lista de valores fijos para usarlos como encabezados de columna.<br/>
+En el último paso del asistente, puede elegir si desea modificar la consulta en la vista Diseño. Esto le permite agregar elementos de diseño de consulta que no admite el asistente, como orígenes de registros adicionales.</li>
+</ul>
+<p>
+              <strong>Trabajar en la vista Diseño</strong> La vista Diseño le permite tener más control sobre el diseño de la consulta. Es compatible con características que no están disponibles en el asistente.</p>
+<p>Considere la posibilidad de usar la vista Diseño para crear la consulta de tabla de referencias cruzadas si desea:</p>
+<ul>
+<li>Tener más control sobre el proceso. El asistente toma algunas decisiones por usted.</li>
+<li>Usar más de una tabla o de una consulta como un origen de registros.</li>
+<li>Agregar un mensaje de solicitud de parámetros a la consulta.</li>
+<li>Usar expresiones como campos en la consulta.</li>
+<li>Especificar una lista de valores fijos para usarlos como encabezados de columna.</li>
+<li>Practicar el uso de la cuadrícula de diseño.</li>
+</ul>
+<p>
+              <strong>Escribir una consulta en la vista SQL</strong> Puede escribir una consulta de tabla de referencias cruzadas en la vista SQL, si lo prefiere. Sin embargo, no puede especificar los tipos de datos de parámetro con la vista SQL. Si desea usar un parámetro en la consulta de tabla de referencias cruzadas, debe modificar la consulta en la vista Diseño para especificar el tipo de datos del parámetro.</p>
+<div class="TIP">
+<p>Recomendación</p>
+<p>Recuerde que no está limitado a usar solo un método para crear una consulta de tabla de referencias cruzadas. Puede usar el asistente para crear la consulta y, a continuación, usar la vista Diseño para modificar su diseño.</p>
+</div>
+<p>
+              <a href="#" data-linktype="self-bookmark">Volver al principio</a></p>
+<p><a id="crosstab_wizard"></a></p>
+<h2 id="create-a-crosstab-query-by-using-the-crosstab-query-wizard">Crear una consulta de tabla de referencias cruzadas mediante el Asistente para consultas de referencias cruzadas</h2>
+<p>Para usar el Asistente para consultas de referencias cruzadas, es necesario que use una sola tabla o consulta como origen de registros para la consulta. Si una única tabla no tiene todos los datos que desea incluir en la consulta, comience por crear una consulta de selección que devuelva los datos que desee. Para obtener más información acerca de la creación de una consulta de selección, consulte la sección <strong>Vea también</strong>.</p>
+<p>En este ejemplo crearemos una consulta de tabla de referencias cruzadas con la tabla Productos de la base de datos de ejemplo de Northwind. Queremos mostrar un recuento del número de productos en cada categoría de todos los proveedores.</p>
+<ol>
+<li><p>En la pestaña <strong>Crear</strong>, en el grupo <strong>Consultas</strong>, haga clic en <strong>Asistente para consultas</strong>.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/access-queries-group.png" alt="El grupo Consultas de la cinta de Access incluye dos opciones: Asistente para consultas y Diseño de consulta" data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+</li>
+<li><p>En el cuadro de diálogo <strong>Nueva consulta</strong>, haga clic en <strong>Asistente para consultas de referencias cruzadas</strong> y en <strong>Aceptar</strong>.<br/>
+Se inicia el Asistente para consultas de referencias cruzadas.</p>
+</li>
+<li><p>En la primera página del asistente, elija la tabla o consulta que desee usar para crear una consulta de tabla de referencias cruzadas. Para realizar este ejemplo, seleccione la tabla <strong>Productos</strong> y, a continuación, haga clic en <strong>Siguiente</strong>.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/access-crosstab-query-wizard-1.png" alt="En el Asistente para consultas de referencias cruzadas, seleccione una tabla o una consulta." data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+</li>
+<li><p>En la siguiente página, elija el campo que contiene los valores que desee usar como encabezados de fila. Puede seleccionar hasta tres campos para los orígenes de encabezados de fila, pero cuantos menos encabezados de fila use, más fácil será de leer la hoja de datos de tabla de referencias cruzadas. Si elige más de un campo para los encabezados de fila, el orden en que elija los campos determinará el orden predeterminado en el que se ordenarán los resultados.<br/>
+En este ejemplo, seleccione <strong>Supplier IDs.Value</strong> y haga clic en el botón con un <strong>&gt;</strong> símbolo. Observe que Access muestra el nombre de campo a lo largo del lado izquierdo de la vista previa de la consulta de ejemplo en la parte inferior del cuadro de diálogo. Haga clic en <strong>Siguiente</strong> para continuar.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/access-crosstab-query-wizard-2.png" alt="Asistente para consultas de tabla de referencias cruzadas con identificadores de proveedor. Valor seleccionado para los encabezados de fila" data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+</li>
+<li><p>En la siguiente página, elija el campo que contiene los valores que desee usar como encabezados de columna. En general, debe elegir un campo que contenga pocos valores para facilitar la lectura de los resultados. Por ejemplo, puede ser preferible usar un campo que solo tenga algunos valores posibles (por ejemplo, sexo) que usar un campo que pueda contener muchos valores diferentes (por ejemplo, edad).<br/>
+Si el campo que usa para los encabezados de columna tiene un tipo de datos de fecha y hora, el asistente agregará un paso que le permitirá especificar cómo agrupar las fechas por intervalos, por ejemplo meses o trimestres.<br/>
+Para este ejemplo, seleccione <strong>Categoría</strong> y observe que Access muestra nombres de ejemplo de categorías en la parte superior de la vista previa de la consulta de ejemplo en la parte inferior del cuadro de diálogo. Haga clic en <strong>Siguiente</strong> para continuar.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/access-crosstab-query-wizard-3.png" alt="Asistente para consultas de tabla de referencias cruzadas con la opción Categoría seleccionada para los encabezados de columnas" data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+</li>
+<li><p>Si elige un campo de fecha y hora para los encabezados de columna, en la siguiente página del asistente se le pedirá que especifique el intervalo por el que desea agrupar las fechas. Puede especificar <strong>Año</strong>, <strong>Trimestre</strong>, <strong>Mes</strong>, <strong>Fecha</strong> o <strong>Fecha/Hora</strong>. Si no elige un campo de fecha y hora para los encabezados de columna, el asistente se saltará esta página.</p>
+</li>
+<li><p>En la siguiente página, elija un campo y una función para calcular valores de resumen. El tipo de datos del campo que seleccione determinará qué funciones están disponibles.<br/>
+En la misma página, active o desactive la casilla <strong>Sí, incluir sumas de filas</strong> para incluir o excluir las sumas de fila.<br/>
+Si incluye sumas de fila, la consulta de tabla de referencias cruzadas tendrá un encabezado de fila adicional que usa el mismo campo y función que el valor del campo. Al incluir una suma de fila se inserta una columna adicional que resume las demás columnas. Por ejemplo, si la consulta calcula el promedio de edad por ubicación y sexo (con encabezados de columna de sexo), la columna adicional calcula el promedio de edad por ubicación para todos los sexos.<br/>
+Para este ejemplo, seleccione <strong>ID</strong> en el cuadro <strong>Campos</strong> y <strong>Recuento</strong> en el cuadro <strong>Funciones</strong> para que Access cuente el número de productos en cada intersección de proveedor y categoría. Deje seleccionada la casilla <strong>Sí, incluir sumas de filas</strong>. Access creará una columna con el número total de productos de cada proveedor. Haga clic en <strong>Siguiente</strong> para continuar.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/access-crosstab-query-wizard-4.png" alt="Seleccione un campo y una función para calcular en el Asistente para consultas de referencias cruzadas." data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+</li>
+<li><p>En la última página del asistente, escriba un nombre para la consulta y, después, especifique si desea ver los resultados o modificar el diseño de la consulta.<br/>
+Puede cambiar la función que se usa para producir sumas de filas si edita la consulta de tabla de referencias cruzadas en la vista Diseño.</p>
+</li>
+<li><p>Si ha realizado este ejemplo paso a paso con la tabla Productos de la base de datos de Northwind, la consulta de tabla de referencias cruzadas mostrará la lista de nombres de proveedores como filas, los nombres de las categorías de productos como columnas y el recuento de la cantidad de productos en cada intersección.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/access-crosstab-query-wizard-result.png" alt="Una consulta de tabla de referencias cruzadas en la vista Hoja de datos con categorías de productos y proveedores." data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+</li>
+</ol>
+<p>
+              <a href="#" data-linktype="self-bookmark">Volver al principio</a></p>
+<p><a id="crosstab_design"></a></p>
+<h2 id="create-a-crosstab-query-in-design-view">Crear una consulta de tabla de referencias cruzadas en la vista Diseño</h2>
+<p>Al usar la vista Diseño para crear la consulta de tabla de referencias cruzadas, puede usar todos los orígenes de registros (tablas y consultas) que desee. Sin embargo, puede hacer que el diseño sea sencillo si primero crea una consulta de selección que devuelva todos los datos que desee y, después, usa dicha consulta como el único origen de registros para la consulta de tabla de referencias cruzadas. Para obtener más información acerca de la creación de una consulta de selección, consulte la sección <strong>Vea también</strong>.</p>
+<p>Al crear una consulta de tabla de referencias cruzadas en la vista Diseño, se usan las filas <strong>Total</strong> y <strong>Tabla de referencias cruzadas</strong> de la cuadrícula de diseño para especificar qué valores de campo se convertirán en encabezados de columna, cuáles se convertirán en encabezados de fila y para qué campo se debe proporcionar la suma, promedio, recuento u otro cálculo.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/crosstab2.gif" alt="Partes de una consulta de tabla de referencias cruzadas en la vista Diseño" data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+<p>1. La configuración de estas filas determina si el campo es un encabezado de fila, un encabezado de columna o un valor de resumen.</p>
+<p>2. Esta configuración muestra los valores del campo como encabezados de fila.</p>
+<p>3. Esta configuración muestra los valores del campo como encabezados de columna.</p>
+<p>4. Esta configuración genera los valores de resumen.</p>
+<p>
+              <strong>Crear la consulta</strong></p>
+<ol>
+<li><p>En el grupo <strong>Consultas</strong> de la pestaña <strong>Crear</strong>, haga clic en <strong>Diseño de la consulta</strong>.</p>
+<p>
+              <span class="mx-imgBorder">
+              <img src="media/access-queries-group.png" alt="El grupo Consultas de la cinta de Access incluye dos opciones: Asistente para consultas y Diseño de consulta" data-linktype="relative-path">
+              
+              </span>
+            
+</p>
+</li>
+<li><p>En el cuadro de diálogo <strong>Mostrar tabla</strong>, haga doble clic en cada tabla o consulta que desee usar como origen de registros.<br/>
+Si utiliza más de un origen de registros, asegúrese de que las tablas o consultas se combinan por campos que tengan en común. Para obtener más información acerca de la combinación de tablas y consultas, consulte la sección <strong>Vea también</strong>.</p>
+</li>
+<li><p>Cierre el cuadro de diálogo <strong>Mostrar tabla</strong>.</p>
+</li>
+<li><p>En la pestaña <strong>Diseño</strong>, en el grupo <strong>Tipo de consulta</strong>, haga clic en <strong>Tabla de referencias cruzadas</strong>.</p>
+</li>
+<li><p>En la ventana de diseño de la consulta, haga doble clic en cada campo que desee usar como origen de encabezados de fila. Puede seleccionar hasta tres campos para los encabezados de fila.</p>
+</li>
+<li><p>En la cuadrícula de diseño de la consulta, en la fila <strong>Tabla de referencias cruzadas</strong> de cada campo de encabezado de fila, seleccione <strong>Encabezado de fila</strong>.<br/>
+Puede especificar una expresión en la fila <strong>Criterios</strong> para limitar los resultados de dicho campo. También puede usar la fila <strong>Ordenar</strong> para especificar un criterio de ordenación para un campo.</p>
+</li>
+<li><p>En la ventana de diseño de la consulta, haga doble clic en el campo que desee usar como origen de encabezados de columna. Para los encabezados de columna, solo puede seleccionar un campo.</p>
+</li>
+<li><p>En la cuadrícula de diseño de la consulta, en la fila <strong>Tabla de referencias cruzadas</strong> del campo de encabezado de columna, seleccione <strong>Encabezado de columna</strong>.<br/>
+Puede escribir una expresión en la fila <strong>Criterios</strong> para limitar los resultados del campo de encabezado de columna. Sin embargo, el uso de una expresión de criterios con el campo de encabezado de columna no limita el número de columnas que devuelve la consulta de tabla de referencias cruzadas. En su lugar, limita qué columnas contienen datos. Por ejemplo, suponga que tiene un campo de encabezado de columna con tres valores posibles: rojo, verde y azul. Si aplica el criterio <strong>='azul'</strong> al campo de encabezado de columna, la consulta seguirá mostrando una columna para rojo y otra para verde, pero solo la columna de azul contendrá datos.<br/>
+Si desea limitar los valores que se muestran como encabezados de columna, puede especificar una lista de valores fijos mediante la propiedad <strong>Encabezados de columna</strong> de la consulta. Para obtener más información, consulte la siguiente sección.</p>
+</li>
+<li><p>En la ventana de diseño de la consulta, haga doble clic en el campo que desee usar para calcular valores de resumen. Solo puede seleccionar un campo para valores de resumen.</p>
+</li>
+<li><p>En la cuadrícula de diseño de la consulta, en la fila <strong>Total</strong> del campo de valores de resumen, seleccione una función de agregado que se usará para calcular los valores.</p>
+</li>
+<li><p>En la fila <strong>Tabla de referencias cruzadas</strong> del campo de valores de resumen, seleccione <strong>Valor</strong>.<br/>
+No se pueden especificar criterios para un campo de valores de resumen ni ordenar por dicho campo.</p>
+</li>
+<li><p>En la pestaña <strong>Diseño</strong>, en el grupo <strong>Resultados</strong>, haga clic en <strong>Ejecutar</strong>.</p>
+</li>
+</ol>
+<p>
+              <strong>Especificar valores fijos para los encabezados de columna</strong></p>
+<p>Si desea especificar valores fijos para los encabezados de columna, puede establecer la propiedad <strong>Encabezados de columna</strong> de la consulta.</p>
+<ol>
+<li>Abra la consulta de tabla de referencias cruzadas en la vista Diseño.</li>
+<li>Si la hoja de propiedades no está visible, presione F4 para mostrarla.</li>
+<li>En la hoja de propiedades, justo encima de la pestaña <strong>General</strong>, asegúrese de que el <strong>Tipo de selección</strong> es <strong>Propiedades de la consulta</strong>. Si no lo es, haga clic en un lugar vacío del espacio situado encima de la cuadrícula de diseño de la consulta.</li>
+<li>En la hoja de propiedades, en la pestaña <strong>General</strong>, en la propiedad <strong>Encabezados de columna</strong>, especifique la lista de valores separados por comas que desee usar como encabezados de columna.<br/>
+Algunos caracteres (como la mayoría de los signos de puntuación) no están permitidos en los encabezados de columna. Si usa estos caracteres en la lista de valores, Access sustituye cada uno de ellos por el carácter de subrayado (_).</li>
+</ol>
+<p><a id="crosstab_sql"></a></p>
+<h2 id="create-a-crosstab-query-in-sql-view">Crear una consulta de tabla de referencias cruzadas en la vista SQL</h2>
+<p>
+              <strong>Sintaxis de SQL para una consulta de tabla de referencias cruzadas</strong></p>
+<p>Una consulta de tabla de referencias cruzadas se expresa en SQL como una instrucción TRANSFORM. Una instrucción TRANSFORM consta de la siguiente sintaxis:</p>
+<p>TRANSFORM <em>aggfunction</em><br/>
+
+              <em>instrucción_de_selección</em><br/>
+PIVOT <em>pivotfield</em> [IN (<em>value1</em>[, <em>value2</em>[, ...]])]</p>
+<p>La instrucción TRANSFORM consta de las siguientes partes:</p>
+<table>
+<thead>
+<tr>
+<th>
+              <strong>Parte</strong></th>
+<th>
+              <strong>Descripción</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+              <em>función_de_agregado</em></td>
+<td>Una función de agregado de SQL que funciona en los datos seleccionados.</td>
+</tr>
+<tr>
+<td>
+              <em>instrucción_de_selección</em></td>
+<td>Una instrucción SELECT.</td>
+</tr>
+<tr>
+<td>
+              <em>campo_dinámico</em></td>
+<td>El campo o expresión que desea usar para crear encabezados de columna en el conjunto de resultados de la consulta.</td>
+</tr>
+<tr>
+<td>
+              <em>valor1</em>, <em>valor2</em></td>
+<td>Valores fijos que se usan para crear encabezados de columna.</td>
+</tr>
+</tbody>
+</table>
+<p>La vista SQL no limita el número de tablas o consultas que puede usar como origen de registros para una consulta de tabla de referencias cruzadas. Sin embargo, puede hacer que el diseño sea sencillo si crea una consulta de selección que devuelva todos los datos que desee usar en la consulta de tabla de referencias cruzadas y, después, usa dicha consulta de selección como el origen de registros. Para obtener más información acerca de la creación de una consulta de selección, consulte la sección <strong>Vea también</strong>.</p>
+<ol>
+<li><p>En el grupo <strong>Otros</strong> de la pestaña <strong>Crear</strong>, haga clic en <strong>Diseño de consulta</strong>.</p>
+</li>
+<li><p>Cierre el cuadro de diálogo <strong>Mostrar tabla</strong>.</p>
+</li>
+<li><p>En la pestaña <strong>Diseño</strong>, en el grupo <strong>Vistas</strong>, haga clic en <strong>Ver</strong> y, luego, haga clic en <strong>Vista SQL</strong>.</p>
+</li>
+<li><p>En la pestaña <strong>Objeto SQL</strong>, escriba o pegue la siguiente instrucción SQL:</p>
+<pre><code>TRANSFORM 
+SELECT 
+FROM 
+GROUP BY 
+PIVOT 
+;
+
+</code></pre>
+</li>
+<li><p>En la primera línea, después <strong>TRANSFORM</strong>, escriba una expresión para calcular valores de resumen, por ejemplo, <strong>Suma([Cantidad])</strong>.<br/>
+Si usa más de una tabla o más de una consulta como origen de registros, incluya el nombre de la tabla o la consulta como parte del nombre de cada campo. Por ejemplo, <strong>Suma([Gastos].[Cantidad])</strong>.</p>
+</li>
+<li><p>En la segunda línea, después de <strong>SELECCIONAR,</strong> escriba una lista de campos o expresiones de campo que desee usar para los encabezados de fila. Separa los elementos de la lista con comas; por ejemplo, <strong>[Presupuesto].[ Dept_ID], [Expense]. [Tipo]</strong>.</p>
+</li>
+<li><p>En la tercera línea, después de <strong>FROM</strong>, escriba una lista de las tablas o consultas que va a usar como origen de registros. Por ejemplo, <strong>Presupuesto, Gastos</strong>.</p>
+</li>
+<li><p>En la cuarta línea, después de <strong>GROUP BY</strong>, escriba la misma lista de campos que ha usado en la cláusula SELECT, en el paso 6.</p>
+</li>
+<li><p>En la quinta línea, después de <strong>DINAMIZAR,</strong> escriba el nombre de campo o expresión que quiera usar para los encabezados de columna; por ejemplo, <strong>DINAMIZAR [Presupuesto].[ Año]</strong>.</p>
+</li>
+</ol>
+<h3 id="add-a-sort-order-to-a-row-heading-field">Agregar un criterio de ordenación a un campo de encabezado de fila</h3>
+<p>Para agregar un criterio de ordenación a una consulta de tabla de referencias cruzadas en la vista SQL, use una cláusula ORDER BY.</p>
+<ol>
+<li>Inserte una línea entre la cláusula GROUP BY y la cláusula PIVOT.</li>
+<li>En la nueva línea, escriba <em>ORDER BY</em> seguido de un espacio.</li>
+<li>Escriba el nombre del campo o la expresión que quiera ordenar; por ejemplo, <strong>ORDER BY [Expense].[ Expense_Class]</strong><br/>
+De forma predeterminada, una cláusula ORDER BY ordena los valores en orden ascendente. Si desea ordenarlos en orden descendente, escriba <strong>DESC</strong> después del nombre del campo o de la expresión.</li>
+<li>Si desea ordenar un campo adicional o una expresión, escriba una coma y, después, escriba el nombre del campo adicional o la expresión. La ordenación se realiza en el orden en que aparecen los campos o expresiones en la cláusula ORDER BY.</li>
+</ol>
+<h3 id="specify-fixed-values-to-use-as-column-headings">Especificar valores fijos para usarlos como encabezados de columna</h3>
+<ul>
+<li>Al final de la cláusula PIVOT en la vista SQL de la consulta de tabla de referencias cruzadas, escriba <em>IN</em> seguido de una lista de valores delimitados con paréntesis y separados por comas para usarlos como encabezados de columna. Por ejemplo, <strong>IN (2007, 2008, 2009 y 2010)</strong> genera cuatro encabezados de columna: 2007, 2008, 2009 y 2010.</li>
+</ul>
+<p>Si especifica un valor fijo que no corresponde a un valor de campo del campo PIVOT, ese valor fijo se convierte en un encabezado de columna en una columna vacía.</p>
+<h3 id="add-query-criteria-to-limit-row-headings">Agregar criterios de consulta para limitar encabezados de fila</h3>
+<ol>
+<li>Inserte una nueva línea después de la cláusula FROM en la vista SQL de la consulta de tabla de referencias cruzadas.</li>
+<li>Escriba <em>WHERE</em> seguido de un criterio de campo.<br/>
+Si quiere usar criterios adicionales, puede usar los operadores AND y OR para ampliar la cláusula WHERE. También puede usar paréntesis para agrupar criterios en grupos lógicos.</li>
+</ol>
+<p><a id="bm6"></a></p>
+<h2 id="use-ranges-or-intervals-for-headings">Usar rangos o intervalos para encabezados</h2>
+<p>En ocasiones, en lugar de usar todos los valores de un campo para los encabezados de fila o columna, desea agrupar los valores de un campo en intervalos y, después, usar dichos intervalos para los encabezados de fila o columna. Por ejemplo, suponga que usa un campo “Edad” para los encabezados de columna. En lugar de usar una columna para cada edad, puede ser preferible usar columnas que representen intervalos de edad.</p>
+<p>Puede usar la función <a href="functions/iif-function" data-linktype="relative-path">IIF</a> en una expresión para crear intervalos para los encabezados de fila o columna.</p>
+<div class="TIP">
+<p>Recomendación</p>
+<p>Si desea crear intervalos con un campo de fecha y hora, considere la posibilidad de usar el Asistente para consultas de referencias cruzadas. El asistente le permite agrupar las fechas por intervalos de <strong>Año</strong>, <strong>Trimestre</strong>, <strong>Mes</strong>, <strong>Fecha</strong> o <strong>Fecha/Hora</strong>. Si ninguno de estos intervalos es de su agrado, debe crear la consulta en la vista Diseño y, después, usar la técnica descrita en esta sección para crear los intervalos que desea.</p>
+</div>
+<h2 id="create-ranges-by-using-an-expression">Crear intervalos mediante una expresión</h2>
+<ol>
+<li><p>Abra la consulta de tabla de referencias cruzadas en la vista Diseño.</p>
+</li>
+<li><p>En la cuadrícula de diseño de la consulta, en la fila <strong>Campo</strong>, haga clic con el botón secundario en una columna vacía y, después, haga clic en <strong>Zoom</strong> en el menú contextual.</p>
+</li>
+<li><p>En el cuadro <strong>Zoom</strong> , escriba un alias de campo, seguido de dos puntos (<strong>:</strong>).</p>
+</li>
+<li><p>Escriba <em>IIf()</em>.</p>
+</li>
+<li><p>Entre los paréntesis que siguen a <strong>IIf</strong>, escriba una expresión de comparación que defina el primer intervalo de valores del campo.<br/>
+Por ejemplo, suponga que va a crear intervalos para un campo Edad y desea que cada intervalo sea de veinte años. La expresión de comparación para el primer rango es <strong>[Edad]&lt;21</strong>.</p>
+</li>
+<li><p>Escriba una coma detrás de la expresión de comparación y, después, escriba un nombre para el intervalo entre comillas. El nombre que proporcione será el encabezado de tabla de referencias cruzadas para los valores comprendidos en el intervalo.<br/>
+Por ejemplo, después de <strong>[Edad]&lt;21</strong>, escriba una coma y luego <em>escriba "0-20 años".</em></p>
+</li>
+<li><p>Escriba una coma detrás del nombre del intervalo (fuera de las comillas) y, después, realice uno de los siguientes procedimientos:</p>
+<ul>
+<li><p>Para crear otro intervalo, escriba <em>IIf()</em> y, después, repita los pasos 5, 6 y 7.</p>
+</li>
+<li><p>Para el último intervalo, escriba solo un nombre para el intervalo.<br/>
+Por ejemplo, una expresión <strong>IIf</strong> anidada completa que separa un campo Edad en intervalos de veinte años puede tener el siguiente aspecto (se han agregado saltos de línea para facilitar la legibilidad):</p>
+<pre><code>IIf([Age]&lt;21,&quot;0-20 years&quot;,
+IIf([Age]&lt;41,&quot;21-40 years&quot;,
+IIf([Age]&lt;61,&quot;41-60 years&quot;,
+IIf([Age]&lt;81,&quot;61-80 years&quot;, &quot;80+ years&quot;))))
+
+</code></pre>
+<div class="NOTE">
+<p>Nota</p>
+<p>Cuando Access evalúa la expresión, se interrumpe en cuanto una de las instrucciones <strong>IIf</strong> se evalúa como True. No es necesario especificar el extremo inferior de cada intervalo, ya que cualquier valor por debajo del extremo inferior de un intervalo determinado ya se habría evaluado como True.</p>
+</div>
+</li>
+</ul>
+</li>
+<li><p>En la cuadrícula de diseño de la consulta, en la fila <strong>Total</strong>, seleccione <strong>Agrupar por</strong>.</p>
+</li>
+<li><p>En la fila <strong>Tabla de referencias cruzadas</strong>, especifique si se deben usar los intervalos como encabezados de fila o encabezados de columna. Recuerde que puede especificar entre uno y tres encabezados de fila, y un encabezado de columna.</p>
+</li>
+</ol>
+<p><a id="bm7"></a></p>
+<h2 id="prompt-for-a-parameter-to-limit-row-headings">Solicitar un parámetro para limitar los encabezados de fila</h2>
+<p>Puede que desee que la consulta de tabla de referencias cruzadas solicite información cuando se ejecute. Por ejemplo, suponga que usa varios encabezados de fila, uno de los cuales es País o región. En lugar de mostrar siempre los datos de cada país o región, puede que desee que la consulta solicite un nombre y, después, se muestren los datos en función de la información del usuario.</p>
+<p>Puede agregar un mensaje de solicitud de parámetros a cualquier campo de encabezado de fila.</p>
+<div class="NOTE">
+<p>Nota</p>
+<p>También puede agregar un mensaje de solicitud de parámetros a un campo de encabezado de columna, pero esto no limitará las columnas que aparecen.</p>
+</div>
+<ol>
+<li><p>Abra la consulta de tabla de referencias cruzadas en la vista Diseño.</p>
+</li>
+<li><p>En la fila <strong>Criterios</strong> del campo de encabezado de fila para el que desee solicitar información al usuario, escriba el texto de la pregunta entre corchetes. El texto aparecerá como un mensaje al ejecutar la consulta.<br/>
+Por ejemplo, si escribe <strong>[¿Qué país o región?]</strong> en la fila <strong>Criterios</strong>, cuando se ejecute la consulta, aparecerá un cuadro de diálogo con la pregunta "¿Qué país o región?", un cuadro para especificar la información y un botón <strong>Aceptar</strong>.</p>
+<div class="TIP">
+<p>Recomendación</p>
+<p>Si desea que el parámetro sea flexible, concatene la expresión con caracteres comodín mediante el operador <strong>Como</strong>. Por ejemplo, en lugar de usar <strong>[¿Qué país o región?]</strong> como criterio, puede usar <strong>Como [¿Qué país o región?]&"*"</strong> para que el parámetro coincida con un intervalo de datos mayor. El uso de <strong>Como</strong> no cambia la apariencia del mensaje de solicitud de parámetros.</p>
+</div>
+</li>
+<li><p>En la pestaña <strong>Diseño</strong>, en el grupo <strong>Mostrar u ocultar</strong>, haga clic en <strong>Parámetros</strong>.</p>
+</li>
+<li><p>En el cuadro de diálogo <strong>Parámetros de la consulta</strong>, en la columna <strong>Parámetros</strong>, especifique el mismo mensaje de solicitud de parámetros que usó en la fila <strong>Criterios</strong>. Incluya los corchetes, pero no incluya caracteres comodín concatenados ni el operador <strong>Como</strong>.</p>
+</li>
+<li><p>En la columna <strong>Tipo de datos</strong>, seleccione el tipo de datos del parámetro. El tipo de datos debe coincidir con el tipo de datos del campo de encabezado de fila.</p>
+</li>
+</ol>
+<p><a id="bm8"></a></p>
+<h2 id="replace-null-values-with-zeroes">Reemplazar valores Null por ceros</h2>
+<p>Si el campo que usa para calcular valores de resumen en la consulta de tabla de referencias cruzadas contiene valores Null, estos valores se omitirán en cualquier función de agregado que use. En algunas funciones de agregado, los resultados pueden verse afectados. Por ejemplo, para calcular un promedio, se suman todos los valores y se divide el resultado entre el número de valores. Pero si el campo contiene valores Null, estos no se cuentan como parte del número de valores.</p>
+<p>En algunos casos, es posible que prefiera reemplazar los valores Null por ceros con el fin de que los valores se cuenten durante los cálculos de agregado. Puede usar la función <strong>Nz</strong> para reemplazar los valores Null por ceros.</p>
+<p>
+              <strong>Sintaxis de Nz</strong></p>
+<p>
+              <strong>Nz(variant</strong>* [<strong>, valorsiesnull</strong> ] <strong>)</strong></p>
+<p>La sintaxis de la función <strong>Nz</strong> consta de los siguientes argumentos:</p>
+<table>
+<thead>
+<tr>
+<th>
+              <strong>Argumento</strong></th>
+<th>
+              <strong>Descripción</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+              <strong>variant</strong></td>
+<td>Obligatorio. Variable de tipo de datos <strong>Variant</strong>.</td>
+</tr>
+<tr>
+<td>
+              <strong>valueifnull</strong></td>
+<td>Opcional (a menos que se use en una consulta). 
+              <strong>Variante</strong>: una variante que proporciona un valor que se devolverá si el argumento <em><strong>variant</strong></em> es <strong>nulo</strong>. Este argumento permite devolver un valor distinto de cero o una cadena de longitud cero.<br/>
+              <strong>Nota:</strong> Si usa la función <strong>Nz</strong> en una expresión de una consulta sin usar el argumento <em><strong>valueifnull</strong></em> , los resultados serán una cadena de longitud cero en los campos que contengan valores nulos.</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Con la consulta abierta en la vista Diseño, en la cuadrícula de diseño de la consulta, haga clic con el botón secundario en el campo <strong>Valor</strong>.</li>
+<li>En el menú contextual, haga clic en <strong>Zoom</strong>.</li>
+<li>En el cuadro <strong>Zoom</strong>, incluya el nombre del campo o la expresión entre paréntesis y, después, escriba <em>Nz</em> delante de los paréntesis.</li>
+<li>Escriba <em>, 0</em> justo antes del paréntesis de la derecha.<br/>
+Por ejemplo, si usó Nz con un campo llamado "Horas perdidas" para convertir los valores Null en ceros, la expresión terminada tendría el siguiente aspecto:</li>
+</ol>
+<p><code>Nz([Hours Lost], 0)</code></p>
+<p><a id="bm5"></a></p>
+<h2 id="crosstab-query-tips">Sugerencias para consultas de tabla de referencias cruzadas</h2>
+<ul>
+<li>
+              <strong>Manténgalo simple</strong> Las consultas de tabla de referencias cruzadas pueden ser difíciles de leer a medida que crece el número de combinaciones de filas. No use más encabezados de fila de los necesarios.</li>
+<li>
+              <strong>Considera la posibilidad de crear tu tabla de referencias cruzadas en pasos</strong> No se limite a usar solo tablas. A menudo, puede empezar creando una consulta de totales y, a continuación, usar esa consulta como origen de registros para una consulta de tabla de referencias cruzadas.</li>
+<li>
+              <strong>Elija cuidadosamente el campo de encabezado de columna</strong> Las hojas de datos de tablas de referencias cruzadas tienden a ser más fáciles de leer cuando el número de encabezados de columna sigue siendo relativamente pequeño. Una vez identificados los campos que desea usar como encabezados, considere la posibilidad de usar el campo que tenga menos valores distintivos para producir encabezados de columna. Por ejemplo, si la consulta calcula un valor por edad y sexo, considere la posibilidad de usar el sexo para los encabezados de columna en lugar de la edad, ya que el sexo tiene menos valores posibles que la edad.</li>
+<li>
+              <strong>Usar una subconsulta en una cláusula WHERE</strong> Puede usar una subconsulta como parte de una cláusula WHERE en una consulta de tabla de referencias cruzadas.</li>
+</ul>
+<p>
+              <a href="#" data-linktype="self-bookmark">Principio de página</a></p>
+<h2 id="see-also">Vea también:</h2>
+<p>
+              <a href="create-a-simple-select-query" data-linktype="relative-path">Crear una consulta de selección sencilla</a></p>
+<p>
+              <a href="join-tables-and-queries" data-linktype="relative-path">Combinar tablas y consultas</a></p>
+
+	</div>
+
+
+
+
+					</main>
+				</div>
+			</div>
+		</div>
+		<div id="ocFooterWrapper">
+
+		
+
+
+	<div id="modernFeedback" data-enable-star-rating="True">
+		<section id="feedbackSection" class="prrFeedbackWrapper mw-none w-100 bottom-0 display-block">
+			<div class="prrColumnWrapper py-2 border-bottom">
+				<div id="feedBackContainer" class="m-auto position-relative text-center">
+					<section class="p-0 feedbackSection">
+						<div>
+							<form action="javascript:void(0);" id="extendedFeedbackForm" name="smartFeedbackForm" class="smartFeedbackForm mb-0">
+								<div class="feedbackBegin h-auto justify-content-center align-items-center gap-4 d-block d-sm-flex">
+									<span id="beginFeedbackHeader" class="pe-2 display-inline-block p-0 m-0 fw-semibold fs-6 lh-base mt-0 align-baseline">¿Te resultó útil esta información?</span>
+									<div class="feedbackButtons align-items-start gap-3 lh-base fs-6 fw-semibold display-inline-block d-block d-md-flex" role="group" aria-labelledby="beginFeedbackHeader">
+										<button class="feedbackButtonBlue fw-normal fs-6 display-inline-block text-align-center text-decoration-none text-white border border-transparent feedbackSelection" name="buttonYes" type="button">Sí</button>
+										<button class="feedbackButtonBlue fw-normal fs-6 display-inline-block text-align-center text-decoration-none text-white border border-transparent feedbackSelection" name="buttonNo" type="button">No</button>
+									</div>
+								</div>
+                            <div id="extendedFeedback" class="feedbackReply text-start hidden ps-sm-5 ps-3">
+									<div id="extendedFeedbackHeader" class="feedbackHeader mt-2 display-table">
+									<label for="feedbackText" class="feedbackHeaderIfArticleHelpful mt-3 fw-normal align-middle fs-6 display-table-cell hidden">
+										<span class="fw-semibold" aria-hidden="true">¡Gracias! ¿Tiene alguna otra sugerencia para Microsoft?</span>
+										</label>
+									<label for="feedbackText" class="feedbackHeaderIfArticleNotHelpful mt-3 fw-normal align-middle fs-6 display-table-cell hidden">
+										<span class="fw-semibold" aria-hidden="true">¿Puede ayudarnos a mejorar?</span> (Envíe comentarios a Microsoft para que podamos ayudarle.)
+										</label>
+									</div>
+
+									<fieldset id="extendedFeedbackStarRating" class="mt-4 starRating" data-star-rating-question="How satisfied are you with the translation quality?">
+										<legend class="fs-6 pb-2" for="translationQuality">¿Cuál es tu grado de satisfacción con la calidad del lenguaje?</legend>
+										<div class="starRatingStars">
+													<span id="rating_0" tabindex="0" data-startindex="0" data-stardescription="Muy insatisfecho" aria-label="Muy insatisfecho" role="menuitem" class="translationRatingStar c-glyph glyph-favorite-star"></span>
+													<span id="rating_1" tabindex="0" data-startindex="1" data-stardescription="Insatisfecho" aria-label="Insatisfecho" role="menuitem" class="translationRatingStar c-glyph glyph-favorite-star"></span>
+													<span id="rating_2" tabindex="0" data-startindex="2" data-stardescription="Neutro" aria-label="Neutro" role="menuitem" class="translationRatingStar c-glyph glyph-favorite-star"></span>
+													<span id="rating_3" tabindex="0" data-startindex="3" data-stardescription="Satisfecho" aria-label="Satisfecho" role="menuitem" class="translationRatingStar c-glyph glyph-favorite-star"></span>
+													<span id="rating_4" tabindex="0" data-startindex="4" data-stardescription="Muy satisfecho" aria-label="Muy satisfecho" role="menuitem" class="translationRatingStar c-glyph glyph-favorite-star"></span>
+											<label id="starRatingDescription" class="starRatingDescription hidden">
+											</label>
+											<span id="starRatingAnnouncement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
+										</div>
+									</fieldset>
+
+									<fieldset id="extendedFeedbackArticleExperience" class="mt-4">
+										<legend class="fs-6 pb-2">¿Qué le aportó a su experiencia?</legend>
+										<div class="feedbackHeaderIfArticleHelpful hidden">
+			<div id="articleExperience_helpful_0">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_0" name="helpful_0" value="Resolved my issue" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Solucionó mi problema"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Solucionó mi problema</span>
+			</label>
+		</div>
+
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_1" name="helpful_1" value="Clear instructions" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Borrar instrucciones"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Borrar instrucciones</span>
+			</label>
+		</div>
+			</div>
+			<div id="articleExperience_helpful_1">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_2" name="helpful_2" value="Easy to follow" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Ha sido fácil de seguir"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Ha sido fácil de seguir</span>
+			</label>
+		</div>
+
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_3" name="helpful_3" value="No jargon" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="No usaba jerga"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">No usaba jerga</span>
+			</label>
+		</div>
+			</div>
+			<div id="articleExperience_helpful_2">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_4" name="helpful_4" value="Pictures helped" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Las imágenes han sido de ayuda"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Las imágenes han sido de ayuda</span>
+			</label>
+		</div>
+
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_5" name="helpful_5" value="Translation quality" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Calidad de la traducción"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Calidad de la traducción</span>
+			</label>
+		</div>
+			</div>
+										</div>
+										<div class="feedbackHeaderIfArticleNotHelpful hidden">
+			<div id="articleExperience_notHelpful_0">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_0" name="notHelpful_0" value="Didn&#x27;t match my screen" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="No coincidían con mi pantalla"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">No coincidían con mi pantalla</span>
+			</label>
+		</div>
+
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_1" name="notHelpful_1" value="Incorrect instructions" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Instrucciones incorrectas"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Instrucciones incorrectas</span>
+			</label>
+		</div>
+			</div>
+			<div id="articleExperience_notHelpful_1">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_2" name="notHelpful_2" value="Too technical" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Demasiado técnico"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Demasiado técnico</span>
+			</label>
+		</div>
+
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_3" name="notHelpful_3" value="Not enough information" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="No hay suficiente información"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">No hay suficiente información</span>
+			</label>
+		</div>
+			</div>
+			<div id="articleExperience_notHelpful_2">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_4" name="notHelpful_4" value="Not enough pictures" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="No hay suficientes imágenes"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">No hay suficientes imágenes</span>
+			</label>
+		</div>
+
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_5" name="notHelpful_5" value="Translation quality" />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Calidad de la traducción"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Calidad de la traducción</span>
+			</label>
+		</div>
+			</div>
+										</div>
+									</fieldset>
+
+									<div id="extendedFeedbackVerbatim" class="verbatimFeedback mt-4">
+										<label for="verbatimFeedbackInput" class="fs-6 pb-2">¿Tiene algún comentario adicional? (Opcional)</label>
+									<textarea id="verbatimFeedbackInput" class="feedbackTextArea lh-sm fw-normal fs-6 border border-light p-3" name="feedbackText" rows="6" cols="40" maxlength="250" placeholder="Para proteger su privacidad, no proporcione ninguna información personal como dirección de correo electrónico, número de teléfono, clave de producto, contraseña o número de tarjeta de crédito."></textarea>
+									</div>
+									<div id="extendedFeedbackFormSubmit" class="feedbackButtons">
+									<button id="buttonFeedbackVerbatimSubmit" class="feedbackButtonBlue fw-normal fs-6 display-inline-block text-align-center text-decoration-none text-white border border-transparent mt-3" type="submit" disabled>Enviar comentarios</button>
+									</div>
+									<div id="privacyStatement" class="pt-2">
+										<span>Si presiona Enviar, sus comentarios se usarán para mejorar los productos y servicios de Microsoft.</span>
+										<span id="aadPrivacySubtext" class="hidden">El administrador de TI podrá recopilar estos datos.</span>
+										<a id="privacyLink" href="https://privacy.microsoft.com/es-ES/privacystatement"><span>Declaración de privacidad.</span></a>
+									</div>
+								</div>
+							</form>
+							<div id="feedbackThankYouMessage" class="hidden feedbackHeader mt-3 display-table mb-0 fw-bold feedbackThankYou">
+								<h2 class="fw-normal align-middle fs-6 display-table-cell"><span class="c-glyph glyph-heart-fill text-dark align-middle mx-3" aria-hidden="true"></span>¡Gracias por sus comentarios!</h2>
+							</div>
+						</div>
+					</section>
+				</div>
+				<a href="javascript:" id="disableStickyFeedbackButton" class="position-absolute top-0 fs-4 text-decoration-none hidden" role="button" ms.interactiontype="11" aria-label="Cerrar cuadro de diálogo" ms.cmpgrp="content" ms.pgarea="Body">&times;</a>
+			</div>
+		</section>
+	</div>
+
+			</div>
+
+
+
+<uhf-footer locale="es-es" partnerId="SMCConvergence" footerId="MSSMCConvergenceFooter" theme="light">
+    
+    
+<uhf-footer-nav slot="uhf-footer-nav">
+            <div class="uhf-footer-nav-row">
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Novedades">
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/surface/devices/surface-pro">Surface Pro</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/surface/devices/surface-laptop">Surface Laptop</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/copilot?icid=DSM_Footer_WhatsNew_Copilot">Explorar Copilot</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/microsoft-365">Microsoft 365</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/microsoft-products-and-apps">Explora los productos de Microsoft</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/windows/apps-for-windows?icid=DSM_Footer_WhatsNew_Windows11apps">Aplicaciones de Windows 11</a>                            
+                    </uhf-footer-nav-group>
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Microsoft Store">
+                                <a class="uhf-footer-link" href="https://account.microsoft.com/">Perfil de la cuenta</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/download">Centro de descarga</a>                            
+                                <a class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?linkid=2139749">Soporte de Microsoft Store</a>                            
+                                <a class="uhf-footer-link" href="https://support.microsoft.com/es-es/account-billing/81629012-aa4f-f48b-2394-8596f415072b?icid=DSM_Footer_MicrosoftStore_Returns">Devoluciones</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/store/b/order-tracking">Seguimiento de pedidos</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/store/b/recycling?icid=GlobalFooterNav">Reciclar </a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/store/b/aboutwarranties?icid=GlobalFooterNav">Garantías comerciales</a>                            
+                    </uhf-footer-nav-group>
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Educación">
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/education">Microsoft Educación</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/education/devices/overview">Dispositivos para educación</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/education/products/teams">Microsoft Teams para Educación</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/education/products/microsoft-365">Microsoft 365 Educación</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/education/products/office">Office Educación</a>                            
+                                <a class="uhf-footer-link" href="https://education.microsoft.com/">Formación y desarrollo de educadores</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/store/b/student">Ofertas para estudiantes y padres</a>                            
+                                <a class="uhf-footer-link" href="https://azure.microsoft.com/es-es/free/students/">Azure para estudiantes</a>                            
+                    </uhf-footer-nav-group>
+            </div>
+            <div class="uhf-footer-nav-row">
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Empresas&#xA;">
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/ai?icid=DSM_Footer_AI">Microsoft AI</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/security">Seguridad de Microsoft</a>                            
+                                <a class="uhf-footer-link" href="https://azure.microsoft.com/es-es/">Azure</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/dynamics-365">Dynamics 365</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/microsoft-365/business/">Microsoft 365</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/copilot?icid=DSM_Footer_Business_Copilot">Microsoft Copilot</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/microsoft-teams/group-chat-software">Microsoft Teams</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/store/b/business" id="Small-Business">Pequeñas empresas</a>                            
+                    </uhf-footer-nav-group>
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Desarrolladores y TI">
+                                <a class="uhf-footer-link" href="https://developer.microsoft.com/es-es/">Desarrollador de Microsoft</a>                            
+                                <a class="uhf-footer-link" href="https://learn.microsoft.com/">Microsoft Learn</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/software-development-companies/offers-benefits/isv-success?icid=DSM_Footer_SupportAIMarketplace&amp;ocid=cmm3atxvn98">Soporte técnico para aplicaciones del marketplace de IA</a>                            
+                                <a class="uhf-footer-link" href="https://techcommunity.microsoft.com/">Microsoft Tech Community</a>                            
+                                <a class="uhf-footer-link" href="https://marketplace.microsoft.com?icid=DSM_Footer_Marketplace&amp;ocid=cmm3atxvn98">Microsoft Marketplace</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/power-platform">Microsoft Power Platform</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/software-development-companies?icid=DSM_Footer_SoftwareCompanies&amp;ocid=cmm3atxvn98">Empresas de software</a>                            
+                                <a class="uhf-footer-link" href="https://visualstudio.microsoft.com/">Visual Studio</a>                            
+                    </uhf-footer-nav-group>
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Compañía&#xA;">
+                                <a class="uhf-footer-link" href="https://careers.microsoft.com/">Oportunidades de empleo</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/about">Acerca de Microsoft</a>                            
+                                <a class="uhf-footer-link" href="https://news.microsoft.com/source/emea/region/spain/?lang=es&amp;icid=DSM_Footer_Company_CompanyNews">Noticias de la compañía</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/es-es/privacy?icid=DSM_Footer_Company_Privacy">Privacidad en Microsoft</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/investor/default.aspx">Inversores</a>                            
+                    </uhf-footer-nav-group>
+            </div>
+</uhf-footer-nav>
+        <a slot="uhf-footer-locale-picker" class="uhf-footer-link" href="https://support.microsoft.com/es-es/worldwide" aria-label="Selector de idiomas del contenido. Actualmente definido en Español (España)">Español (España)</a>
+    <div slot="uhf-footer-california-privacy-link">
+        
+<a class="uhf-footer-link" href="https://aka.ms/yourcaliforniaprivacychoices">
+    <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 14" xml:space="preserve" height="16" width="43">
+    <title>Icono de exclusión de opciones de privacidad</title>
+    <path d="M7.4 12.8h6.8l3.1-11.6H7.4C4.2 1.2 1.6 3.8 1.6 7s2.6 5.8 5.8 5.8z" style="fill-rule:evenodd;clip-rule:evenodd;fill:#fff"/>
+    <path d="M22.6 0H7.4c-3.9 0-7 3.1-7 7s3.1 7 7 7h15.2c3.9 0 7-3.1 7-7s-3.2-7-7-7zm-21 7c0-3.2 2.6-5.8 5.8-5.8h9.9l-3.1 11.6H7.4c-3.2 0-5.8-2.6-5.8-5.8z" style="fill-rule:evenodd;clip-rule:evenodd;fill:#06f"/>
+    <path d="M24.6 4c.2.2.2.6 0 .8L22.5 7l2.2 2.2c.2.2.2.6 0 .8-.2.2-.6.2-.8 0l-2.2-2.2-2.2 2.2c-.2.2-.6.2-.8 0-.2-.2-.2-.6 0-.8L20.8 7l-2.2-2.2c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0l2.2 2.2L23.8 4c.2-.2.6-.2.8 0z" style="fill:#fff"/>
+    <path d="M12.7 4.1c.2.2.3.6.1.8L8.6 9.8c-.1.1-.2.2-.3.2-.2.1-.5.1-.7-.1L5.4 7.7c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0L8 8.6l3.8-4.5c.2-.2.6-.2.9 0z" style="fill:#06f"/>
+    </svg>
+    <span>Tus opciones de privacidad</span>
+</a>
+        
+    </div>
+    <a slot="uhf-footer-consumer-health-privacy-link" class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?linkid=2259814">Privacidad de la salud del consumidor</a>
+    
+<uhf-footer-menu slot="uhf-footer-menu" data-nav-label="Vínculos corporativos de Microsoft">
+            <a class="uhf-footer-link" href="https://support.microsoft.com/contactus" id="uhf-Footer_ContactUs">Ponte en contacto con Microsoft</a>
+            <a class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?LinkId=521839" id="uhf-Footer_PrivacyandCookies">Privacidad</a>
+            <a class="uhf-footer-link" href="#" id="uhf-Footer_ManageCookies">Gestionar cookies</a>
+            <a class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?LinkID=206977" id="uhf-Footer_TermsOfUse">Condiciones de uso </a>
+            <a class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?linkid=2196228" id="uhf-Footer_Trademarks">Marcas registradas</a>
+            <a class="uhf-footer-link" href="https://choice.microsoft.com/" id="uhf-Footer_AboutourAds">Sobre nuestra publicidad</a>
+            <a class="uhf-footer-link" href="https://www.microsoft.com/en-ie/eucompliancedoc/default.aspx" id="uhf-Footer_EUComplianceDoCs">Docs de cumplimiento de la UE</a>
+</uhf-footer-menu>
+</uhf-footer>
+	</div>
+
+	
+	
+		
+		
+		
+	
+
+		
+
+	
+
+
+	
+
+
+
+
+
+		
+
+
+
+
+
+		
+
+
+	
+	
+	
+
+		
+
+	
+	
+		
+		
+
+	
+	
+	
+
+	
+		
+		
+	
+	
+
+
+</body>
+</html>
